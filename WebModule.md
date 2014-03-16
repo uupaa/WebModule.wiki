@@ -134,4 +134,4 @@ WebModule を導入し、ワークフロー化することで、「動けばよ�
 [Help.js]: https://github.com/uupaa/Help.js
 [Test.js]: https://github.com/uupaa/Test.js
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
-[JsDoc]: http://usejsdoc.org/
+[JSDoc]: http://usejsdoc.org/
