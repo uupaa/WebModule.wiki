@@ -1,6 +1,3 @@
-WebModuleWorkflow
-=================
-
 ## WebModule を使ったモジュール開発のワークフローについて
 
 WebModule を使ったモジュール開発のワークフローについて簡単に流れを説明します。
@@ -9,20 +6,19 @@ WebModule を使ったモジュール開発のワークフローについて簡�
 
 1. [WebModule][] をインストールします(git clone git@github.com:uupaa/WebModule.git)
 2. [Foo.js] リポジトリを作成します(git clone git@github.com:uupaa/Foo.js.git)
-3. WebModule からファイルをコピーします(../WebModule/clone USER_NAME)
-4. package.json を書き換えます
+3. WebModule からファイルをコピーします(node ../WebModule/clone GITHUB-USER_NAME)
+4. package.json を書き換えます(edit package.json)
     - ビルド対象のファイルを指定します(build)
     - 外部モジュールを追加します(dependencies)
 7. 必要な外部モジュールをインストールします(npm install)
-8. Foo.js モジュールを実装します(./lib/Foo.js)
-9. Foo.js モジュールのテストコードを記述します(./test/test.js)
+8. Foo.js モジュールを実装します(edit ./lib/Foo.js)
+9. Foo.js モジュールのテストコードを記述します(edit ./test/test.js)
 10. ビルドします(npm run build)
 11. テストします(npm run test)
 12. モジュールの品質をチェックします(npm run lint)
 13. ドキュメントを記述します(GitHub/wiki, markdown)
 14. モジュールを npm に公開します(npm publish)
-
-
+15. モジュールの修正と更新について
 
 ## WebModule をインストールします
 
@@ -53,7 +49,7 @@ Foo.js に移動し `node ../WebModule/clone GitHubユーザ名` を実行し ~/
 
 ```sh
 $ cd Foo.js
-$ node ../WebModule/clone GIT_HUB_USER
+$ node ../WebModule/clone GITHUB_USER_NAME
 
 > mkdir: ~/tmp/Foo.js/alt/
 > clone: ~/tmp/Foo.js/alt/Foo.ts            <- TypeScript 用のソースコードです
@@ -124,9 +120,9 @@ $ npm install
 重要なポイントとして…
 
 - テストが可能なように実装します
-- 1 モジュールに 1 クラスが基本です。
+- 1 モジュールに 1 クラスが基本です
     - 2 つ以上のクラスを公開する事も可能ですが、モジュールを分割することも検討して下さい
-- [repositories][] にある WebModule をベースにしたモジュールを参考にしてください
+- [repositories][] にある WebModule をベースにしたモジュール(例: [Task.js][] など)を参考にしてください
 
 
 
@@ -136,7 +132,7 @@ $ npm install
 テストコードを ./test/test.js に記述します。
 
 - テストには、[Test.js][] と [Task.js][] を使用しています
-- テストコードの書き方は、 [repositories][] にある WebModule をベースにしたモジュールを参考にしてください
+- テストコードの書き方は、 [repositories][] にある WebModule をベースにしたモジュール(例: [Task.js][] )を参考にしてください
 
 ```js
 new Test().add([
@@ -194,15 +190,14 @@ function testFoo(next) {
 
 - Node.js のテストは ./test/index.node.js で行います
 - Browser と WebWorkers のテストは ./test/index.html で行います
-- テストは ./lib/Foo.js に対して node →browser →worker の順番で行います
-    - 次に Foo.min.js に対しても同様の順番でテストを行います
-- worker のテストを一時的に OFF にするには、./test/test.js の `if (1)` を `if (0)` に変えて下さい
+- テストは ./lib/Foo.js に対して node →browser →worker の順番で行い、Foo.min.js に対しても同様にテストします
+- worker のテストを一時的に OFF にするには ./test/test.js を修正します
 
 ```js
     new Test().add([
             testFoo,
         ]).run(function(err, test) {
-            if (1) {
+            if (1) { // ← ここを if (0) { にします
                 err || test.worker(function(err, test) {
                     if (!err && typeof Foo_ !== "undefined") {
                         var name = Test.swap(Foo, Foo_);
@@ -218,7 +213,7 @@ function testFoo(next) {
 
 - テスト成功で画面が緑に、失敗で赤くなります
 - [Closure Compiler][] による Foo.min.js のコンパイルに失敗している場合も赤くなります
-- [Closure Compiler][] の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性を疑ってください
+- Closure Compiler の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性を疑ってください
     - Foo.min.js を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
     - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
 - リネームされたくない名前やプロパティは `global.Foo.hoge = 1;` ではなく `global["Foo"]["hoge"] = 1;` として保護してください。
@@ -365,6 +360,8 @@ npm unpublish --force npmパッケージ名 を試してみてください。
 npmパッケージ名は全て小文字で `github-username.foo.js` のように指定します。
 
 
+[WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
+[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [Foo.js]: https://github.com/uupaa/Foo.js
 [Test.js]: https://github.com/uupaa/Test.js
 [Task.js/wiki]: https://github.com/uupaa/Task.js/wiki/Task
@@ -373,4 +370,9 @@ npmパッケージ名は全て小文字で `github-username.foo.js` のように
 [Help.js]: https://github.com/uupaa/Help.js
 [Minify.js]: https://github.com/uupaa/Minify.js
 [Closure Compiler]: https://developers.google.com/closure/compiler/
-
+[JSHint]: https://www.google.co.jp/search?q=JSHint
+[Plato]: https://github.com/es-analysis/plato
+[CommonJS]: https://www.google.co.jp/search?q=CommonJS
+[AMD]: https://www.google.co.jp/search?q=AMD+module
+[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
+[JSDoc]: http://usejsdoc.org/
