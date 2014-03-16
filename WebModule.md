@@ -4,7 +4,7 @@ WebModule の目標は、Module Loader ライブラリを提供して終わり�
 コードが作成された後のライフサイクルも含めた品質管理と、
 コンテンツを作成するためのワークフローを前進させることです。
 
-## WebModule の構成要素 
+## WebModule Overview
 WebModule は、以下の要素から構成されています。
 
 1. [WebModuleCodePattern][] をベースとした、どこでも動作するコードを書く下地を提供します
