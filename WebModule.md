@@ -119,12 +119,12 @@ Closure Compiler の機能により、
 このように開発に必要な環境を一式提供することで、
 コーディング作業がワークフロー化され、部品化が促進されます。
 
-また、「動けばよい(テストを書かない)」「ドキュメントを書かない」「何故か分からないけど、つねに暇がない」といった、
-低質なエンジニアリングの元凶である「3ない」を予防する効果が(きっと)あります。
+WebModule を導入し、ワークフロー化することで、「動けばよい(テストを書かない)」「ドキュメントを書かない」「(どうすれば良いのか調べ物ばかりしていて)、何故か分からないけど、つねに暇がない」といった、
+低質なエンジニアリングの元凶である「3ない」を予防できます。
 
 
 
-[WebModuleCodePattern]: 
+[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
