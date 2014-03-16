@@ -1,6 +1,6 @@
 WebModule を元に作成したモジュールの package.json は、以下のようになっています。
 
-```js
+```json
 {
   "name":           "uupaa.foo.js",
   "version":        "0.0.3",
@@ -71,14 +71,31 @@ npm で管理しているパッケージ名は、npm 全体でユニークな名
 
 WebModule を元に作成したモジュールの package.json の情報(name, version, description, keywords, author) を必要に応じて修正します。  
 
-```json
+```js
 {
-  "name":           "uupaa.foo.js",         <- aからz, 0から9, ドットとアンダーバーが利用できます
-  "version":        "0.0.3",                <- major.minor.patch のバージョン番号です。互換性を破壊する変更を行った場合は major を +1 します
-  "description":    "...",                  <- モジュールの特徴を簡潔に説明します
-  "keywords":       [..., "WebModule"],     <- npm search コマンド用の検索ワードを指定します。必ず "WebModule" を入れてください
-  "author":         "...",                  <- ユーザ名やメールアドレスを設定します
-  "license":        "MIT"                   <- 適切なライセンスに変更してください
+  "name":           "uupaa.foo.js",     // aからz, 0から9, ドットとアンダーバーが利用できます
+  "version":        "0.0.3",            // major.minor.patch のバージョン番号です。互換性を破壊する変更を行った場合は major を +1 します
+  "description":    "...",              // モジュールの特徴を簡潔に説明します
+  "keywords":       [..., "WebModule"], // npm search コマンド用の検索ワードを指定します。必ず "WebModule" を入れてください
+  "author":         "...",              // ユーザ名やメールアドレスを設定します
+  "license":        "MIT"               // 適切なライセンスに変更してください
 }
 ```
 
+## ビルドに必要な情報を追加する
+
+package.json の `build` にビルドするために必要なソースコードのパスを列挙します。
+
+`build.all` には、node, worker, browser で共通のファイルを記述し、  
+`build.node` には `npm run build --module node` で必要となるファイルを記述します。
+
+```js
+{
+  "build": {
+    "all": { "lib/Foo.js", "" },   // npm run build --module all でビルドするファイルを指定します
+    "node": { },                   // npm run build --module node でビルドするファイル(差分)を指定します
+    "worker": { },                 // npm run build --module worker でビルドするファイル(差分)を指定します
+    "browser": { }                 // npm run build --module browser でビルドするファイル(差分)を指定します
+  }
+}
+```
