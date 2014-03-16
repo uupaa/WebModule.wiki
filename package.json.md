@@ -100,3 +100,62 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
   }
 }
 ```
+
+## 依存する外部モジュールを dependencies に追加する
+
+必要に応じて、package.json の dependencies に外部モジュールを追加します。
+
+```js
+{
+  "dependencies": {
+    // ここに追加します
+  }
+}
+```
+
+dependencies に外部モジュールを追加した場合は、追加した外部モジュールを test/index.html,  test/index.node.js にも追加します。
+
+```html
+    <!DOCTYPE html><html><head><title>test</title>
+    <meta charset="utf-8"></head><body>
+
+    <script id="worker" type="javascript/worker">
+    onmessage = function(event) {
+        var baseDir = event.data.baseDir;
+
+        importScripts(baseDir + "../node_modules/uupaa.valid.js/lib/Valid.js");
+        importScripts(baseDir + "../node_modules/uupaa.help.js/lib/Help.js");
+        importScripts(baseDir + "../node_modules/uupaa.task.js/lib/Task.js");
+        importScripts(baseDir + "../node_modules/uupaa.test.js/lib/Test.js");
+        // ここに追加します
+        importScripts(baseDir + "../lib/Foo.js");
+        importScripts(baseDir + "../lib/Foo.min.js");
+        importScripts(baseDir + "./test.js");
+
+        self.postMessage({ error: self.errorMessage || "" });
+    };
+    </script>
+
+    <script src="../node_modules/uupaa.valid.js/lib/Valid.js"></script>
+    <script src="../node_modules/uupaa.help.js/lib/Help.js"></script>
+    <script src="../node_modules/uupaa.task.js/lib/Task.js"></script>
+    <script src="../node_modules/uupaa.test.js/lib/Test.js"></script>
+    // ここに追加します
+    <script src="../lib/Foo.js"></script>
+    <script src="../lib/Foo.min.js"></script>
+    <script src="./test.js"></script>
+    </body></html>
+```
+
+```js
+    require("uupaa.vlaid.js");
+    require("uupaa.task.js");
+    require("uupaa.test.js");
+    // ここに追加します
+    require("../lib/Foo.js");
+    require("../lib/Foo.min.js");
+    require("./test.js");
+```
+
+[Device.js/test/](https://github.com/uupaa/Device.js/tree/master/test) も参考にしてください。
+
