@@ -1,4 +1,4 @@
-WebModule を元に作成したモジュールの package.json は以下のようになっています。
+WebModule を元に作成したモジュールの package.json は、以下のようになっています。
 
 ```js
 {
@@ -43,3 +43,42 @@ WebModule を元に作成したモジュールの package.json は以下のよ�
   "contributors":   []
 }
 ```
+
+## WebModule の npm パッケージ名について
+
+npm で管理しているパッケージ名は、npm 全体でユニークな名前にする必要があります。  
+既に [npmjs.org](https://www.npmjs.org/) に登録済みの名前は package.json の name に設定できません(npm publish の段階でエラーになります)。  
+
+ここで問題になるのは、以下の制限です。
+
+- 大抵の名前は、既にどこかの誰かに取得されています
+- name に利用可能な文字種は aからz, 0から9, ドットとアンダーバーだけです(アルファベットの大文字は利用できません)
+
+パッケージ名には、先頭部分にユーザ名などのプリフィクスを付与し、ユニークな名前にすることをおすすめします。
+
+```json
+{
+  "name": "example"   <- 既に存在するためエラーになります
+}
+```
+```json
+{
+  "name": "uupaa.example"   <- ユニークになりました
+}
+```
+
+## WebModule の情報を書き換える
+
+WebModule を元に作成したモジュールの package.json の情報(name, version, description, keywords, author) を必要に応じて修正します。  
+
+```json
+{
+  "name":           "uupaa.foo.js",         <- aからz, 0から9, ドットとアンダーバーが利用できます
+  "version":        "0.0.3",                <- major.minor.patch のバージョン番号です。互換性を破壊する変更を行った場合は major を +1 します
+  "description":    "...",                  <- モジュールの特徴を簡潔に説明します
+  "keywords":       [..., "WebModule"],     <- npm search コマンド用の検索ワードを指定します。必ず "WebModule" を入れてください
+  "author":         "...",                  <- ユーザ名やメールアドレスを設定します
+  "license":        "MIT"                   <- 適切なライセンスに変更してください
+}
+```
+
