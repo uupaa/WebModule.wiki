@@ -85,7 +85,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 
 ## ビルドに必要な情報を追加する
 
-package.json の `build` にビルドするために必要なソースコードのパスを列挙します。
+必要に応じて、package.json の `build` に、ビルドするために必要なソースコードのパスを追加します。
 
 `build.all` には、node, worker, browser で共通のファイルを記述し、  
 `build.node` には `npm run build --module node` で必要となるファイルを記述します。
