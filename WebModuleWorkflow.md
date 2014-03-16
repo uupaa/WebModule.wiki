@@ -1,6 +1,6 @@
 ## WebModule を使ったモジュール開発のワークフローについて
 
-WebModule を使ったモジュール開発のワークフローについて簡単に流れを説明します。
+[WebModule][] を使ったモジュール開発のワークフローについて簡単に流れを説明します。
 
 ここでは例として Foo.js という名のモジュールを ~/tmp 以下に作成する流れを説明します。
 
@@ -10,15 +10,15 @@ WebModule を使ったモジュール開発のワークフローについて簡�
 4. package.json を書き換えます(edit package.json)
     - ビルド対象のファイルを指定します(build)
     - 外部モジュールを追加します(dependencies)
-7. 必要な外部モジュールをインストールします(npm install)
-8. Foo.js モジュールを実装します(edit ./lib/Foo.js)
-9. Foo.js モジュールのテストコードを記述します(edit ./test/test.js)
-10. ビルドします(npm run build)
-11. テストします(npm run test)
-12. モジュールの品質をチェックします(npm run lint)
-13. ドキュメントを記述します(GitHub/wiki, markdown)
-14. モジュールを npm に公開します(npm publish)
-15. モジュールの修正と更新について
+5. 必要な外部モジュールをインストールします(npm install)
+6. Foo.js モジュールを実装します(edit ./lib/Foo.js)
+7. Foo.js モジュールのテストコードを記述します(edit ./test/test.js)
+8. ビルドします(npm run build)
+9. テストします(npm run test)
+11. モジュールの品質をチェックします(npm run lint)
+12. ドキュメントを記述します(GitHub/wiki, markdown)
+13. モジュールを npm に公開します(npm publish)
+14. モジュールの修正と更新について
 
 ## WebModule をインストールします
 
