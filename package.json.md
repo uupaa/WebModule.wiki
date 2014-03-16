@@ -67,7 +67,7 @@ npm で管理しているパッケージ名は、npm 全体でユニークな名
 }
 ```
 
-## WebModule の情報を書き換える
+## モジュールの情報を書き換える
 
 WebModule を元に作成したモジュールは、必要に応じて package.json の情報を修正してください。  
 恐らくは name, version, description, keywords, author などを修正する必要があるでしょう。
