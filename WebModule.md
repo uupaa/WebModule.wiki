@@ -15,7 +15,7 @@ WebModule は、以下の要素から構成されています。
 6. ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
 7. モジュールの管理とエコシステム化のためのワークフローを提供します
 
-WebModule をベースとしたモジュールを作成する具体的な流れについては、[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
+WebModule をベースとしたモジュールを開発する具体的な流れについては、[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
 
 ## WebModuleCodePattern をベースとした、どこでも動作するコードを書く下地を提供します
 
