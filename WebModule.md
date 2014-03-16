@@ -94,7 +94,7 @@ Closure Compiler の機能により、
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
-[WebModuleCodePattern] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で JSDoc スタイルのコメントシステムを推奨していません。  
+[WebModuleCodePattern] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
 ソースコード内には詳細にコメントを書かず、残すべき情報は、GitHub/wiki に記述するようにします。
 
 詳しくは、https://github.com/uupaa/Help.js/wiki/Help を参照してください。
@@ -122,3 +122,16 @@ Closure Compiler の機能により、
 また、「動けばよい(テストを書かない)」「ドキュメントを書かない」「何故か分からないけど、つねに暇がない」といった、
 低質なエンジニアリングの元凶である「3ない」を予防する効果が(きっと)あります。
 
+
+
+[WebModuleCodePattern]: 
+[Closure Compiler]: https://developers.google.com/closure/compiler/
+[JSHint]: https://www.google.co.jp/search?q=JSHint
+[Plato]: https://github.com/es-analysis/plato
+[CommonJS]: https://www.google.co.jp/search?q=CommonJS
+[AMD]: https://www.google.co.jp/search?q=AMD+module
+[Minify.js]: https://github.com/uupaa/Minify.js
+[Help.js]: https://github.com/uupaa/Help.js
+[Test.js]: https://github.com/uupaa/Test.js
+[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
+[JsDoc]: http://usejsdoc.org/
