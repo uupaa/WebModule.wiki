@@ -83,7 +83,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 }
 ```
 
-<a name="wiki-build">
+<a id="wiki-build" name="wiki-build"></a>
 ## ビルドに必要な情報を追加する
 
 必要に応じて、package.json の `build` に、ビルドするために必要なソースコードのパスを追加します。
@@ -159,4 +159,3 @@ dependencies に外部モジュールを追加した場合は、追加した外�
 ```
 
 [Device.js/test/](https://github.com/uupaa/Device.js/tree/master/test) も参考にしてください。
-
