@@ -83,6 +83,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 }
 ```
 
+<a name="wiki-build">
 ## ビルドに必要な情報を追加する
 
 必要に応じて、package.json の `build` に、ビルドするために必要なソースコードのパスを追加します。
