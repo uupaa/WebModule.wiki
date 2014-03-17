@@ -2,9 +2,9 @@ WebModule は、Mobile WebApplication に最適な JavaScript モジュールを
 
 こちらの[スライド](http://uupaa.github.io/Slide/slide/WebModule/index.html)をご覧ください。
 
-WebModule の目標は、Module Loader ライブラリを提供して終わりではなく、
+WebModule の目標は、Moduleの仕様を決めたり、Loaderライブラリを提供することではなく、
 コードが作成された後のライフサイクルも含めた品質管理と、
-コンテンツを作成するためのワークフローを前進させることです。
+コンテンツを作成するためのワークフローを前進させる、ソリューションを提供することです。
 
 ## WebModule Overview
 WebModule は、以下の要素から構成されています。
