@@ -1,1 +1,426 @@
-test
+Node.js, WebWorkers, Browser で動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する WebModuleコードパターン を紹介します。
+
+WebModuleコードパターン 及び [WebModule idiom](#WebModuleIdiom) は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
+
+WebModule化は、JavaScript において **Write once run anywhere** を実現するための方法の1つです。
+
+# おことわり
+このドキュメントは、モバイル端末の CPU が Many Core 化し、Mobile WebApplication が WebWorkers を主体としたマルチスレッド構造にシフトする事を想定して記述しています。  
+また、JavaScript の現状に対する理解や、相応の知識を有する **モジュールを作る側** の方々を想定しています。
+
+<!-- 
+Webページ作成業務などで AMD 対応が必要となる方々は、このドキュメントが想定している読者ではありません。
+
+AMD非対応については、[AMD をサポートしない理由](WithoutAMD)を参照してください。
+-->
+
+WebModuleコードパターンの目的は「コードをシンプルに維持しつつ、次世代の ES6::modules がブラウザに実装されるまでの繋ぎとして、今考えられる最もベターな方法を提供する」です。  
+WebModuleコードパターンも含め、CommonJS、 AMD が、3〜5年後には不要となっている状況が望ましいとも考えています。
+
+[Firefox の ES6 の実装状況をみると](https://developer.mozilla.org/en-US/docs/Web/JavaScript/ECMAScript_6_support_in_Mozilla) ES6::modules の実装も、そう遠くない未来に見えます。
+
+# はじめに
+近年の JavaScript は利用シーンが拡大しており、クライアントサイドだけではなくサーバサイドやスレッドといった様々なプラットフォームで動作するモジュール化が開発速度を加速するという考え方が定着してきました。
+
+これまでのモジュール化の方法には、 Common.js 方式と、AMD(Asynchronous Module Definition) 方式などがありました。  
+
+| idiom              | Module pattern |
+|--------------------|-----------------------------|
+| `<script src=...>` | Browser Module pattern      |
+| `require(...)`       | [CommonJS][] Module pattern |
+| `define(...)`        | [Asynchronous Module Definition][] |
+| `module ...` `export ...` `import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
+| `(function(global) { ... })((this ││ 0).self ││ global)` | [WebModule idiom][] | 
+
+しかし、Common.js や AMD は、今後の Mobile WebApplication で主流となるであろう WebWorkers を直接的にサポートしていません。
+
+このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModuleコードパターン)を提案します。
+
+WebModuleコードパターンは、既に [Task.js](https://github.com/uupaa/Task.js) や  [uupaa が公開しているモジュール](https://github.com/uupaa?tab=repositories)で採用されています。
+
+
+## 様々なプラットフォームで動作するようにモジュール化する
+
+Browser でしか動作しない JavaScript ソースコードを、Node や Worker でも動作するように、 WebModuleコードパターンで記述しなおしてみましょう。
+
+以下は、`Class` を定義するコード( Class.js )と、その利用例です。
+
+```js
+// (変更前のソースコード)
+// @name: Class.js
+
+(function(win) {
+
+function Class() {
+}
+
+Class.prototype.method = function(name) {
+    console.log("Hello " + name);
+};
+
+win.Class = Class;
+
+})(window);
+```
+
+```html
+<script src="Class.js"></script>
+<script>
+new Class().method("JavaScriptModule"); // "Hello JavaScriptModule"
+</script>
+```
+
+これを、以下のように、Worker と Node でも使えるようにモジュール化します。
+
+```js
+importScripts("Class.js");
+
+new Class().method("JavaScriptModule"); // "Hello JavaScriptModule"
+```
+
+```js
+var Class = require("./Class.js");
+
+new Class().method("JavaScriptModule"); // "Hello JavaScriptModule"
+```
+
+Class.js に施す拡張は、以下の通りです。
+
+1. `"use strict"` を追加します
+
+1. ヘッダ(宣言)とボディ(実装)が癒着しないようにコード内にコメントを追加し、ブロックを明確にします
+
+    ```js
+    // --- variable --------------------------------------------
+    // --- define ----------------------------------------------
+    // --- interface -------------------------------------------
+    // --- implement -------------------------------------------
+    // --- export ----------------------------------------------
+    ```
+    - ヘッダとボディを分離するのは、コードの行数が増えた場合にも、コードの先頭部分(ヘッダ部分)を一瞥すれば 60〜80% の情報を得られるようにするためです
+        - ヘッダとボディを分離せず、何千〜何万行ものコードがフラットに書かれているライブラリを見たことはありませんか?
+        - ドキュメントの更新が追い付いておらず、結局コードを読むしか無いライブラリに触れたことはありませんか?
+        - だんだんとファットに、見通しが悪くなっていくライブラリを見たことはありませんか?
+    - API 一覧を把握をしたいだけなのに、ソースコードを最後まで査読するのは時間の無駄です
+    - ヘッダとボディを分離する事で、このような無駄を無くす事ができます
+
+1. Node でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
+    ```js
+    // before
+
+    (function(win) {
+
+        ...
+
+    })(window);
+    ```
+
+    ```js
+    // after
+
+    (function(global) {
+
+        ...
+
+    })((this || 0).self || global);
+    ```
+
+1. `Class.prototype.method = function(name) { ... };` と直書きしている function 式を function 文に直します
+    - 宣言部分を interface に記述し、実装部分を implement に記述します
+    - function 文は、DevTools 上でプロファイラを使ったパフォーマンス・チューニングをするためにも必要です
+    ```js
+    // before
+
+    Class.prototype.method = function(name) {
+        console.log("Hello " + name);
+    };
+    ```
+
+    ```js
+    // after
+
+    // --- interface -------------------------------------------
+    Class.prototype.method = Class_method;
+
+    // --- implement -------------------------------------------
+    function Class_method(name) {
+        console.log("Hello " + name);
+    }
+    ```
+
+1.  `function Class() { ... }`, `Class.prototype.method = Class_method;`, `function Class_method(name) {...}` に [Help.js](https://github.com/uupaa/Help.js/wiki/Help) の [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
+    - JavaDoc スタイルは使いません。Help.js のオンラインリファレンススタイルを使います
+    - `Class#method` は `Class.prototype.method` の省略形です
+
+    ```js
+    // --- interface -------------------------------------------
+    function Class() { // @help: Class
+    }
+    Class["name"] = "Class";
+    Class["repository"] = "https://github.com/YOUR_NAME/Class.js";
+
+    Class.prototype["method"] = Class_method; // Class#method(name:String):void
+
+    // --- implement -------------------------------------------
+    function Class_method(name) { // @arg String:
+                                  // @help: Class#method
+                                  // @desc: Module Hello World
+        console.log("Hello " + name);
+    }
+    ```
+
+1. プラットフォームを判別する変数を追加します
+    - `var _inNode, _inWorker, _inBrowser;`
+
+1. プラットフォームごとの処理を(必要に応じて)追加します
+    - `if (_inNode) { }`, `if (_inWorker) { }`, `if (_inBrowser) { }`
+
+1. リネームされたくない識別子やプロパティをドットシンタックスから `["name"]` でアクセスするように書き換えます
+    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するために必要です
+    - モジュールの外部から参照する名前はガードする必要があります
+    ```js
+    // before
+
+    Class.prototype.method = Class_method;
+    ```
+
+    ```js
+    // after
+
+    Class.prototype["method"] = Class_method;
+    ```
+
+1. Node.js 用のエクスポート処理を追加します
+
+    ```js
+    if (_inNode) {
+        module["exports"] = Class;
+    }
+    ```
+
+
+### Node, Worker, Browser のグローバルオブジェクトを取得する
+
+global オブジェクトの導出部分を改良しましょう。
+コードの末尾を [WebModuleIdiom][] ( `(this || 0).self || global` )の形に書き換えると、
+モジュールの内側から、global オブジェクトにアクセス可能になり、
+モジュールのエクスポートが簡単になります。
+
+```js
+// 元のコード
+
+(function(win) {
+
+})(window);
+```
+
+```js
+// 書き換え後のコード
+
+(function(global) {
+
+})((this || 0).self || global);
+```
+
+### プラットフォーム判定用の定数を追加する
+
+先ほどの書き換えで、Node, Worker, Browser の global オブジェクトが取得可能になりました。  
+つぎは、プラットフォームを判別する定数を追加してみましょう。
+
+variable ブロックに3行追加します。
+
+```js
+
+// --- variable --------------------------------------------
+var _inNode = "process" in global;
+var _inWorker = "WorkerLocation" in global;
+var _inBrowser = "self" in global;
+
+```
+
+動作プラットフォームを個別に意識する必要がなければ、これらの変数は省略できます。
+
+### プラットフォームごとの処理を追加する
+
+ここまでの作業で、global オブジェクトの導出と、プラットフォームを判別する定数を追加しました。  
+今度は、プラットフォームごとの処理を追加してみましょう。
+
+implement ブロックから export ブロックの間に(必要に応じて)実装を追加していきます。
+
+```js
+// プラットフォームごとの処理
+
+if (youNeed) {
+    if (_inNode) {
+        console.log("run on Node.js");
+
+    } else if (_inWorker) {
+        onmessage = function(event) {
+            postMessage("run on WebWorkers");
+        };
+
+    } else if (_inBrowser) {
+        console.log("run on Browser");
+    }
+}
+```
+
+### Node.js 用のエクスポート処理を追加する
+
+いよいよ最後の作業です。  
+モジュールをエクスポートしましょう。
+
+export ブロックに以下のコードを追加します。
+
+```js
+if (_inNode) {
+    module["exports"] = Class;
+}
+```
+
+### まとめ
+
+ここまでのコードをまとめると、こうなります。
+
+```js
+// @name: Class.js
+
+(function(global) {
+"use strict";
+
+// --- variable --------------------------------------------
+var _inNode = "process" in global;
+var _inWorker = "WorkerLocation" in global;
+var _inBrowser = "self" in global;
+
+// --- define ----------------------------------------------
+// --- interface -------------------------------------------
+function Class() { // @help: Class
+}
+Class["name"] = "Class";
+Class["repository"] = "https://github.com/YOUR_NAME/Class.js";
+
+Class.prototype["method"] = Class_method; // Class#method(name:String):void
+
+// --- implement -------------------------------------------
+function Class_method(name) { // @arg String:
+                              // @help: Class#method
+                              // @desc: Module Hello World
+    console.log("Hello " + name);
+}
+
+// ここは必要に応じて
+if (youNeed) {
+    if (_inNode) {
+        console.log("run on Node.js");
+
+    } else if (_inWorker) {
+        onmessage = function(event) {
+            postMessage("run on WebWorkers");
+        };
+
+    } else if (_inBrowser) {
+        console.log("run on Browser");
+    }
+}
+
+// --- export ----------------------------------------------
+if (_inNode) {
+    module["exports"] = Class;
+}
+global["Class"] = Class;
+
+})((this || 0).self || global);
+```
+
+
+### WebModuleコードパターン テンプレート
+
+WebModuleコードパターンで書かれたコードのテンプレートです。
+
+```js
+// @name: Class.js
+
+(function(global) {
+"use strict";
+
+// --- variable --------------------------------------------
+var _inNode = "process" in global;
+var _inWorker = "WorkerLocation" in global;
+var _inBrowser = "self" in global;
+
+// --- define ----------------------------------------------
+// --- interface -------------------------------------------
+function Class() { // @help: Class
+}
+Class["name"] = "Class";
+Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";
+
+// --- implement -------------------------------------------
+if (_inNode) {
+} else if (_inWorker) {
+} else if (_inBrowser) {
+}
+
+// --- export ----------------------------------------------
+if (_inNode) {
+    module["exports"] = Class;
+}
+global["Class"] = Class;
+
+})((this || 0).self || global);
+```
+
+<a name="WebModuleIdiom">
+### WebModule idiom
+
+```js
+// WebModule idiom
+(function(global) {
+
+})((this || 0).self || global);
+```
+
+WebModule idiom( `(this || 0).self || global` ) は各プラットフォームで以下のように評価されます。
+
+| プラットフォーム   | 評価             |
+|-----------------|-----------------|
+| Node.js         | `((undefined ││ 0).self ││ global)` → global → global Object  |
+| WebWorkers      | `((WorkerGlobalScope ││ 0).self ││ undefined)` → WorkerGlobalScope.self → global Object |
+| Browser(ES5 strict mode) | `((window ││ 0).self ││ undefined)` → window.self → global Object |
+
+このイディオムにより、どのような環境においても Global Object (Top Level Object) を取得することができます。
+
+
+## Advanced Information
+
+また、 WebModule リポジトリの [Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) も参考にしてください
+
+Zzz.js には、さらに以下の仕組みが追加されています
+
+- `//{@assert ... //}@assert` や Valid.js による、実行時引数の範囲チェックと型チェック
+    ```js
+    //{@assert
+        _if(!Valid.type(変数名, "型1/型2"), "エラーメッセージ");
+    //}@asseer
+    ```
+
+- global["Foo"] が定義済みの場合に、global["Foo"] を上書きせず global["Foo_"] を定義する
+    ```js
+    if (global["Zzz"]) {
+        global["Zzz_"] = Zzz; // already exsists
+    } else {
+        global["Zzz"]  = Zzz;
+    }
+    ```
+
+
+
+
+
+
+[WebModule idiom]: #WebModuleIdiom
+[CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
+[AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
+[Asynchronous Module Definition]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
+[Closure Compiler]: https://code.google.com/p/closure-compiler/
