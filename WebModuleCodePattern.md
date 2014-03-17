@@ -385,9 +385,9 @@ WebModule idiom( `(this || 0).self || global` ) は各プラットフォーム�
 
 | プラットフォーム   | 評価             |
 |-----------------|-----------------|
-| Node.js         | `((undefined ││ 0).self ││ global)` → global → global Object  |
-| WebWorkers      | `((WorkerGlobalScope ││ 0).self ││ undefined)` → WorkerGlobalScope.self → global Object |
-| Browser(ES5 strict mode) | `((window ││ 0).self ││ undefined)` → window.self → global Object |
+| Node.js         | `((undefined ││ 0).self ││ global)`<br />→ `((0).self ││ global)`<br />→ `((undefined ││ global)`<br />→ (global)<br />→ global Object  |
+| WebWorkers      | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ global Object |
+| Browser(ES5 strict mode) | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)` → global Object |
 
 このイディオムにより、どのような環境においても Global Object (Top Level Object) を取得することができます。
 
