@@ -41,7 +41,7 @@ WebModuleコードパターンは、既に [Task.js](https://github.com/uupaa/Ta
 
 ## 様々なプラットフォームで動作するようにモジュール化する
 
-Browser でしか動作しない JavaScript ソースコードを、Node や Worker でも動作するように、 WebModuleコードパターンで記述しなおしてみましょう。
+Browser でしか動作しない JavaScript ソースコードを、Node.js や WebWorkers でも動作するように、 WebModuleコードパターンで記述しなおしてみましょう。
 
 以下は、`Class` を定義するコード( Class.js )と、その利用例です。
 
@@ -70,7 +70,7 @@ new Class().method("JavaScriptModule"); // "Hello JavaScriptModule"
 </script>
 ```
 
-これを、以下のように、Worker と Node でも使えるようにモジュール化します。
+これを、以下のように、Node.js や WebWorkers でも使えるようにモジュール化します。
 
 ```js
 importScripts("Class.js");
@@ -104,7 +104,7 @@ Class.js に施す拡張は、以下の通りです。
     - API 一覧を把握をしたいだけなのに、ソースコードを最後まで査読するのは時間の無駄です
     - ヘッダとボディを分離する事で、このような無駄を無くす事ができます
 
-1. Node でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
+1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
     ```js
     // before
 
@@ -199,10 +199,10 @@ Class.js に施す拡張は、以下の通りです。
     ```
 
 
-### Node, Worker, Browser のグローバルオブジェクトを取得する
+### Node.js, Browser, WebWorkers の各環境でグローバルオブジェクトを取得する
 
 global オブジェクトの導出部分を改良しましょう。
-コードの末尾を [WebModuleIdiom][] ( `(this || 0).self || global` )の形に書き換えると、
+コードの末尾を [WebModule idiom][] ( `(this || 0).self || global` )の形に書き換えると、
 モジュールの内側から、global オブジェクトにアクセス可能になり、
 モジュールのエクスポートが簡単になります。
 
@@ -224,7 +224,7 @@ global オブジェクトの導出部分を改良しましょう。
 
 ### プラットフォーム判定用の定数を追加する
 
-先ほどの書き換えで、Node, Worker, Browser の global オブジェクトが取得可能になりました。  
+先ほどの書き換えで、Node.js, Browser, WebWorkers の global オブジェクトが取得可能になりました。  
 つぎは、プラットフォームを判別する定数を追加してみましょう。
 
 variable ブロックに3行追加します。
