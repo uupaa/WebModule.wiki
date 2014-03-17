@@ -7,7 +7,7 @@ WebModule の目標は、Module Loader ライブラリを提供して終わり�
 ## WebModule Overview
 WebModule は、以下の要素から構成されています。
 
-1. [WebModuleCodePattern][] をベースとした、どこでも動作するコードを書く下地を提供します
+1. [WebModuleコードパターン][] をベースとした、どこでも動作するコードを書く下地を提供します
 2. [Closure Compiler][] と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 3. Node.js, Browser, WebWorkers の各環境で一斉にテストする仕組みを提供します
 4. [JSHint][] や [Plato][] と連携し、コードの品質を改善し維持するための仕組みを提供します
@@ -17,14 +17,14 @@ WebModule は、以下の要素から構成されています。
 
 WebModule をベースとしたモジュールを開発する具体的な流れについては、[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
 
-## WebModuleCodePattern をベースとした、どこでも動作するコードを書く下地を提供します
+## WebModuleコードパターン をベースとした、どこでも動作するコードを書く下地を提供します
 
-[WebModuleCodePattern][] は新しいモジュールの設計パターンです。
+[WebModuleコードパターン][] は新しいモジュールの設計パターンです。
 
-WebModuleCodePattern に沿ってコードを生成することで、  
+WebModuleコードパターン に沿ってコードを生成することで、  
 Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を記述できます。
 
-[WebModule/lib/Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) が WebModuleCodePattern で記述されています。
+[WebModule/lib/Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) が WebModuleコードパターン で記述されています。
 
 
 
@@ -94,7 +94,7 @@ Closure Compiler の機能により、
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
-[WebModuleCodePattern] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
+[WebModuleコードパターン] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
 ソースコード内には詳細にコメントを書かず、残すべき情報は、GitHub/wiki に記述するようにします。
 
 詳しくは、https://github.com/uupaa/Help.js/wiki/Help を参照してください。
@@ -103,10 +103,10 @@ Closure Compiler の機能により、
 
 ## モジュールの管理とエコシステム化のためのワークフローを提供します
 
-ここまでの事をまとめると、
+ここまでの事をまとめます。
 
-- WebModule をベースに作業を進めると、以下の特典が受けられる
-    - WebModuleCodePattern という雛形があるので、モジュールの書き方でアレコレ迷う時間が不要になる
+- WebModule をベースに作業を進めると、色々とお得になる
+    - 雛形(WebModuleコードパターン)があるため、モジュールの書き方でアレコレ迷う時間が不要になる
     - どこでも動作するコードを書ける
     - 実行速度とバイナリサイズを両立したコードを記述する下地が備わっている
     - テストの為の環境が備わっており、テストが可能なようにモジュールを設計することを強制される
@@ -128,7 +128,7 @@ WebModule を導入することで、
 といった **3ない** を予防できます。
 
 
-
+[WebModuleコードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
