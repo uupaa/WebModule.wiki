@@ -1,30 +1,27 @@
-WebModule を元に作成したモジュールの package.json は、以下のようになっています。
+`node ../WebModule/clone GITHUB_USER_NAME` コマンドで作成したモジュール(MyWebModule)の package.json は、以下のようになっています。
 
 ```json
 {
-  "name":           "uupaa.foo.js",
-  "version":        "0.0.3",
-  "description":    "The WebModule is module template for Mobile Web Application.",
-  "url":            "https://github.com/uupaa/Foo.js",
-  "keywords":       ["Foo", "util", "uupaa", "WebModule"],
+  "name":           "mywebmodule",
+  "version":        "0.0.0",
+  "description":    "...",
+  "url":            "https://github.com/uupaa/MyWebModule",
+  "keywords":       ["MyWebModule", "util", "uupaa", "WebModule"],
   "repository": {
     "type":         "git",
-    "url":          "https://github.com/uupaa/Foo.js.git"
+    "url":          "https://github.com/uupaa/MyWebModule.js.git"
   },
   "scripts": {
-    "watch":        "node node_modules/uupaa.watch.js --verbose --action build ./lib/Foo.js",
-    "build":        "node node_modules/uupaa.minify.js --module all --output ./lib/Foo.min.js --verbose --keep --pretty",
-    "build-simple": "node node_modules/uupaa.minify.js --module all --output ./lib/Foo.min.js --verbose --keep --pretty --nowrap --simple",
-    "build-release":"node node_modules/uupaa.minify.js --module all --output ./lib/Foo.min.js --verbose",
-    "tsc":          "tsc -m commonjs -d ./alt/Foo.ts; cp -f ./alt/Foo.js ./lib/Foo.js; npm run build-simple",
+    "watch":        "node node_modules/uupaa.watch.js --verbose --action build",
+    "build":        "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty",
+    "build-simple": "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty --nowrap --simple",
+    "build-release":"node node_modules/uupaa.minify.js --verbose --strict --module",
     "test":         "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js; open test/index.html",
-    "lint":         "node lint/plato.js; open lint/plato/index.html"
+    "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
   },
-  "build": {
-    "all": { "lib/Foo.js": "" },
-    "node": { },
-    "worker": { },
-    "browser": { }
+  "x-build": {
+    "inputs":       ["lib/MyWebModule.js"],
+    "output":       "lib/MyWebModule.min.js"
   },
   "dependencies": {
   },
@@ -34,6 +31,7 @@ WebModule を元に作成したモジュールの package.json は、以下の�
     "uupaa.task.js":    "",
     "uupaa.test.js":    "",
     "uupaa.watch.js":   "",
+    "uupaa.plato.js":   "",
     "uupaa.minify.js":  ""
   },
   "lib":            "./lib/",
@@ -54,7 +52,7 @@ npm で管理しているパッケージ名は、npm 全体でユニークな名
 - 大抵の名前は、既にどこかの誰かに取得されています
 - name に利用可能な文字種は aからz, 0から9, ドットとアンダーバーだけです(アルファベットの大文字は利用できません)
 
-パッケージ名には、先頭部分にユーザ名などのプリフィクスを付与し、ユニークな名前にすることをおすすめします。
+WebModule では、パッケージ名の先頭部分に、GitHubのユーザ名をプリフィクスとして追加し、ユニークな npm パッケージ名にすることをお勧めします。
 
 ```js
 {
@@ -74,7 +72,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 
 ```js
 {
-  "name":           "uupaa.foo.js",     // aからz, 0から9, ドットとアンダーバーが利用できます
+  "name":           "uupaa.nywebmodule.js",
   "version":        "0.0.3",            // major.minor.patch のバージョン番号です。互換性を破壊する変更を行った場合は major を +1 します
   "description":    "...",              // モジュールの特徴を簡潔に説明します
   "keywords":       [..., "WebModule"], // npm search コマンド用の検索ワードを指定します。ここには必ず "WebModule" を入れてください
@@ -86,20 +84,16 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 <a id="wiki-build" name="wiki-build"></a>
 ## ビルドに必要な情報を追加する
 
-必要に応じて、package.json の `build` に、ビルドするために必要なソースコードのパスを追加します。
+必要に応じて、package.json の `x-build` に、ビルドするために必要なソースコードのパスを追加します。
 
-`build.all` には、node, worker, browser で共通のファイルを記述し、  
-`build.node` には `npm run build --module node` で必要となるファイルを記述します。
+`x-build.inputs` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定し、  
+`x-build.output` には 出力ファイルを指定します。
 
 ```js
-{
-  "build": {
-    "all": { "lib/Foo.js", "" },   // npm run build --module all でビルドするファイルを指定します
-    "node": { },                   // npm run build --module node でビルドするファイル(差分)を指定します
-    "worker": { },                 // npm run build --module worker でビルドするファイル(差分)を指定します
-    "browser": { }                 // npm run build --module browser でビルドするファイル(差分)を指定します
-  }
-}
+  "x-build": {
+    "inputs":       ["lib/MyWebModule.js"],
+    "output":       "lib/MyWebModule.min.js"
+  },
 ```
 
 ## 依存する外部モジュールを dependencies に追加する
