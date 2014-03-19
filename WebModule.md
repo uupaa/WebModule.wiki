@@ -1,6 +1,6 @@
 WebModule は、Mobile WebApplication に最適な JavaScript モジュールを作成し、提供する仕組みの総称です。
 
-スライド [新しいモジュールパターン WebModule について](http://uupaa.github.io/Slide/slide/WebModule/index.html) をご覧ください。
+スライド [WebModule](http://uupaa.github.io/Slide/slide/WebModule/index.html) をご覧ください。
 
 WebModule の目標は、Moduleの仕様を決めたり、Loaderライブラリを提供することではなく、
 コードが作成された後のライフサイクルも含めた品質管理と、
