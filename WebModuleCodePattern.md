@@ -19,10 +19,7 @@ WebModuleコードパターンも含め、CommonJS、 AMD が、3〜5年後に�
 
 [Firefox の ES6 の実装状況をみると](https://developer.mozilla.org/en-US/docs/Web/JavaScript/ECMAScript_6_support_in_Mozilla) ES6::modules の実装も、そう遠くない未来に見えます。
 
-# はじめに
-近年の JavaScript は利用シーンが拡大しており、クライアントサイドだけではなくサーバサイドやスレッドといった様々なプラットフォームで動作するモジュール化が開発速度を加速するという考え方が定着してきました。
-
-これまでのモジュール化の方法には、 Common.js 方式と、AMD(Asynchronous Module Definition) 方式などがありました。  
+# CommonJS, AMD, WebModule の比較
 
 | idiom              | Module pattern |
 |--------------------|-----------------------------|
@@ -31,8 +28,6 @@ WebModuleコードパターンも含め、CommonJS、 AMD が、3〜5年後に�
 | `define(...)`        | [Asynchronous Module Definition][] |
 | `module ...` `export ...` `import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
 | `(function(global) { ... })((this ││ 0).self ││ global)` | [WebModule idiom][] | 
-
-しかし、Common.js や AMD は、今後の Mobile WebApplication で主流となるであろう WebWorkers を直接的にサポートしていません。
 
 このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModuleコードパターン)を提案します。
 
