@@ -1,12 +1,21 @@
 WebModule は、Mobile WebApplication に最適な JavaScript モジュールを作成し、提供する仕組みの総称です。
 
-スライド [WebModule](http://uupaa.github.io/Slide/slide/WebModule/index.html) をご覧ください。
+まずは、[WebModule](http://uupaa.github.io/Slide/slide/WebModule/index.html) のスライドをご覧ください。
 
-WebModule の目標は、Moduleの仕様を決めたり、Loaderライブラリを提供することではなく、
+WebModule をベースとしたモジュールを開発する具体的な流れについては、[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
+
+
+
+# WebModule の目的はソリューションの提供
+
+WebModule の目標は、Module の API を策定したり、Loader ライブラリを提供することではなく、
 コードが作成された後のライフサイクルも含めた品質管理と、
 コンテンツを作成するためのワークフローを前進させる、ソリューションを提供することです。
 
-## WebModule Overview
+
+
+# WebModule Overview
+
 WebModule は、以下の要素から構成されています。
 
 1. [WebModuleコードパターン][] をベースとした、どこでも動作するコードを書く下地を提供します
@@ -17,13 +26,13 @@ WebModule は、以下の要素から構成されています。
 6. ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
 7. モジュールの管理とエコシステム化のためのワークフローを提供します
 
-WebModule をベースとしたモジュールを開発する具体的な流れについては、[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
 
-## WebModuleコードパターン をベースとした、どこでも動作するコードを書く下地を提供します
+
+## WebModuleコードパターンをベースとした、どこでも動作するコードを書く下地を提供します
 
 [WebModuleコードパターン][] は新しいモジュールの設計パターンです。
 
-WebModuleコードパターン に沿ってコードを生成することで、  
+WebModuleコードパターンに沿ってコードを生成することで、  
 Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を記述できます。
 
 [WebModule/lib/Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) が WebModuleコードパターン で記述されています。
@@ -33,15 +42,13 @@ Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を
 ## Closure Compiler と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 
 WebModule は、[Closure Compiler][] でコンパイルを行い、  
-コードの短縮、難読化と、不要なコードの除去やインライン展開を行います([Minify.js][] の機能です)。 
+コードの短縮、難読化と、不要なコードの除去やインライン展開を行います(これは [Minify.js][] の機能です)。 
 
 開発中は `$ npm run build`, `$ npm run build-simple` でテストを行い、  
 リリース時は、`$ npm run build-release` で依存モジュールを結合した状態でビルドします。
 
 Closure Compiler の機能により、  
-[CommonJS][], [AMD][] スタイルで書かれたモジュールを WebModule をベースとしたモジュールと結合することも可能です。
-
-`$ npm run tcs` で TypeScript のビルドもサポートしています。 
+[CommonJS][], [AMD][] スタイルで書かれたモジュールを WebModule モジュールと結合することも可能です。
 
 
 
@@ -50,8 +57,9 @@ Closure Compiler の機能により、
 `$ npm run test` で、Node.js, Browser, WebWorkers の環境でテストを実行し結果を表示します。
 
 また、`$ npm run build` でビルドしたコードでも同様のテストを行い、  
-「ビルド後のコードが動作していない事に気が付かずコミットしていた」という、  
-ありがちなヒューマンエラーが発生する可能性をゼロにします。
+「ビルドしたコードが壊れている事に気付かずコミットしてしまった」という、  
+ありがちなヒューマンエラーの発生を抑止します。
+
 
 
 
@@ -61,8 +69,8 @@ Closure Compiler の機能により、
 
 ![](http://gyazo.com/8e43b702ed63c8fa691fee550b8b8e59.png)
 
-コードの複雑度が測定され、問題のある箇所が指摘されます。  
-また将来問題が起きそうな箇所もプロットされます。
+コードの複雑度を測定し、問題のある箇所を指摘します。  
+将来問題が起きそうな箇所も表示します。
 
 ![](http://gyazo.com/6ef86bde1fab07584b92f3e9f9cc0ddd.png)
 
