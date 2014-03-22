@@ -99,7 +99,7 @@ Closure Compiler の機能により、
       <a href="https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo">https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo</a>
   Google.search( Foo ):
       <a href="http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo">http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo</a>
-```
+</pre>
 
 
 ## ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
