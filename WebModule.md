@@ -85,18 +85,20 @@ Closure Compiler の機能により、
 
 ![](http://gyazo.com/e45530fc9958071960fd106a13948a1a.png)
 
-```js
+<pre>
 > Foo.help
 
-  function Foo() { // @help: Foo
+  function Foo(value) { // @arg Number: the value.
+                        // @help: Foo
+      this._value = value;
   }
 
+  GitHub repository:
+      <a href="https://github.com/uupaa/Foo.js">https://github.com/uupaa/Foo.js</a>
   GitHub wiki page:
-      https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo
+      <a href="https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo">https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo</a>
   Google.search( Foo ):
-      http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo
-  JavaScriptSpec.search( Foo ):
-      http://www.google.com/search?btnI=I%27m+Feeling+Lucky&lr=lang_ja&ie=UTF-8&oe=UTF-8&q=MDN%20Foo
+      <a href="http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo">http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo</a>
 ```
 
 
