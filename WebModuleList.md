@@ -1,63 +1,77 @@
 現在提供している WebModule の一覧です。  
 まだまだ数は少ないですが、鋭意作成中です。
 
-| WebModule name    | Kind                    | Target   | [State](#State)   | Function      |
-|-------------------|-------------------------|----------|---------|----------------|
-| [AudioSpec.js][]  | Sound, Spec, Detection  | Browser  | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
-| [Base64.js][]     | Codec, Polyfill         | All      | Stable  | Base64 の実装  |
-| [Browser.js][]    | Spec, Detection         | Browser  | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
-| [ByteArray.js][]  | Codec, UTF8, Array      | All      | Stable  | UINT8ユティリティ |
-| [ClassExtend.js][] | OOP, Class             | All      | Stable  | クラスベースOOP |
-| [Clock.js][]      | Clock, Timer            | All      | Unstable | VSyncに合わせたクロックの提供。負荷軽減 |
-| [Clone.js][]      | StructuredClone         | All      | Experimental | オブジェクトのクローン |
-| [Console.js][]    | Polyfill                | Worker   | Experimental | console.log |
-| [Device.js][]     | Spec, Device, Detection | All      | Unstable | デバイスの静的なスペック情報 |
-| [Doubler.js][]    | Codec                   | All      | Experimental | SQLiteにバイナリデータを2倍格納するコーデック |
-| [Easing.js][]     | Animation               | All      | Stable  | Easing 関数 |
-| [ES.js][]         | ES5, ES6, Polyfill      | All      | Unstable | ES5, ES6 の Polyfill |
-| [EventListener.js][] | EventListener        | All      | Unstable | イベントリスナの基本機能 |
-| [Extend.js][]     | Extend, Mixin, Polyfill | All      | Stable  | defineProperty による NativeObject の拡張 |
-| [Foo.js][]        | WebModule, Example      | All      | Stable  | WebModule 学習用 |
-| [Help.js][]       | OnlineReference         | Browser  | Stable  | ブラウザと連携したオンラインリファレンス |
-| [HMAC.js][]       | HMAC                    | All      | Stable  | HMAC_MD5, HMAC_SHA1 |
-| [JSON.js][]       | Tools, JSON             | Node.js  | Stable  | ツールチェーン用JSON変換機能 |
-| [Mail.js][]       | MessagePassing          | All      | Experimental | メッセージパッシング。疎結合の促進 |
-| [Matrix2D.js][]   | Matrix, 2D              | All      | Stable  | SVG, Canvas 用の2D Matrix |
-| [MD5.js][]        | Codec                   | All      | Stable  | MD5 |
-| [Minify.js][]     | Tools, Compiler, Minifier | Node.js  | Stable  | ClosureCompiler, Minifier, モジュールの結合 |
-| [NodeProxy.js][]  | XHR, Polyfill           | Node.js  | Experimental | Node.js 向け XMLHttpRequest 互換機能 |
-| [PageVisibilityEvent.js][] | Event, UI, Polyfill | Browser  | Stable  | Page Visibility Event |
+| WebModule name    | Kind                    | [Target](#Target) | [State](#State)   | Function      |
+|-------------------|-------------------------|---------|---------|----------------|
+| [AudioSpec.js][]  | Sound, Spec, Detection  | Browser | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
+| [Base64.js][]     | Codec, Polyfill         | All     | Stable  | Base64 の実装  |
+| [Browser.js][]    | Spec, Detection         | Browser | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
+| [ByteArray.js][]  | Codec, UTF8, Array      | All     | Stable  | UINT8ユティリティ |
+| [ClassExtend.js][] | OOP, Class             | All     | Stable  | クラスベースOOP |
+| [Clock.js][]      | Clock, Timer            | All     | Unstable | VSyncに合わせたクロックの提供。負荷軽減 |
+| [Clone.js][]      | StructuredClone         | All     | Experimental | オブジェクトのクローン |
+| [Console.js][]    | Polyfill                | Worker  | Experimental | console.log |
+| [Device.js][]     | Spec, Device, Detection | All     | Unstable | デバイスの静的なスペック情報 |
+| [Doubler.js][]    | Codec                   | All     | Experimental | SQLiteにバイナリデータを2倍格納するコーデック |
+| [Easing.js][]     | Animation               | All     | Stable  | Easing 関数 |
+| [ES.js][]         | ES5, ES6, Polyfill      | All     | Unstable | ES5, ES6 の Polyfill |
+| [EventListener.js][] | EventListener        | All     | Unstable | イベントリスナの基本機能 |
+| [Extend.js][]     | Extend, Mixin, Polyfill | All     | Stable  | defineProperty による NativeObject の拡張 |
+| [Foo.js][]        | WebModule, Example      | All     | Stable  | WebModule 学習用 |
+| [Help.js][]       | OnlineReference         | Browser | Stable  | ブラウザと連携したオンラインリファレンス |
+| [HMAC.js][]       | HMAC                    | All     | Stable  | HMAC_MD5, HMAC_SHA1 |
+| [JSON.js][]       | Tools, JSON             | Node    | Stable  | ツールチェーン用JSON変換機能 |
+| [Mail.js][]       | MessagePassing          | All     | Experimental | メッセージパッシング。疎結合の促進 |
+| [Matrix2D.js][]   | Matrix, 2D              | All     | Stable  | SVG, Canvas 用の2D Matrix |
+| [MD5.js][]        | Codec                   | All     | Stable  | MD5 |
+| [Minify.js][]     | Tools, Compiler, Minifier | Node  | Stable  | ClosureCompiler, Minifier, モジュールの結合 |
+| [NodeProxy.js][]  | XHR, Polyfill           | Node    | Experimental | Node.js 向け XMLHttpRequest 互換機能 |
+| [PageVisibilityEvent.js][] | Event, UI, Polyfill | Browser | Stable  | Page Visibility Event |
 | [ParticleBench.js][] | Bench, Worker, TestBed | Browser | Stable | FPSの測定と、ペイロード機能 |
-| [Plato.js][]      | Tools, CodeCoverage     | Node.js  | Stable  | コードカバレッジ, 品質の見える化 |
+| [Plato.js][]      | Tools, CodeCoverage     | Node    | Stable  | コードカバレッジ, 品質の見える化 |
 | [Proxy.js][]      | XHR, Polyfill           | Browser, Worker | Experimental | XMLHttpRequest ラッパー。キャッシュプロキシ |
-| [Ruby.js][]       | Ruby, Utility           | All      | Experimental | Array, String, Number のユティリティ機能 |
-| [SHA1.js][]       | Codec                   | All      | Stable  | SHA1 |
-| [Sort.js][]       | Sort                    | All      | Stable  | Natソート, ランダムソート |
-| [Sound.js][]      | Sound, SoundSplite, Mobile | Browser  | Under Construction | モバイル対応のBGM,SE再生機能 |
-| [Spec.js][]       | Spec, Detection         | All      | Stable  | スペック |
-| [Task.js][]       | Task, Flow, Async       | All      | Stable  | 同期/非同期,並列/直列,待ち合わせ |
-| [Test.js][]       | Test                    | All      | Stable  | 6通りの環境で同時にテスト |
-| [UID.js][]        | ID, Example             | All      | Stable  | WebModule 学習用 |
-| [URI.js][]        | URI, URL, Utility       | All      | Stable  | URLの変換と分解,ユティリティ |
-| [UserAgent.js][]  | Browser, Detection      | Browser  | Stable  | ユーザエージェントから機種IDを特定 |
-| [UTF8.js][]       | Unicode, UTF8, Codec    | All      | Stable  | UTF16とUTF8の相互変換 |
-| [Valid.js][]      | Assert, Validator       | All      | Stable  | Assertion, 型チェック, キーワードチェック |
-| [Watch.js][]      | Tools                   | Node.js  | Stable  | ツールチェーン用のwatch機能 |
-| [WebModule][]     | WebModule               | All      | Stable  | WebModule のひな形を生成 |
-| [WebWorker.js][]  | Worker                  | Browser  | Unstable | Worker ラッパー |
-| [WordArray.js][]  | Code, UCS2, Array       | All      | Stable  | UINT16ユティリティ |
-| [XORShift.js][]   | Random                  | All      | Stable  | 再現性のある乱数を生成 |
+| [Ruby.js][]       | Ruby, Utility           | All     | Experimental | Array, String, Number のユティリティ機能 |
+| [SHA1.js][]       | Codec                   | All     | Stable  | SHA1 |
+| [Sort.js][]       | Sort                    | All     | Stable  | Natソート, ランダムソート |
+| [Sound.js][]      | Sound, SoundSplite, Mobile | Browser | Under Construction | モバイル対応のBGM,SE再生機能 |
+| [Spec.js][]       | Spec, Detection         | All     | Stable  | スペック |
+| [Task.js][]       | Task, Flow, Async       | All     | Stable  | 同期/非同期,並列/直列,待ち合わせ |
+| [Test.js][]       | Test                    | All     | Stable  | 6通りの環境で同時にテスト |
+| [UID.js][]        | ID, Example             | All     | Stable  | WebModule 学習用 |
+| [URI.js][]        | URI, URL, Utility       | All     | Stable  | URLの変換と分解,ユティリティ |
+| [UserAgent.js][]  | Browser, Detection      | Browser | Stable  | ユーザエージェントから機種IDを特定 |
+| [UTF8.js][]       | Unicode, UTF8, Codec    | All     | Stable  | UTF16とUTF8の相互変換 |
+| [Valid.js][]      | Assert, Validator       | All     | Stable  | Assertion, 型チェック, キーワードチェック |
+| [Watch.js][]      | Tools                   | Node    | Stable  | ツールチェーン用のwatch機能 |
+| [WebModule][]     | WebModule               | All     | Stable  | WebModule のひな形を生成 |
+| [WebWorker.js][]  | Worker                  | Browser | Unstable | Worker ラッパー |
+| [WordArray.js][]  | Code, UCS2, Array       | All     | Stable  | UINT16ユティリティ |
+| [XORShift.js][]   | Random                  | All     | Stable  | 再現性のある乱数を生成 |
 
+
+<a name="Target">
+## Target
+
+Target は、WebModule の動作環境についてです。
+
+| Target  | 想定する実行環境    |
+|---------|---------------------|
+| Browser | ブラウザ向けに機能を提供しています    |
+| Worker  | WebWorkers 向けに機能を提供しています |
+| Node    | Node.js 向けに機能を提供しています    |
+| All     | 全ての環境向けに機能を提供しています  |
 
 <a name="State">
 ## State
 
-| State | 利用可能 | 状態 |
+State は、WebModule の安定度についてです。
+
+| State | 利用可否 | 状態 |
 |-------|------|--------|
-| Stable | 広く利用可能 | 安定しています |
-| Unstable | 利用は可能だが注意が必要 | 定期的にデータの追加や調整・修正が行われています |
-| Experimental | 開発者向け | 実験的なモジュールです。仕様の変更がありえます。おそらくテストも不十分です |
-| Under Construction | 利用不能 | 作成中です |
+| Stable | ◎ 広く利用可能 | 安定しています |
+| Unstable | ○ 利用は可能だが注意が必要 | 定期的にデータの追加や調整・修正が行われています |
+| Experimental | △ 開発者向け | 実験的なモジュールです。<br />仕様の変更がありえます。<br />おそらくテストも不十分です |
+| Under Construction | × 利用不能 | 作成中です |
 
 
 
@@ -106,4 +120,5 @@
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
+
 
