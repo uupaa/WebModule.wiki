@@ -1,4 +1,25 @@
-# WebModules
+# WebModule の考え方
+
+WebModule は、数千〜数万行の巨大なライブラリ(10徳ナイフ)で問題を解決するスタイルではありません、  
+100行〜1000行ほどの小さなモジュールをレゴブロックのように組み合わせる事で問題を解決していきます。
+
+このような考え方は、  
+UNIXでは「一つのことを行い、またそれをうまくやるプログラムを書け」「協調して動くプログラムを書け」と表現され、  
+["Zen of Python"](http://python-history.blogspot.jp/2009/01/pythons-design-philosophy.html)([日本語訳](http://python-history-jp.blogspot.jp/2009/04/python.html)) においても以下の言葉を使って表現されています
+
+- Beautiful is better than ugly. (醜さよりも美しさ)
+- Explicit is better than implicit. (不言実行よりも有言実行)
+- Simple is better than complex. (複雑よりもシンプル)
+- Complex is better than complicated. (入り組んだ１行よりも、複数行のコード)
+- Flat is better than nested. (深い階層よりも平坦な階層)
+- Sparse is better than dense. (過密なコードよりも疎なコード)
+- Readability counts. (読みやすさに勝るものなし)
+- (略...)
+
+
+# WebModules 
+
+現在提供している WebModule の一覧です。  
 
 | module name       | kind                    | target   | state   | function      |
 |-------------------|-------------------------|----------|---------|----------------|
@@ -95,7 +116,6 @@
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
-
 
 
 
