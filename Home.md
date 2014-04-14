@@ -14,8 +14,17 @@ UNIXでは「一つのことを行い、またそれをうまくやるプログ�
 - Flat is better than nested. (深い階層よりも平坦な階層)
 - Sparse is better than dense. (過密なコードよりも疎なコード)
 - Readability counts. (読みやすさに勝るものなし)
-- (略...)
+- If the implementation is hard to explain, it's a bad idea. (説明が大変なら、それは悪いアイディアだ)
+- If the implementation is easy to explain, it may be a good idea. (説明が簡単なら、それはいいアイディアだろう)
 
+さらに、
+
+- テストがあり、テストされている
+- 概念的ではなく、血の通った分かりやすいドキュメントがある
+- カバレッジがあり、一定以上の品質を担保している
+- どこでも動く。どこからでもアクセスできる
+
+といった事が重要と考えています。
 
 # WebModules 
 
