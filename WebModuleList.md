@@ -49,6 +49,7 @@
 | [XORShift.js][]   | Random                  | All      | Stable  | 再現性のある乱数を生成 |
 
 
+<a name="State">
 ## State
 
 | State | 意味 |
