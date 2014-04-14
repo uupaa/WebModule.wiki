@@ -2,7 +2,7 @@
 
 | module name       | kind                    | target   | state   | function      |
 |-------------------|-------------------------|----------|---------|----------------|
-| [AudioSpec.js][]  | Sound, Spec, Detection  | Browser  | Stable  | サポートしているサウンドフォーマットの特定 |
+| [AudioSpec.js][]  | Sound, Spec, Detection  | Browser  | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
 | [Base64.js][]     | Codec, Polyfill         | All      | Stable  | Base64 の実装  |
 | [Browser.js][]    | Spec, Detection         | Browser  | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
 | [ByteArray.js][]  | Codec, UTF8, Array      | All      | Stable  | UINT8ユティリティ |
