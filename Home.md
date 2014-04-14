@@ -29,6 +29,7 @@ UNIXでは「一つのことを行い、またそれをうまくやるプログ�
 # WebModules 
 
 現在提供している WebModule の一覧です。  
+まだまだ数は少ないですが、必要なモジュールはいずれ全て揃える予定です。
 
 | module name       | kind                    | target   | state   | function      |
 |-------------------|-------------------------|----------|---------|----------------|
@@ -125,7 +126,6 @@ UNIXでは「一つのことを行い、またそれをうまくやるプログ�
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
-
 
 
 
