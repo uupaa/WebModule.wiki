@@ -54,12 +54,12 @@
 
 Target は、WebModule の動作環境についてです。
 
-| Target  | 想定する実行環境    |
+| Target  | 利用可能な実行環境    |
 |---------|---------------------|
-| Browser | ブラウザ向けに機能を提供しています    |
-| Worker  | WebWorkers 向けに機能を提供しています |
-| Node    | Node.js 向けに機能を提供しています    |
-| All     | 全ての環境向けに機能を提供しています  |
+| Browser | ブラウザで利用可能です    |
+| Worker  | WebWorkers で利用可能です |
+| Node    | Node.js で利用可能です    |
+| All     | 全ての環境で利用可能です  |
 
 <a name="State">
 ## State
