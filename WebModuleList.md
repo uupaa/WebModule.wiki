@@ -8,15 +8,15 @@
 | [Browser.js][]    | Spec, Detection         | Browser | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
 | [ByteArray.js][]  | Codec, UTF8, Array      | All     | Stable  | UINT8ユティリティ |
 | [ClassExtend.js][] | OOP, Class             | All     | Stable  | クラスベースOOP |
-| [Clock.js][]      | Clock, Timer            | All     | Unstable | VSyncに合わせたクロックの提供。負荷軽減 |
+| [Clock.js][]      | Clock, Timer            | All     | Unstable | 負荷軽減を目的としたベースクロックを提供 |
 | [Clone.js][]      | StructuredClone         | All     | Experimental | オブジェクトのクローン |
 | [Console.js][]    | Polyfill                | Worker  | Experimental | console.log |
 | [Device.js][]     | Spec, Device, Detection | All     | Unstable | デバイスの静的なスペック情報 |
-| [Doubler.js][]    | Codec                   | All     | Experimental | SQLiteにバイナリデータを2倍格納するコーデック |
+| [Doubler.js][]    | Codec                   | All     | Experimental | バイナリデータを2倍圧縮(SQLite用) |
 | [Easing.js][]     | Animation               | All     | Stable  | Easing 関数 |
 | [ES.js][]         | ES5, ES6, Polyfill      | All     | Unstable | ES5, ES6 の Polyfill |
 | [EventListener.js][] | EventListener        | All     | Unstable | イベントリスナの基本機能 |
-| [Extend.js][]     | Extend, Mixin, Polyfill | All     | Stable  | defineProperty による NativeObject の拡張 |
+| [Extend.js][]     | Extend, Mixin, Polyfill | All     | Stable  | ES5に準拠した NativeObject の拡張 |
 | [Foo.js][]        | WebModule, Example      | All     | Stable  | WebModule 学習用 |
 | [Help.js][]       | OnlineReference         | Browser | Stable  | ブラウザと連携したオンラインリファレンス |
 | [HMAC.js][]       | HMAC                    | All     | Stable  | HMAC_MD5, HMAC_SHA1 |
@@ -29,7 +29,7 @@
 | [PageVisibilityEvent.js][] | Event, UI, Polyfill | Browser | Stable  | Page Visibility Event |
 | [ParticleBench.js][] | Bench, Worker, TestBed | Browser | Stable | FPSの測定と、ペイロード機能 |
 | [Plato.js][]      | Tools, CodeCoverage     | Node    | Stable  | コードカバレッジ, 品質の見える化 |
-| [Proxy.js][]      | XHR, Polyfill           | Browser, Worker | Experimental | XMLHttpRequest ラッパー。キャッシュプロキシ |
+| [Proxy.js][]      | XHR, Polyfill           | Browser, Worker | Experimental | XMLHttpRequest wrapper<br />キャッシュプロキシ |
 | [Ruby.js][]       | Ruby, Utility           | All     | Experimental | Array, String, Number のユティリティ機能 |
 | [SHA1.js][]       | Codec                   | All     | Stable  | SHA1 |
 | [Sort.js][]       | Sort                    | All     | Stable  | Natソート, ランダムソート |
