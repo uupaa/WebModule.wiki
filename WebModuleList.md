@@ -41,7 +41,7 @@
 | [URI.js][]        | URI, URL, Utility       | All     | Stable  | URLの変換と分解,ユティリティ |
 | [UserAgent.js][]  | Browser, Detection      | Browser | Stable  | ユーザエージェントから機種IDを特定 |
 | [UTF8.js][]       | Unicode, UTF8, Codec    | All     | Stable  | UTF16とUTF8の相互変換 |
-| [Valid.js][]      | Assert, Validator       | All     | Stable  | Assertion, 型チェック, キーワードチェック |
+| [Valid.js][]      | Assert, Validator       | All     | Stable  | Assertion, 型とプロパティをチェック |
 | [Watch.js][]      | Tools                   | Node    | Stable  | ツールチェーン用のwatch機能 |
 | [WebModule][]     | WebModule               | All     | Stable  | WebModule のひな形を生成 |
 | [WebWorker.js][]  | Worker                  | Browser | Unstable | Worker ラッパー |
