@@ -17,14 +17,14 @@ UNIXでは「一つのことを行い、またそれをうまくやるプログ�
 - If the implementation is hard to explain, it's a bad idea. (説明が大変なら、それは悪いアイディアだ)
 - If the implementation is easy to explain, it may be a good idea. (説明が簡単なら、それはいいアイディアだろう)
 
-さらに、
+さらに、WebModule では、
 
-- テストがあり、テストされている
-- 概念的ではなく、血の通った分かりやすいドキュメントがある
+- テストされている
+- 血の通った分かりやすいドキュメントがある
 - カバレッジがあり、一定以上の品質を担保している
 - どこでも動く。どこからでもアクセスできる
 
-といった事が重要と考えています。
+といった事も重要になります。
 
 # WebModules 
 
