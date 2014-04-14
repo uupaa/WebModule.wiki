@@ -31,7 +31,7 @@
 | [Minify.js][]     | Tools, Compiler, Minifier | Node  | Stable  | ClosureCompiler, Minifier, モジュールの結合 |
 | [NodeProxy.js][]  | XHR, Polyfill           | Node    | Experimental | Node.js 向け XMLHttpRequest 互換機能 |
 | [PageVisibilityEvent.js][] | Event, UI, Polyfill | Browser | Stable  | Page Visibility Event |
-| [ParticleBench.js][] | Bench, Worker, TestBed | Browser | Stable | FPSの測定と、ペイロード機能 |
+| [ParticleBench.js][] | Bench, Worker, TestBed | Browser | Stable | 端末性能(FPS)の測定と、<br />適当な負荷を掛ける機能を提供 |
 | [Plato.js][]      | Tools, CodeCoverage     | Node    | Stable  | コードカバレッジ, 品質の見える化 |
 | [Proxy.js][]      | XHR, Polyfill           | Browser, Worker | Experimental | XMLHttpRequest wrapper<br />キャッシュプロキシ |
 | [Ruby.js][]       | Ruby, Utility           | All     | Experimental | Array, String, Number のユティリティ機能 |
