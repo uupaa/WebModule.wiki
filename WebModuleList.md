@@ -1,8 +1,7 @@
-
 現在提供している WebModule の一覧です。  
 まだまだ数は少ないですが、鋭意作成中です。
 
-| module name       | kind                    | target   | state   | function      |
+| WebModule name    | Kind                    | Target   | [State](#State)   | Function      |
 |-------------------|-------------------------|----------|---------|----------------|
 | [AudioSpec.js][]  | Sound, Spec, Detection  | Browser  | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
 | [Base64.js][]     | Codec, Polyfill         | All      | Stable  | Base64 の実装  |
@@ -49,6 +48,14 @@
 | [WordArray.js][]  | Code, UCS2, Array       | All      | Stable  | UINT16ユティリティ |
 | [XORShift.js][]   | Random                  | All      | Stable  | 再現性のある乱数を生成 |
 
+
+## State
+
+| State | 意味 |
+|-------|------|
+| Stable | 実装は安定しています。利用可能です |
+| Unstable | 定期的にデータの追加や調整・修正が行われています。利用可能ですが注意が必要です |
+| Experimental | 実験的なモジュールです。テストが不十分であったり、機能の一部が不足している状態です |
 
 
 
