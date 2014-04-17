@@ -3,4 +3,4 @@
 - [WebModuleWorkflow](./WebModuleWorkflow)
 - [WebModuleCodePattern](./WebModuleCodePattern)
 - [package.json](./package.json)
-- [for WebModule Developers](./Developer)
+- [for WebModule Developers](./Development)
