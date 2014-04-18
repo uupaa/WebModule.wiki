@@ -1,6 +1,6 @@
-# WebModule Overview
+# [WebModule](./WebModule) Overview
 
-WebModule は、以下の要素から構成されています。
+[WebModule](./WebModule) は、以下の要素から構成されています。
 
 1. [WebModuleコードパターン][] をベースとした、どこでも動作するコードを書く下地を提供します
 2. [Closure Compiler][] と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
