@@ -19,8 +19,9 @@ WebModule をベースとしたモジュールを開発する具体的な流れ�
 
 # WebModule の目的はソリューションの提供
 
-WebModule の目標は、Module の API を策定したり、  
-Loader ライブラリを提供することではありません。  
+WebModule の目的は、  
+JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、  
+Module Loader ライブラリを提供することではありません。  
 
 コードが作成された後のライフサイクルも含めた品質管理と、  
 コンテンツ作成のためのワークフローを大きく前進させる、  
