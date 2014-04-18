@@ -2,11 +2,11 @@
 
 ```json
 {
-  "name":           "mywebmodule",
-  "version":        "0.0.0",
-  "description":    "...",
-  "url":            "https://github.com/uupaa/MyWebModule",
-  "keywords":       ["MyWebModule", "util", "uupaa", "WebModule"],
+  "name":           "uupaa.mywebmodule.js",
+  "version":        "0.0.22",
+  "description":    "Module template for Mobile Web Application.",
+  "url":            "https://github.com/uupaa/MyWebModule.js",
+  "keywords":       ["WebModule"],
   "repository": {
     "type":         "git",
     "url":          "https://github.com/uupaa/MyWebModule.js.git"
@@ -16,16 +16,19 @@
     "build":        "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty",
     "build-simple": "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty --nowrap --simple",
     "build-release":"node node_modules/uupaa.minify.js --verbose --strict --module",
-    "test":         "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js; open test/index.html",
+    "test":         "npm run test-node; npm run test-browser",
+    "test-node":    "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js",
+    "test-browser": "open test/index.html",
     "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
   },
   "x-build": {
     "inputs":       ["lib/MyWebModule.js"],
-    "output":       "lib/MyWebModule.min.js"
+    "output":       "release/MyWebModule.min.js"
   },
   "dependencies": {
   },
   "devDependencies": {
+    "uupaa.console.js": "",
     "uupaa.valid.js":   "",
     "uupaa.help.js":    "",
     "uupaa.task.js":    "",
@@ -72,7 +75,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 
 ```js
 {
-  "name":           "uupaa.nywebmodule.js",
+  "name":           "uupaa.mywebmodule.js",
   "version":        "0.0.3",            // major.minor.patch のバージョン番号です。互換性を破壊する変更を行った場合は major を +1 します
   "description":    "...",              // モジュールの特徴を簡潔に説明します
   "keywords":       [..., "WebModule"], // npm search コマンド用の検索ワードを指定します。ここには必ず "WebModule" を入れてください
@@ -92,7 +95,7 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 ```js
   "x-build": {
     "inputs":       ["lib/MyWebModule.js"],
-    "output":       "lib/MyWebModule.min.js"
+    "output":       "release/MyWebModule.min.js"
   },
 ```
 
@@ -118,13 +121,14 @@ dependencies に外部モジュールを追加した場合は、追加した外�
     onmessage = function(event) {
         var baseDir = event.data.baseDir;
 
+        importScripts(baseDir + "../node_modules/uupaa.console.js/lib/Console.js");
         importScripts(baseDir + "../node_modules/uupaa.valid.js/lib/Valid.js");
         importScripts(baseDir + "../node_modules/uupaa.help.js/lib/Help.js");
         importScripts(baseDir + "../node_modules/uupaa.task.js/lib/Task.js");
         importScripts(baseDir + "../node_modules/uupaa.test.js/lib/Test.js");
         // ここに追加します
-        importScripts(baseDir + "../lib/Foo.js");
-        importScripts(baseDir + "../lib/Foo.min.js");
+        importScripts(baseDir + "../lib/MyWebModule.js");
+        importScripts(baseDir + "../release/MyWebModule.min.js");
         importScripts(baseDir + "./test.js");
 
         self.postMessage({ error: self.errorMessage || "" });
@@ -136,8 +140,8 @@ dependencies に外部モジュールを追加した場合は、追加した外�
     <script src="../node_modules/uupaa.task.js/lib/Task.js"></script>
     <script src="../node_modules/uupaa.test.js/lib/Test.js"></script>
     // ここに追加します
-    <script src="../lib/Foo.js"></script>
-    <script src="../lib/Foo.min.js"></script>
+    <script src="../lib/MyWebModule.js"></script>
+    <script src="../release/MyWebModule.min.js"></script>
     <script src="./test.js"></script>
     </body></html>
 ```
@@ -147,8 +151,8 @@ dependencies に外部モジュールを追加した場合は、追加した外�
     require("uupaa.task.js");
     require("uupaa.test.js");
     // ここに追加します
-    require("../lib/Foo.js");
-    require("../lib/Foo.min.js");
+    require("../lib/MyWebModule.js");
+    require("../release/MyWebModule.min.js");
     require("./test.js");
 ```
 
