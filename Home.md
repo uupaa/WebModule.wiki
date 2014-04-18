@@ -1,4 +1,4 @@
-- [WebModule](./WebModule)
+- [WebModule](./WebModule) ([Slide](http://uupaa.github.io/Slide/slide/WebModule/index.html))
 - [WebModuleList](./WebModuleList)
 - [WebModuleWorkflow](./WebModuleWorkflow)
 - [WebModuleCodePattern](./WebModuleCodePattern)
