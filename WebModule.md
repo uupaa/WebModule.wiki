@@ -10,10 +10,10 @@ WebModule は、
 そんな部品群を量産するための開発フローと関連ツールを提供します。
 
 まずは、[WebModule のスライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、  
-[WebModuleの概要](./WebModuleOverview) をご覧ください。
+[WebModule の概要](./WebModuleOverview) をご覧ください。
 
 WebModule をベースとしたモジュールを開発する具体的な流れについては、  
-[WebModuleWorkflow](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
+[WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
 
 
 # WebModule の目的はソリューションの提供
