@@ -1,6 +1,6 @@
-# [WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の考え方
+# [WebModule](./WebModule) の考え方
 
-[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) は、コンパクトで品質が保証されているモジュールを沢山用意することで、
+[WebModule](./WebModule) は、コンパクトで品質が保証されているモジュールを沢山用意することで、
 部品の利用率を高めるというスタイルを推奨しています。
 
 このような考え方は、  
