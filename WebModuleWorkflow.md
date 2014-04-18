@@ -2,20 +2,20 @@
 
 [WebModule][] を使ったモジュール開発のワークフローについて簡単に流れを説明します。
 
-ここでは例として ~/tmp 以下に WebModule と、WebModule をベースとした Foo.js という名前のモジュールを作成する流れを説明します。
+ここでは例として ~/WebModuleDir 以下に WebModule をクローンし、MyWebModule.js という名前のモジュールを作成する流れを説明します。
 
-1. [WebModule の実行環境をインストールします](#install_webmodule)
+1. [WebModule をローカルにクローンします](#install_webmodule)
     ```sh
     $ git clone git@github.com:uupaa/WebModule.git
     ```
 
-2. [Foo.js リポジトリを作成します](#create_foo_repository)
+2. [MyWebModule.js リポジトリを github.com に作成します](#create_foo_repository)
     ```sh
-    $ git clone git@github.com:uupaa/Foo.js.git
-    $ cd Foo.js
+    $ git clone git@github.com:uupaa/MyWebModule.js.git
+    $ cd MyWebModule.js
     ```
 
-3. [WebModule/clone で Foo.js を生成します](#clone_webmodule)
+3. [WebModule/clone で MyWebModule.js を生成します](#clone_webmodule)
     ```sh
     $ node ../WebModule/clone GITHUB-USER_NAME
     ```
@@ -29,15 +29,17 @@
 
 5. [必要な外部モジュールをインストールします](#install_dependency_modules)
     ```sh
+    $ npm install -g plato
+    $ npm install -g uupaa.compile.js
     $ npm install
     ```
 
-6. [Foo.js モジュールを実装します](#impl_foo)
+6. [MyWebModule.js モジュールを実装します](#impl_mywebmodule)
     ```sh
-    $ edit ./lib/Foo.js
+    $ edit ./lib/MyWebModule.js
     ```
 
-7. [Foo.js モジュールのテストコードを記述します](#impl_test_code)
+7. [MyWebModule.js モジュールのテストコードを記述します](#impl_test_code)
     ```sh
     $ edit ./test/test.js
     ```
@@ -59,7 +61,7 @@
 
 12. [ドキュメントを記述します](#write_documents)
     ```sh
-    https://github.com/uupaa/Foo.js/wiki/Foo
+    https://github.com/uupaa/MyWebModule.js/wiki/MyWebModule
     ```
 
 13. [モジュールを npm に公開します](#npm_publish)
@@ -74,10 +76,10 @@
 <a name="install_webmodule">
 ## WebModule の実行環境をインストールします
 
-~/tmp/WebModule に WebModule をクローンします。
+~/WebModuleDir/ 以下に WebModule をクローンします。
 
 ```sh
-$ cd ~/tmp
+$ cd ~/WebModuleDir
 $ git clone git@github.com:uupaa/WebModule.git
 ```
 
@@ -85,66 +87,128 @@ $ git clone git@github.com:uupaa/WebModule.git
 $ tree -d
 
 .
-└── WebModule
-    ├── alt
-    ├── bin
-    ├── lib
-    └── test
+└── WebModule/
+    ├── bin/                 コマンドラインから直接実行可能なファイルを設置します
+    ├── lib/                 WebModule のソースコードを格納します
+    ├── lint/                Plato が生成するファイルを格納します
+    ├── node_modules/        npm install でローカルにインストールした依存モジュールです
+    ├── release/             npm run build で生成したコンパイル後のファイルを格納します
+    ├── test/                テスト用です
+    ├── .gitignore           git に無視してほしいファイルを列挙します
+    ├── .npmignore           npm に無視してほしいファイルを列挙します
+    ├── .jshintrc            JSHint の設定ファイルです
+    ├── .travis.yml          Travis-CI の設定ファイルです
+    ├── index.js             メインファイルの雛形です
+    ├── LICENSE              ライセンスの雛形です
+    ├── package.json         package.json の雛形です
+    ├── MODULE_README.md     READMEの雛形です
+    ├── README.md            WebModule 本体の README です
+    ├── clone*               WebModule をベースとした開発を開始するためのコマンドです
+    └── push*                
+   
 ```
 
 <a name="create_foo_repository">
-## Foo.js リポジトリを作成します
+## MyWebModule.js リポジトリを作成します
 
-GitHub で Foo.js リポジトリを作成しクローンします
+GitHub で MyWebModule.js リポジトリを作成しクローンします。  
+
 
 - ![](http://gyazo.com/317ebba0237932f40488a8c0ff030eed.png)
 - ![](http://gyazo.com/439266a44a7a9103388f783bf49f3b42.png)
 - ![](http://gyazo.com/49c8008217219172ad3dfd610fccccf3.png)
 
 ```sh
-$ git clone git@github.com:uupaa/Foo.js.git
+$ git clone git@github.com:uupaa/MyWebModule.js.git
 ```
 
 ```sh
 $ tree -d
 
 .
-├── Foo.js
-│  ├── lib
-│  ├── lint
-│  │  └── plato
-│  └── test
-└── WebModule
-    ├── alt
-    ├── bin
-    ├── lib
-    └── test
+├── MyWebModule.js
+│  ├── LICENSE
+│  └── README.md
+│
+└── WebModule/
+    ├── bin/
+    ├── lib/
+    ├── lint/
+    └── test/
+    ├── (略)
+    ├── clone*
+    └── push*
 ```
 
 
 <a name="clone_webmodule">
-## WebModule/clone で Foo.js を生成します
+## WebModule/clone で MyWebModule.js を生成します
 
-Foo.js に移動し `node ../WebModule/clone GITHUB-USER-NAME` を実行し Foo.js ディレクトリ以下に雛形を作成します。
+MyWebModule.js に移動し `node ../WebModule/clone GITHUB-USER-NAME` を実行することで、  
+MyWebModule.js ディレクトリ以下に雛形を作成します。
+
+clone コマンドは、既存のファイル(LICENSE, README.md) について、上書きするかどうかを尋ねる場合があります。  
+よくわからない場合は y を押してください。
 
 ```sh
-$ cd Foo.js
+$ cd MyWebModule.js
 $ node ../WebModule/clone GITHUB-USER-NAME
 
-> mkdir: ~/tmp/Foo.js/lib/
-> clone: ~/tmp/Foo.js/lib/Foo.js            <- モジュールのソースコードです
-> mkdir: ~/tmp/Foo.js/lint/
-> mkdir: ~/tmp/Foo.js/lint/plato/           <- npm run lint が生成するファイルを格納するディレクトリです
-> mkdir: ~/tmp/Foo.js/test/                 <- npm run test で実行するファイルを格納するディレクトリです
-> clone: ~/tmp/Foo.js/test/index.html       <- Browser/WebWorkers用のファイルです
-> clone: ~/tmp/Foo.js/test/index.node.js    <- Node.js用のファイルです
-> clone: ~/tmp/Foo.js/test/test.js          <- テスト項目を格納したファイルです
-> clone: ~/tmp/Foo.js/.gitignore
-> clone: ~/tmp/Foo.js/.jshintrc             <- jshint 用の設定ファイルです
-> clone: ~/tmp/Foo.js/.npmignore
-> clone: ~/tmp/Foo.js/index.js              <- require("Foo.js") で読み込まれるファイルです
-> clone: ~/tmp/Foo.js/package.json          <- npm の設定ファイルです
-> overwrite: ~/tmp/Foo.js/README.md
+> mkdir:     ~/WebModuleDir/MyWebModule.js/lib/
+> clone:     ~/WebModuleDir/MyWebModule.js/lib/MyWebModule.js
+> mkdir:     ~/WebModuleDir/MyWebModule.js/lint/
+> mkdir:     ~/WebModuleDir/MyWebModule.js/lint/plato/
+> clone:     ~/WebModuleDir/MyWebModule.js/lint/plato/README.md
+> mkdir:     ~/WebModuleDir/MyWebModule.js/release/
+> clone:     ~/WebModuleDir/MyWebModule.js/release/README.md
+> mkdir:     ~/WebModuleDir/MyWebModule.js/test/
+> clone:     ~/WebModuleDir/MyWebModule.js/test/index.html
+> clone:     ~/WebModuleDir/MyWebModule.js/test/index.node.js
+> clone:     ~/WebModuleDir/MyWebModule.js/test/test.js
+> clone:     ~/WebModuleDir/MyWebModule.js/.gitignore
+> clone:     ~/WebModuleDir/MyWebModule.js/.jshintrc
+> clone:     ~/WebModuleDir/MyWebModule.js/.npmignore
+> clone:     ~/WebModuleDir/MyWebModule.js/.travis.yml
+> clone:     ~/WebModuleDir/MyWebModule.js/index.js
+> clone:     ~/WebModuleDir/MyWebModule.js/package.json
+> exists:    ~/WebModuleDir/MyWebModule.js/LICENSE - overwrite it? (y/n): y
+> overwrite: ~/WebModuleDir/MyWebModule.js/LICENSE
+> exists:    ~/WebModuleDir/MyWebModule.js/README.md - overwrite it? (y/n): y
+> overwrite: ~/WebModuleDir/MyWebModule.js/README.md
+```
+
+```sh
+$ tree -d
+
+.
+├── MyWebModule.js
+│  ├── bin/
+│  ├── lib/
+│  │  └── MyWebModule.js       <- モジュールのソースコードです
+│  ├── lint/
+│  │  └── plato/               <- npm run lint  が生成するファイルを格納するディレクトリです
+│  ├── release/                 <- npm run build が生成するファイルを格納するディレクトリです
+│  ├── test/                    <- npm run test  で実行するファイルを格納するディレクトリです
+│  │  ├── index.html           <- テストページです。Browser と WebWorkers のテストで必要です
+│  │  ├── index.node.js        <- テスト用のJavaScriptです。Node.js のテストで必要です
+│  │  └── test.js              <- テストロジックを記述するファイルです
+│  ├── .gitignore
+│  ├── .npmignore
+│  ├── .jshintrc
+│  ├── .travis.yml
+│  ├── index.js                 <- require("MyWebModule.js") で読み込まれるファイルです
+│  ├── package.json             <- npm の設定ファイルです
+│  ├── LICENSE
+│  └── README.md
+│
+└── WebModule/
+    ├── bin/
+    ├── lib/
+    ├── lint/
+    └── test/
+    ├── (略)
+    ├── clone*
+    └── push*
 ```
 
 
@@ -158,7 +222,7 @@ package.json の name, version, description, keywords, author を修正します
 
 <a name="set_build_target">
 ### ビルド対象のファイルを指定します
-package.json の `build` に Foo.js をビルドするために必要な JavaScript コードのパスを指定します。
+package.json の `build` に MyWebModule.js をビルドするために必要な JavaScript コードのパスを指定します。
 
 [ビルドに必要な情報を追加する](https://github.com/uupaa/WebModule/wiki/package.json#%E3%83%93%E3%83%AB%E3%83%89%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E6%83%85%E5%A0%B1%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
 を参照してください。
@@ -177,38 +241,40 @@ package.json の dependencies に必要な外部モジュールを追加しま�
 <a name="install_dependency_modules">
 ## 必要な外部モジュールをインストールします
 
-Foo.js のテストと実行に必要な npm モジュールをインストールします。
+MyWebModule.js のテストと実行に必要な npm モジュールをインストールします。
 
 ```sh
 $ npm install
 
 > npm http GET https://registry.npmjs.org/uupaa.valid.js
-> npm http GET https://registry.npmjs.org/uupaa.help.js
+> npm http GET https://registry.npmjs.org/uupaa.console.js
 > npm http GET https://registry.npmjs.org/uupaa.test.js
-> npm http GET https://registry.npmjs.org/uupaa.task.js
+> npm http GET https://registry.npmjs.org/uupaa.help.js
 > npm http GET https://registry.npmjs.org/uupaa.watch.js
+> npm http GET https://registry.npmjs.org/uupaa.plato.js
 > npm http GET https://registry.npmjs.org/uupaa.minify.js
-> npm http GET https://registry.npmjs.org/uupaa.sort.js
+> npm http GET https://registry.npmjs.org/uupaa.task.js
 ```
 
 
-<a name="impl_foo">
-## Foo.js モジュールを実装します
+<a name="impl_mywebmodule">
+## MyWebModule.js モジュールを実装します
 
-./lib/Foo.js を実装します。  
+./lib/MyWebModule.js を実装します。  
 (とりあえずは何も変更せず、そのままにします)
 
-ポイントとしては、
+要点は、
 
 - テストが可能なように実装します
 - 1 モジュールに 1 クラスが基本です
-    - 2 つ以上のクラスを公開する事も可能ですが、モジュールを分割することも検討して下さい
+    - 適切なボリューム(200〜300行程度に)モジュールを分割することも検討して下さい
+    - 2 つ以上のクラスを公開する事も可能ですが避けてください
 - [repositories][] にある WebModule をベースにしたモジュール(例: [Task.js][] など)を参考にしてください
 
 
 
 <a name="impl_test_code">
-## Foo.js モジュールのテストコードを記述します
+## MyWebModule.js モジュールのテストコードを記述します
 
 テストコードを ./test/test.js に記述します。
 
@@ -217,14 +283,14 @@ $ npm install
 
 ```js
 new Test().add([
-        testFoo,
+        testMyWebModule,
     ]).run(function(err, test) { // Browser, Node.js でテストします
         if (1) {
             err || test.worker(function(err, test) { // WebWorkers でテストします
-                if (!err && typeof Foo_ !== "undefined") {
-                    var name = Test.swap(Foo, Foo_); // Foo.js と Foo.min.js の名前空間を入れ替えます
+                if (!err && typeof Zzz_ !== "undefined") {
+                    var name = Test.swap(Zzz, Zzz_); // MyWebModule.js と MyWebModule.min.js の名前空間を入れ替えます
 
-                    new Test(test).run(function(err, test) { // Foo.min.js でテストを実行します
+                    new Test(test).run(function(err, test) { // MyWebModule.min.js でテストを実行します
                         Test.undo(name);
                     });
                 }
@@ -233,12 +299,12 @@ new Test().add([
     });
 
 // テスト項目です。
-function testFoo(next) {
+function testMyWebModule(next) {
     if (1) {
-        console.log("testFoo ok");
+        console.log("testMyWebModule ok");
         next && next.pass();
     } else {
-        console.log("testFoo ng");
+        console.error("testMyWebModule ng");
         next && next.miss();
     }
 }
@@ -248,10 +314,10 @@ function testFoo(next) {
 <a name="make_a_build">
 ## ビルドします
 
-`npm run build` を実行すると ./lib/Foo.min.js を生成します。
+`npm run build` を実行すると ./release/MyWebModule.min.js を生成します。
 
-- ビルドに失敗した場合は、中間ファイル(.Minify.tmp.js) を確認してください
-- ビルドには [Minify.js][] を利用しています
+- ビルドに失敗した場合は、中間ファイル(./release/.Minify.tmp.js) を確認してください
+- ビルドには [Minify.js][] と [Compile.js][] を利用しています
 - `npm run build` 以外にも、`npm build-simple` や `npm build-release` が利用可能です。  
   package.json の `scripts` を参照してください
 
@@ -261,12 +327,14 @@ function testFoo(next) {
     "build":        "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty",
     "build-simple": "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty --nowrap --simple",
     "build-release":"node node_modules/uupaa.minify.js --verbose --strict --module",
-    "test":         "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js; open test/index.html",
+    "test":         "npm run test-node; npm run test-browser",
+    "test-node":    "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js",
+    "test-browser": "open test/index.html",
     "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
   },
   "x-build": {
-    "inputs":       ["lib/Foo.js"],
-    "output":       "lib/Foo.min.js"
+    "inputs":       ["lib/MyWebModule.js"],
+    "output":       "lib/MyWebModule.min.js"
   },
 ```
 
@@ -274,37 +342,37 @@ function testFoo(next) {
 <a name="do_test">
 ## テストします
 
-`npm run test` でテストが走ります。
+`npm run test` でテストが始まります。
 
-./test/index.node.js によるNode.js のテストと、 ./test/index.html を使ったブラウザ上でのテストを実行します
+まずは、 ./test/index.node.js によるNode.js のテストが走り、成功で ./test/index.html を使ったブラウザのテストが始まります。
 
-- テストは ./lib/Foo.js に対して node →browser →worker の順番で行い、Foo.min.js に対しても同様にテストします
+- テストは ./lib/MyWebModule.js に対して node →browser →worker の順番で行い、./release/MyWebModule.min.js に対しても同様にテストします
 - worker のテストを一時的に OFF にするには ./test/test.js の `if (1)` を `if (0)` にします
 
 ```js
-    new Test().add([
-            testFoo,
-        ]).run(function(err, test) {
-            if (1) { // ← ここを if (0) { にします
-                err || test.worker(function(err, test) {
-                    if (!err && typeof Foo_ !== "undefined") {
-                        var name = Test.swap(Foo, Foo_);
+new Test().add([
+        testMyWebModule,
+    ]).run(function(err, test) {
+        if (1) { // ← ここを if (0) { にします
+            err || test.worker(function(err, test) {
+                if (!err && typeof Zzz_ !== "undefined") {
+                    var name = Test.swap(Zzz, Zzz_);
 
-                        new Test(test).run(function(err, test) {
-                            Test.undo(name);
-                        });
-                    }
-                });
-            }
-        });
+                    new Test(test).run(function(err, test) {
+                        Test.undo(name);
+                    });
+                }
+            });
+        }
+    });
 ```
 
 - テスト成功でブラウザの画面が緑に、失敗で赤くなります
-- [Closure Compiler][] による Foo.min.js のコンパイルに失敗している場合も赤くなります
+- [Closure Compiler][] による MyWebModule.min.js のコンパイルに失敗している場合も赤くなります
 - Closure Compiler の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性があります
-    - Foo.min.js を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
+    - MyWebModule.min.js を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
     - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
-- リネームされたくない名前やプロパティは `global.Foo.hoge = 1;` ではなく `global["Foo"]["hoge"] = 1;` として保護してください。
+- リネームされたくない名前やプロパティは `global.MyWebModule.hoge = 1;` ではなく `global["MyWebModule"]["hoge"] = 1;` として保護してください。
 
 
 
@@ -316,7 +384,7 @@ function testFoo(next) {
 ![](http://gyazo.com/cf9fa5f8746e9045edecd989d43669bf.png)
 
 - lint erros をゼロにし、Average Maintainability は65点以上を目指して下さい。60点以下は赤点です
-- JSHint のチェックを緩和するには、 [.jshintrc](https://github.com/uupaa/Foo.js/blob/master/.jshintrc) を修正してください
+- JSHint のチェックを緩和するには、 [.jshintrc](https://github.com/uupaa/MyWebModule.js/blob/master/.jshintrc) を修正してください
 - 問題が発覚した場合は、 `npm run build` → `npm run test` →`npm run lint` を繰り返し、動作をチェックしつつ修正します
 
 
@@ -326,9 +394,9 @@ function testFoo(next) {
 
 GitHub/Wiki に Markdown でドキュメントを記述します。
 
-`open test/index.html` でブラウザを開き DevTools のコンソールで `Foo.help` ENTER とタイプします。
+`open test/index.html` でブラウザを開き DevTools のコンソールで `MyWebModule.help` ENTER とタイプします。
 
-表示されたリンクから、 `GitHub wiki page:` のリンクをクリックすると、GitHub の Foo.js の wiki ページが生成されます。
+表示されたリンクから、 `Reference:` のリンクをクリックすると、GitHub の MyWebModule.js の wiki ページが生成されます。
 
 ![](http://gyazo.com/ae380649c0baa1bb3a4a253806d3102d.png)
 
@@ -336,56 +404,56 @@ GitHub/Wiki に Markdown でドキュメントを記述します。
 
 
 ```markdown
-    # Foo.js
+    # MyWebModule.js
 
-    Foo.js は、WebModule の機能を説明するためのダミーライブラリです。
+    MyWebModule.js は、WebModule の機能を説明するためのダミーライブラリです。
 
-    <a id="wiki-Foo" name="Foo">
-    ## Foo
+    <a id="wiki-MyWebModule" name="MyWebModule">
+    ## MyWebModule
 
-    new Foo(value:Number) は、Foo クラスのインスタンスを生成します。  
+    new MyWebModule(value:Number) は、MyWebModule クラスのインスタンスを生成します。  
     value には数値を指定します。
 
     ```js
-    function Foo(value) { // @arg Number: the valud.
-                          // @help: Foo
+    function MyWebModule(value) { // @arg Number: the valud.
+                                  // @help: MyWebModule
         this._value = value;
     }
     ```
 
 
-    <a id="wiki-Foo.prototype.value" name="Foo.prototype.value">
-    ## Foo.prototype.value
+    <a id="wiki-MyWebModule.prototype.value" name="MyWebModule.prototype.value">
+    ## MyWebModule.prototype.value
 
-    Foo#value():Number は、[Foo](#Foo) で渡された value を返します。
+    MyWebModule#value():Number は、[MyWebModule](#MyWebModule) で渡された value を返します。
 
     ```js
-    function Foo_value() { // @ret Number:
-                           // @help: Foo#value
+    function MyWebModule() { // @ret Number:
+                             // @help: MyWebModule#value
         return this._value;
     }
     ```
 
-    <a id="wiki-Foo.prototype.isNumber" name="Foo.prototype.isNumber">
-    ## Foo.prototype.isNumber
+    <a id="wiki-MyWebModule.prototype.isNumber" name="MyWebModule.prototype.isNumber">
+    ## MyWebModule.prototype.isNumber
 
-    Foo#isNumber():Boolean は、[Foo](#Foo) で渡された value が Number 型なら true を返します。
+    MyWebModule#isNumber():Boolean は、[MyWebModule](#MyWebModule) で渡された value が Number 型なら true を返します。
 
     ```js
-    function Foo_isNumber() { // @ret Boolean:
-                              // @help: Foo#isNumber
+    function MyWebModule() { // @ret Boolean:
+                             // @help: MyWebModule#isNumber
         return typeof this._value === "number";
     }
     ```
 
-    <a id="wiki-Foo.prototype.isInteger" name="Foo.prototype.isInteger">
-    ## Foo.prototype.isInteger
+    <a id="wiki-MyWebModule.prototype.isInteger" name="MyWebModule.prototype.isInteger">
+    ## MyWebModule.prototype.isInteger
 
-    Foo#isInteger():Boolean は、[Foo](#Foo) で渡された value が Number 型で端数を持たない場合に true を返します。
+    MyWebModule#isInteger():Boolean は、[MyWebModule](#MyWebModule) で渡された value が Number 型で端数を持たない場合に true を返します。
 
     ```js
-    function Foo_isInteger() { // @ret Boolean:
-                               // @help: Foo#isInteger
+    function MyWebModule() { // @ret Boolean:
+                             // @help: MyWebModule#isInteger
         return typeof this._value === "number" &&
                Math.floor(this._value) === this._value;
     }
@@ -402,7 +470,7 @@ GitHub/Wiki に Markdown でドキュメントを記述します。
 <a name="npm_publish">
 ## モジュールを npm に公開します
 
-十分にコードのクオリティが確保できた事を確認し、`git add .`, `git commit`, `git push` し、 npm に公開します。
+コードが公開可能なクオリティに達した事を確認し、`git add .`, `git commit`, `git push` で、 npm に公開します。
 
 ```sh
 $ git add .
@@ -418,12 +486,7 @@ $ git status
 > #    new file:   LICENSE
 > #    modified:   README.md
 > #    new file:   index.js
-> #    new file:   lib/Foo.js
-> #    new file:   lint/plato.js
-> #    new file:   lint/plato/report.history.js
-> #    new file:   lint/plato/report.history.json
-> #    new file:   lint/plato/report.js
-> #    new file:   lint/plato/report.json
+> #    new file:   lib/MyWebModule.js
 > #    new file:   package.json
 > #    new file:   test/index.html
 > #    new file:   test/index.node.js
@@ -441,16 +504,16 @@ $ npm publish
 <a name="update_module">
 ## モジュールの修正と更新について
 
-npm publish 後に ./lib/Foo.js を修正した場合は、package.json の version も忘れずに修正します。
+npm publish 後に ./lib/MyWebModule.js を修正した場合は、package.json の version も忘れずに修正します。
 
 version は、Major.Minor.Patch バージョンで構成されています。
 
 - bugfix など軽微な修正の場合は、Patch を +1 します。
-- APIの動作変更など、下位互換性がなくなる修正の場合は、Major を +1 します
+- API の動作変更など、下位互換性がなくなる修正の場合は、Major を +1 します
 
 package.json の version を修正せずに、再度 npm publish するとエラーになります
 
-npmパッケージ名は全て小文字で `github-username.foo.js` のように指定します。
+npm パッケージ名は全て小文字で `github-username.foo.js` のように指定します。
 
 
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
@@ -462,6 +525,7 @@ npmパッケージ名は全て小文字で `github-username.foo.js` のように
 [repositories]: https://github.com/uupaa?tab=repositories
 [Help.js]: https://github.com/uupaa/Help.js
 [Minify.js]: https://github.com/uupaa/Minify.js
+[Compiler.js]: https://github.com/uupaa/Minify.js
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
@@ -469,5 +533,6 @@ npmパッケージ名は全て小文字で `github-username.foo.js` のように
 [AMD]: https://www.google.co.jp/search?q=AMD+module
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [JSDoc]: http://usejsdoc.org/
+
 
 
