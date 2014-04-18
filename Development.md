@@ -11,13 +11,13 @@
 2. Clone Repository
 
     ```sh
-    $ git clone git@github.com:uupaa/{{WebModuleName}}.git    # git clone git@github.com:uupaa/Foo.js.git
+    $ git clone git@github.com:uupaa/{{MyWebModule}}.git    # git clone git@github.com:uupaa/Foo.js.git
     ```
 
 3. npm install
 
     ```sh
-    $ cd {{WebModuleName}}   # cd Foo.js
+    $ cd {{MyWebModule}}   # cd Foo.js
     $ npm install
     ```
 
