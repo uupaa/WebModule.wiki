@@ -14,9 +14,9 @@
 
 ## WebModule コードパターンをベースとした、どこでも動作するコードを書く下地を提供します
 
-[WebModuleコードパターン][] は新しいモジュールの設計パターンです。
+[WebModule コードパターン][] は新しいモジュールの設計パターンです。
 
-WebModuleコードパターンに沿ってコードを生成することで、  
+WebModule コードパターンに沿ってコードを生成することで、  
 Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を記述できます。
 
 [WebModule/lib/Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) が WebModuleコードパターン で記述されています。
@@ -118,7 +118,7 @@ Closure Compiler の機能により、
 
 
 
-[WebModuleコードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
+[WebModule コードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
