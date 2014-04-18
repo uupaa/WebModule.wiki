@@ -1,6 +1,6 @@
 # WebModule の考え方
 
-WebModule は、コンパクトで品質が保証されているモジュールを沢山用意することで、
+[WebModule][] は、コンパクトで品質が保証されているモジュールを沢山用意することで、
 部品の利用率を高めるというスタイルを推奨しています。
 
 このような考え方は、  
@@ -26,3 +26,19 @@ UNIX では「一つのことを行い、またそれをうまくやるプログ
 - どこでも動き、誰でも、どこからでも利用されるモジュールを目指してください
 
 といったお願いをしています。
+
+
+
+[WebModuleコードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
+[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
+[Closure Compiler]: https://developers.google.com/closure/compiler/
+[JSHint]: https://www.google.co.jp/search?q=JSHint
+[Plato]: https://github.com/es-analysis/plato
+[CommonJS]: https://www.google.co.jp/search?q=CommonJS
+[AMD]: https://www.google.co.jp/search?q=AMD+module
+[Minify.js]: https://github.com/uupaa/Minify.js
+[Help.js]: https://github.com/uupaa/Help.js
+[Test.js]: https://github.com/uupaa/Test.js
+[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
+[JSDoc]: http://usejsdoc.org/
+[Travis-CI]: https://travis-ci.org/
