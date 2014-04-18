@@ -86,7 +86,7 @@ $ git clone git@github.com:uupaa/WebModule.git
 ```
 
 ```sh
-$ tree -d
+$ tree
 
 .
 └── WebModule/
@@ -125,7 +125,7 @@ $ git clone git@github.com:uupaa/MyWebModule.js.git
 ```
 
 ```sh
-$ tree -d
+$ tree
 
 .
 ├── MyWebModule.js
@@ -180,7 +180,7 @@ $ node ../WebModule/clone GITHUB-USER-NAME
 ```
 
 ```sh
-$ tree -d
+$ tree
 
 .
 ├── MyWebModule.js
@@ -535,5 +535,6 @@ npm パッケージ名は全て小文字で `github-username.foo.js` のよう�
 [AMD]: https://www.google.co.jp/search?q=AMD+module
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [JSDoc]: http://usejsdoc.org/
+
 
 
