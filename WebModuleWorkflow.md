@@ -398,7 +398,8 @@ GitHub/Wiki に Markdown でドキュメントを記述します。
 
 `open test/index.html` でブラウザを開き DevTools のコンソールで `MyWebModule.help` ENTER とタイプします。
 
-表示されたリンクから、 `Reference:` のリンクをクリックすると、GitHub の MyWebModule.js の wiki ページが生成されます。
+表示されたリンクから、 `Reference:` のリンクをクリックすると、GitHub の MyWebModule.js の wiki ページが生成されます。  
+(スクリーンショットでは GitHub wiki page: となっている部分です)
 
 ![](http://gyazo.com/ae380649c0baa1bb3a4a253806d3102d.png)
 
