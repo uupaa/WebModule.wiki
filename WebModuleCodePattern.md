@@ -1,6 +1,6 @@
 Node.js, WebWorkers, Browser で動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する WebModuleコードパターン を紹介します。
 
-WebModuleコードパターン 及び [WebModule idiom](#WebModuleIdiom) は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
+WebModule コードパターン 及び [WebModule idiom](#WebModuleIdiom) は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
 
 WebModule化は、JavaScript において **Write once run anywhere** を実現するための方法の1つです。
 
@@ -14,8 +14,8 @@ Webページ作成業務などで AMD 対応が必要となる方々は、この
 AMD非対応については、[AMD をサポートしない理由](WithoutAMD)を参照してください。
 -->
 
-WebModuleコードパターンの目的は「コードをシンプルに維持しつつ、次世代の ES6::modules がブラウザに実装されるまでの繋ぎとして、今考えられる最もベターな方法を提供する」です。  
-WebModuleコードパターンも含め、CommonJS、 AMD が、3〜5年後には不要となっている状況が望ましいとも考えています。
+WebModule コードパターンの目的は「コードをシンプルに維持しつつ、次世代の ES6::modules がブラウザに実装されるまでの繋ぎとして、今考えられる最もベターな方法を提供する」です。  
+WebModule コードパターンも含め、CommonJS、 AMD が、3〜5年後には不要となっている状況が望ましいとも考えています。
 
 [Firefox の ES6 の実装状況をみると](https://developer.mozilla.org/en-US/docs/Web/JavaScript/ECMAScript_6_support_in_Mozilla) ES6::modules の実装も、そう遠くない未来に見えます。
 
@@ -29,14 +29,14 @@ WebModuleコードパターンも含め、CommonJS、 AMD が、3〜5年後に�
 | `module ...` `export ...` `import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
 | `(function(global) { ... })((this ││ 0).self ││ global)` | [WebModule idiom][] | 
 
-このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModuleコードパターン)を提案します。
+このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModule コードパターン)を提案します。
 
-WebModuleコードパターンは、既に [Task.js](https://github.com/uupaa/Task.js) や  [uupaa が公開しているモジュール](https://github.com/uupaa?tab=repositories)で採用されています。
+WebModule コードパターンは、既に [Task.js](https://github.com/uupaa/Task.js) や  [uupaa が公開しているモジュール](https://github.com/uupaa?tab=repositories)で採用されています。
 
 
 ## 様々なプラットフォームで動作するようにモジュール化する
 
-Browser でしか動作しない JavaScript ソースコードを、Node.js や WebWorkers でも動作するように、 WebModuleコードパターンで記述しなおしてみましょう。
+Browser でしか動作しない JavaScript ソースコードを、Node.js や WebWorkers でも動作するように、 WebModule コードパターンで記述しなおしてみましょう。
 
 以下は、`Class` を定義するコード( Class.js )と、その利用例です。
 
@@ -329,9 +329,9 @@ global["Class"] = Class;
 ```
 
 
-### WebModuleコードパターン テンプレート
+### WebModule コードパターン テンプレート
 
-WebModuleコードパターンで書かれたコードのテンプレートです。
+WebModule コードパターンで書かれたコードのテンプレートです。
 
 ```js
 // @name: Class.js
