@@ -3,6 +3,7 @@
 [WebModule][] を使ったモジュール開発のワークフローについて簡単に流れを説明します。
 
 ここでは例として ~/WebModuleDir 以下に WebModule をクローンし、MyWebModule.js という名前のモジュールを作成する流れを説明します。  
+
 (スクリーンショットのところどころが Foo.js になっていますが、MyWebModule.js に読み替えてください)
 
 1. [WebModule をローカルにクローンします](#install_webmodule)
