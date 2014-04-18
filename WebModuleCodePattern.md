@@ -1,4 +1,4 @@
-Node.js, WebWorkers, Browser で動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する WebModuleコードパターン を紹介します。
+Node.js, WebWorkers, Browser で動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する WebModule コードパターンを紹介します。
 
 WebModule コードパターン 及び [WebModule idiom](#WebModuleIdiom) は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
 
