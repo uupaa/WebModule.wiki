@@ -513,9 +513,9 @@ version は、Major.Minor.Patch バージョンで構成されています。
 - bugfix など軽微な修正の場合は、Patch を +1 します。
 - API の動作変更など、下位互換性がなくなる修正の場合は、Major を +1 します
 
-package.json の version を修正せずに、再度 npm publish するとエラーになります
+package.json の version を修正せずに、再度 npm publish するとエラーになります。
 
-npm パッケージ名は全て小文字で `github-username.foo.js` のように指定します。
+npm パッケージ名は全て小文字で `github-username.mywebmodule.js` のように指定します。
 
 
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
