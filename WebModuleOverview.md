@@ -25,7 +25,7 @@ Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を
 
 ## Closure Compiler と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 
-WebModule は、[Closure Compiler][] でコンパイルを行い、  
+WebModule は、[Closure Compiler][] ([Compile.js][]) でコンパイルを行い、  
 コードの短縮、難読化と、不要なコードの除去やインライン展開を行います(これは [Minify.js][] の機能です)。 
 
 開発中は `$ npm run build`, `$ npm run build-simple` でテストを行い、  
@@ -125,6 +125,7 @@ Closure Compiler の機能により、
 [Plato]: https://github.com/es-analysis/plato
 [CommonJS]: https://www.google.co.jp/search?q=CommonJS
 [AMD]: https://www.google.co.jp/search?q=AMD+module
+[Compile.js]: https://github.com/uupaa/Compile.js
 [Minify.js]: https://github.com/uupaa/Minify.js
 [Help.js]: https://github.com/uupaa/Help.js
 [Test.js]: https://github.com/uupaa/Test.js
