@@ -106,7 +106,7 @@ $ tree
     ├── MODULE_README.md     READMEの雛形です
     ├── README.md            WebModule 本体の README です
     ├── clone*               WebModule をベースとした開発を開始するためのコマンドです
-    └── push*                
+    └── misc*                ユーティリティコマンドです                
    
 ```
 
@@ -139,7 +139,7 @@ $ tree
     └── test/
     ├── (略)
     ├── clone*
-    └── push*
+    └── misc*
 ```
 
 
@@ -210,7 +210,7 @@ $ tree
     └── test/
     ├── (略)
     ├── clone*
-    └── push*
+    └── misc*
 ```
 
 
