@@ -4,9 +4,10 @@ WebModule コードパターン 及び [WebModule idiom](#WebModuleIdiom) は、
 
 WebModule化は、JavaScript において **Write once run anywhere** を実現するための方法の1つです。
 
-# おことわり
+# 背景
 このドキュメントは、モバイル端末の CPU が Many Core 化し、Mobile WebApplication が WebWorkers を主体としたマルチスレッド構造にシフトする事を想定して記述しています。  
-また、JavaScript の現状に対する理解や、相応の知識を有する **モジュールを作る側** の方々を想定しています。
+また、JavaScript の現状に対する理解や、既存のモジュールシステムに対して知識をもち、WebWorkers についても相応の知識を有する **モジュールを作れる側** の方々を想定しています。  
+(意味がよくわからない方は読み飛ばしてください)
 
 <!-- 
 Webページ作成業務などで AMD 対応が必要となる方々は、このドキュメントが想定している読者ではありません。
@@ -14,7 +15,7 @@ Webページ作成業務などで AMD 対応が必要となる方々は、この
 AMD非対応については、[AMD をサポートしない理由](WithoutAMD)を参照してください。
 -->
 
-WebModule コードパターンの目的は「コードをシンプルに維持しつつ、次世代の ES6::modules がブラウザに実装されるまでの繋ぎとして、今考えられる最もベターな方法を提供する」です。  
+WebModule コードパターンは「コードをシンプルに維持しつつ、次世代の ES6::modules がブラウザに実装されるまでの繋ぎ」です。  
 WebModule コードパターンも含め、CommonJS、 AMD が、3〜5年後には不要となっている状況が望ましいとも考えています。
 
 [Firefox の ES6 の実装状況をみると](https://developer.mozilla.org/en-US/docs/Web/JavaScript/ECMAScript_6_support_in_Mozilla) ES6::modules の実装も、そう遠くない未来に見えます。
