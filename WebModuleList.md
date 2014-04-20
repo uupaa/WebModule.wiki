@@ -27,6 +27,7 @@
 | [JSON.js][]       | Tools, JSON             | Node    | Stable  | ツールチェーン用JSON変換機能 |
 | [Mail.js][]       | MessagePassing          | All     | Experimental | メッセージパッシング。疎結合の促進 |
 | [Matrix2D.js][]   | Matrix, 2D              | All     | Stable  | SVG, Canvas 用の2D Matrix |
+| [MessagePack.js][] | MessagePack, Codec     | All     | Unstable | MessagePack TypedArray version |
 | [MD5.js][]        | Codec                   | All     | Stable  | MD5 |
 | [Minify.js][]     | Tools, Compiler, Minifier | Node  | Stable  | ClosureCompiler, Minifier, モジュールの結合 |
 | [NodeProxy.js][]  | XHR, Polyfill           | Node    | Experimental | Node.js 向け XMLHttpRequest 互換機能 |
@@ -100,6 +101,7 @@ State は、WebModule の安定度についてです。
 [JSON.js]: https://github.com/uupaa/JSON.js/wiki/JSON
 [Mail.js]: https://github.com/uupaa/Mail.js/wiki/Mail
 [Matrix2D.js]: https://github.com/uupaa/Matrix2D.js/wiki/Matrix2D
+[MessagePack.js]: https://github.com/uupaa/MessagePack.js/wiki/MessagePack
 [MD5.js]: https://github.com/uupaa/MD5.js/wiki/MD5
 [Minify.js]: https://github.com/uupaa/Minify.js/wiki/Minify
 [NodeProxy.js]: https://github.com/uupaa/NodeProxy.js/wiki/NodeProxy
@@ -124,5 +126,3 @@ State は、WebModule の安定度についてです。
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
-
-
