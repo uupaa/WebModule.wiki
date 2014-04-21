@@ -93,7 +93,7 @@ Closure Compiler の機能により、
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
-[WebModuleコードパターン] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
+[WebModule コードパターン] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
 ソースコード内には詳細にコメントを書かず、残すべき情報は、GitHub/wiki に記述するようにします。
 
 詳しくは、https://github.com/uupaa/Help.js/wiki/Help を参照してください。
