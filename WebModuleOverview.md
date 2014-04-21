@@ -26,7 +26,7 @@ Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を
 ## Closure Compiler と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 
 WebModule は、[Closure Compiler][] ([Compile.js][]) でコンパイルを行い、  
-コードの短縮、難読化と、不要なコードの除去やインライン展開を行います(これは [Minify.js][] の機能です)。 
+コードの短縮、難読化と、不要なコードの除去やインライン展開を行います( @keyword の除去は [Minify.js][] の機能です )。 
 
 開発中は `$ npm run build`, `$ npm run build-simple` でテストを行い、  
 リリース時は、`$ npm run build-release` で依存モジュールを結合した状態でビルドします。
