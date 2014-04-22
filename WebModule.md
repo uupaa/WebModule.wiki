@@ -16,7 +16,7 @@ WebModule は、
 WebModule をベースとしたモジュールを開発する具体的な流れについては、  
 [WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。
 
-[WebModule の考え方](WebModuleZen) も参照してください。
+[WebModule の考え方 (Zen)](WebModuleZen) も参照してください。
 
 
 # WebModule の目的はソリューションの提供
