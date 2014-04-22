@@ -23,7 +23,7 @@ WebModule の目的は、
 JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、  
 Module Loader ライブラリを提供することではありません。  
 
-モジュール作成後の、メンテナンスビリティやコードのライフサイクルも含めた品質管理と、  
+モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理と、  
 コンテンツ作成のためのワークフローを大きく前進させる、確かなソリューションを提供することです。
 
 
@@ -41,6 +41,3 @@ Module Loader ライブラリを提供することではありません。
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [JSDoc]: http://usejsdoc.org/
 [Travis-CI]: https://travis-ci.org/
-
-
-
