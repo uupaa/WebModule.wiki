@@ -74,7 +74,7 @@ WebModule では、パッケージ名の先頭部分に、GitHubのユーザ名�
 ## モジュールの情報を書き換える
 
 WebModule をベースに作成したモジュールの package.json は、デフォルトの状態です。  
-恐らくは name, version, description, keywords, author, [x-build.target](#build) などを修正する必要があるでしょう。
+恐らくは name, version, description, keywords, author, [x-build.target](#x-buildtarget) などを修正する必要があるでしょう。
 
 ```js
 {
