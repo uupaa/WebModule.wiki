@@ -94,7 +94,7 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 `x-build.files` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定し、  
 `x-build.output` には 出力ファイルを指定します。  
-`x-build.target` には 動作する環境を指定します。
+`x-build.target` には 動作する環境を文字列の配列で指定します。
 
 ```js
   "x-build": {
@@ -103,6 +103,11 @@ WebModule をベースに作成したモジュールの package.json は、デ�
     "target":       ["all"]
   },
 ```
+
+## x-build.target
+
+動作ターゲットを文字列の配列で指定します。  
+使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません。
 
 | target    | mean      |
 |-----------|-----------|
