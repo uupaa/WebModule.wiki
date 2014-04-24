@@ -127,7 +127,7 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 ```
 
 `$ npm run test-page` コマンドは、 x-build.target を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。  
-x-build.target の指定が正しくない場合は、必要なモジュールが読み込まれないためテストが失敗するテストページが生成されてしまいます。
+x-build.target が不正な場合は、必要なモジュールが読み込まれないためにテストが失敗してしまうテストページが生成される事になります。
 
 
 ## 依存する外部モジュールを dependencies に追加する
