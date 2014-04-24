@@ -140,7 +140,11 @@ x-build.target の指定が正しくない場合は、必要なモジュール�
 }
 ```
 
-dependencies に外部モジュールを追加した場合は、追加した外部モジュールを test/index.html,  test/index.node.js にも追加します。
+dependencies に外部モジュールを追加した場合は、`$ npm run test-page` コマンドを実行し、テストページ(test/index.html,  test/index.node.js) を再生成します。
+
+### 手動で外部モジュールを追加する
+
+`$ npm run test-page` コマンドを使わずに、手動で外部モジュールを追加する場合は以下のようにしてください。
 
 ```html
     <!DOCTYPE html><html><head><title>test</title>
