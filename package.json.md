@@ -116,6 +116,18 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 | "worker"  | This WebModule run at WebWorkers. |
 | "node"    | This WebModule run at Node.js.    |
 
+以下のように指定すると、ブラウザとワーカーで動作する WebModule になります。
+
+```js
+  "x-build": {
+    "target":       ["browser", "worker"]
+  },
+```
+
+`$ npm run test-page` コマンドは、 x-build.target を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。  
+x-build.target の指定が正しくない場合は、必要なモジュールが読み込まれないためテストが失敗するテストページが生成されてしまいます。
+
+
 ## 依存する外部モジュールを dependencies に追加する
 
 必要に応じて、package.json の dependencies に外部モジュールを追加します。
