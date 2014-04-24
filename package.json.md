@@ -3,7 +3,7 @@
 ```json
 {
   "name":           "uupaa.mywebmodule.js",
-  "version":        "0.0.22",
+  "version":        "0.0.1",
   "description":    "Module template for Mobile Web Application.",
   "url":            "https://github.com/uupaa/MyWebModule.js",
   "keywords":       ["WebModule"],
@@ -17,17 +17,20 @@
     "build-simple": "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty --nowrap --simple",
     "build-release":"node node_modules/uupaa.minify.js --verbose --strict --module",
     "test":         "npm run test-node; npm run test-browser",
+    "test-page":    "node node_modules/uupaa.test.js/bin/TestPage.js",
     "test-node":    "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js",
     "test-browser": "open test/index.html",
     "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
   },
   "x-build": {
-    "inputs":       ["lib/MyWebModule.js"],
-    "output":       "release/MyWebModule.min.js"
+    "files":        ["lib/MyWebModule.js"],
+    "output":       "release/MyWebModule.min.js",
+    "target":       ["all"]
   },
   "dependencies": {
   },
   "devDependencies": {
+    "uupaa.nodemodule.js": "",
     "uupaa.console.js": "",
     "uupaa.valid.js":   "",
     "uupaa.help.js":    "",
@@ -53,7 +56,7 @@ npm で管理しているパッケージ名は、npm 全体でユニークな名
 ここで問題になるのは、以下の制限です。
 
 - 大抵の名前は、既にどこかの誰かに取得されています
-- name に利用可能な文字種は aからz, 0から9, ドットとアンダーバーだけです(アルファベットの大文字は利用できません)
+- name に利用可能な文字種は a から z, 0 から 9, ドットとアンダーバーだけです(アルファベットの大文字は利用できません)
 
 WebModule では、パッケージ名の先頭部分に、GitHubのユーザ名をプリフィクスとして追加し、ユニークな npm パッケージ名にすることをお勧めします。
 
@@ -70,8 +73,8 @@ WebModule では、パッケージ名の先頭部分に、GitHubのユーザ名�
 
 ## モジュールの情報を書き換える
 
-WebModule を元に作成したモジュールは、必要に応じて package.json の情報を修正してください。  
-恐らくは name, version, description, keywords, author などを修正する必要があるでしょう。
+WebModule をベースに作成したモジュールの package.json は、デフォルトの状態です。  
+恐らくは name, version, description, keywords, author, [x-build.target](#build) などを修正する必要があるでしょう。
 
 ```js
 {
@@ -89,15 +92,24 @@ WebModule を元に作成したモジュールは、必要に応じて package.j
 
 必要に応じて、package.json の `x-build` に、ビルドするために必要なソースコードのパスを追加します。
 
-`x-build.inputs` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定し、  
-`x-build.output` には 出力ファイルを指定します。
+`x-build.files` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定し、  
+`x-build.output` には 出力ファイルを指定します。  
+`x-build.target` には 動作する環境を指定します。
 
 ```js
   "x-build": {
-    "inputs":       ["lib/MyWebModule.js"],
-    "output":       "release/MyWebModule.min.js"
+    "files":        ["lib/MyWebModule.js"],
+    "output":       "release/MyWebModule.min.js",
+    "target":       ["all"]
   },
 ```
+
+| target    | mean      |
+|-----------|-----------|
+| "all"     | Same meaning `["browser", "worker", "node"]`  |
+| "browser" | This WebModule run at Browser.    |
+| "worker"  | This WebModule run at WebWorkers. |
+| "node"    | This WebModule run at Node.js.    |
 
 ## 依存する外部モジュールを dependencies に追加する
 
