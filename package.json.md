@@ -120,6 +120,8 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 ```js
   "x-build": {
+    "files":        ["lib/MyWebModule.js"],
+    "output":       "release/MyWebModule.min.js",
     "target":       ["browser", "worker"]
   },
 ```
