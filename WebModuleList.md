@@ -5,14 +5,14 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
-| WebModule name    | Kind                    | [Target](#Target) | [State](#State)   | Function      |
+| WebModule name    | Type                    | [Target](#Target) | [State](#State)   | Function      |
 |-------------------|-------------------------|---------|---------|----------------|
 | [AudioSpec.js][]  | Sound, Spec, Detection  | Browser | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
 | [Base64.js][]     | Codec, Polyfill         | All     | Stable  | Base64 の実装  |
 | [Browser.js][]    | Spec, Detection         | Browser | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
-| [ByteArray.js][]  | Codec, UTF8, Array      | All     | Stable  | UINT8ユティリティ |
+| [ByteArray.js][]  | Codec, ByteArray, TypedArray | All     | Stable  | UINT8 Array utility |
 | [ClassExtend.js][] | OOP, Class             | All     | Stable  | クラスベースOOP |
-| [Clock.js][]      | Clock, Timer            | All     | Unstable | 負荷軽減を目的としたベースクロックを提供 |
+| [Clock.js][]      | Clock, Timer, Animation | All     | Unstable | 負荷軽減を目的としたベースクロックを提供 |
 | [Clone.js][]      | StructuredClone         | All     | Experimental | オブジェクトのクローン |
 | [Console.js][]    | Polyfill                | Worker  | Experimental | console.log |
 | [Device.js][]     | Spec, Device, Detection | All     | Unstable | デバイスの静的なスペック情報 |
@@ -50,9 +50,8 @@
 | [Watch.js][]      | Tools                   | Node    | Stable  | ツールチェーン用のwatch機能 |
 | [WebModule][]     | WebModule               | All     | Stable  | WebModule のひな形を生成 |
 | [WebWorker.js][]  | Worker                  | Browser | Unstable | Worker ラッパー |
-| [WordArray.js][]  | Code, UCS2, Array       | All     | Stable  | UINT16ユティリティ |
+| [WordArray.js][]  | Code, Array, TypedArray | All     | Stable  | Uint16 Array utility |
 | [XORShift.js][]   | Random                  | All     | Stable  | 再現性のある乱数を生成 |
-
 
 <a name="Target">
 ## Target
@@ -126,3 +125,4 @@ State は、WebModule の安定度についてです。
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
+
