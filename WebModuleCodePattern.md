@@ -394,19 +394,19 @@ WebModule idiom( `(this || 0).self || global` ) は各プラットフォーム�
 
 Zzz.js には、さらに以下の仕組みが追加されています
 
-- `//{@assert ... //}@assert` や Valid.js による、実行時引数の範囲チェックと型チェック
+- `//{@assert ... //}@assert` や [Valid.js][] による、実行時引数の範囲チェックと型チェック
     ```js
     //{@assert
-        _if(!Valid.type(変数名, "型1/型2"), "エラーメッセージ");
+        _if(!Valid.type(変数名, "型1/型2"), 関数名, "コードハイライト");
     //}@asseer
     ```
 
 - global["Foo"] が定義済みの場合に、global["Foo"] を上書きせず global["Foo_"] を定義する
     ```js
     if (global["Zzz"]) {
-        global["Zzz_"] = Zzz; // already exsists
+        global["Zzz_"] = Zzz; // secondary
     } else {
-        global["Zzz"]  = Zzz;
+        global["Zzz"]  = Zzz; // primary
     }
     ```
 
@@ -420,3 +420,4 @@ Zzz.js には、さらに以下の仕組みが追加されています
 [AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
 [Asynchronous Module Definition]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
 [Closure Compiler]: https://code.google.com/p/closure-compiler/
+[Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
