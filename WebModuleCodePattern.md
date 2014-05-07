@@ -94,9 +94,28 @@ Class.js に施す拡張は、以下の通りです。
     // --- export ----------------------------------------------
     ```
     - ヘッダとボディを分離するのは、コードの行数が増えた場合にも、コードの先頭部分(ヘッダ部分)を一瞥すれば 60〜80% の情報を得られるようにするためです
-        - ヘッダとボディを分離せず、何千〜何万行ものコードがフラットに書かれているライブラリを見たことはありませんか?
-        - ドキュメントの更新が追い付いておらず、結局コードを隅々まで査読しなければならないライブラリを見たことはありませんか?
-        - だんだんとファットに、見通しが悪くなっていくライブラリを見たことはありませんか?
+        - ヘッダとボディを分離せず、何千〜何万行ものコードがフラットに書かれているライブラリを見たことはありませんか?  
+          スコープ(コンテキスト)が大きすぎて、一見するとさっぱり意味が分からないコードに遭遇したことはありませんか? 
+
+        ```js
+        // スコープが巨大化する、ダメな実装例
+        // このようにしてしまうと、時間とともにファットに、見通しが悪くなっていく
+        (function(window, undefined) {
+        var Class = {
+            method1: function() {
+                ...
+            },
+            ...
+            method99: function() {
+                ...
+            },
+            method100: function() {
+            }
+        };
+        window.Class = Class;
+        })(window);
+        ```
+
     - API 一覧を把握をしたいだけなのに、ソースコードを最後まで査読するのは時間の無駄です
     - ヘッダとボディを分離する事で、このような無駄を無くす事ができます
 
@@ -388,28 +407,59 @@ WebModule idiom( `(this || 0).self || global` ) は各プラットフォーム�
 このイディオムにより、どのような環境においても Global Object (Top Level Object) を取得することができます。
 
 
-## Advanced Information
+## Other Code Pattern 
 
-また、 WebModule リポジトリの [Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) も参考にしてください
+`$ node WebModule/clone` コマンドで生成される [lib/モジュール名.js]((https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) にはさらに以下のコードパターンが組み込まれています。
 
-Zzz.js には、さらに以下の仕組みが追加されています
+### Validation (Assertion)
 
-- `//{@assert ... //}@assert` や [Valid.js][] による、実行時引数の範囲チェックと型チェック
-    ```js
-    //{@assert
-        _if(!Valid.type(変数名, "型1/型2"), 関数名, "コードハイライト");
-    //}@asseer
-    ```
+`//{@assert ... //}@assert` や [Valid.js][] による、実行時引数の範囲チェックと型チェックが実装されています。
 
-- global["Foo"] が定義済みの場合に、global["Foo"] を上書きせず global["Foo_"] を定義する
-    ```js
-    if (global["Zzz"]) {
-        global["Zzz_"] = Zzz; // secondary
-    } else {
-        global["Zzz"]  = Zzz; // primary
+```js
+//{@assert
+    _if(!Valid.type(変数名, "型1/型2"), 関数名, "コードハイライト");
+//}@asseer
+```
+
+```js
+//{@assert
+function _if(value, fn, hint) {
+    if (value) {
+        var msg = fn.name + " " + hint;
+
+        console.error(Valid.stack(msg));
+        if (global["Help"]) {
+            global["Help"](fn, hint);
+        }
+        throw new Error(msg);
     }
-    ```
+}
+//}@assert
+```
 
+### Primary and Secondary Module
+
+global["Zzz"] が定義済みの場合に、global["Zzz"] を上書きせず global["Zzz_"] を定義するようになっています。  
+このとき、Zzz をプライマリーモジュール, Zzz_ をセカンダリーモジュールと呼びます。
+
+この仕組には２つの意味があります。
+
+1. 同じモジュールを多重に読み込んでも、既に読み込まれ動作しているモジュールの影響がないようにする
+2. ソースコードとMinify済みのコードを同一の環境でテスト可能にする(ZzzとZzz_ を切り替えてテスト可能にする)
+
+```js
+// --- export ----------------------------------------------
+//{@node
+if (_inNode) {
+    module["exports"] = Zzz;
+}
+//}@node
+if (global["Zzz"]) {
+    global["Zzz_"] = Zzz; // secondary
+} else {
+    global["Zzz"]  = Zzz; // primary
+}
+```
 
 
 
