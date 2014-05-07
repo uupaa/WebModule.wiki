@@ -230,7 +230,7 @@ variable ブロックに3行追加します。
 // --- variable --------------------------------------------
 var _inNode = "process" in global;
 var _inWorker = "WorkerLocation" in global;
-var _inBrowser = "self" in global;
+var _inBrowser = "document" in global;
 
 ```
 
@@ -287,7 +287,7 @@ if (_inNode) {
 // --- variable --------------------------------------------
 var _inNode = "process" in global;
 var _inWorker = "WorkerLocation" in global;
-var _inBrowser = "self" in global;
+var _inBrowser = "document" in global;
 
 // --- define ----------------------------------------------
 // --- interface -------------------------------------------
@@ -341,9 +341,9 @@ WebModule コードパターンで書かれたコードのテンプレートで�
 "use strict";
 
 // --- variable --------------------------------------------
-var _inNode = "process" in global;
+var _inNode  = "process" in global;
 var _inWorker = "WorkerLocation" in global;
-var _inBrowser = "self" in global;
+var _inBrowser = "document" in global;
 
 // --- define ----------------------------------------------
 // --- interface -------------------------------------------
