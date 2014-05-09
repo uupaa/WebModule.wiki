@@ -52,7 +52,10 @@
     ```
 
 9. [テストします](#do_test)
+    - 初めてテストする場合は、`$ npm run test-page` コマンドを実行してください
+
     ```sh
+    $ npm run test-page
     $ npm run test
     ```
 
