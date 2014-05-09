@@ -15,4 +15,4 @@ WebModule idiom( `(this || 0).self || global` ) は各プラットフォーム�
 | WebWorkers      | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ Global Object |
 | Browser(ES5 strict mode) | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
 
-このイディオムにより、どのような環境においても Global Object (Top Level Object) を取得することができます。
+このイディオムにより、上記のどのような環境においても Global Object (Top Level Object) を取得することができます。
