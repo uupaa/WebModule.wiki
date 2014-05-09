@@ -283,7 +283,7 @@ Class.js に施す変更は、以下の通りです。
     ```
 
 1. Browser, WebWorkers 用のエクスポート処理を export ブロックに追加します
-    - Class_ についての説明は [SecondaryModulePattern](#SecondaryModulePattern) を参照してください。
+    - Class_ についての説明は [SecondaryModulePattern][] を参照してください。
 
     ```js
     // --- export ----------------------------------------------
@@ -368,6 +368,7 @@ if (global["Class"]) {
 
 
 [ValidationPattern]: ./ValidationPattern
+[SecondaryModulePattern]: ./SecondaryModulePattern
 [WebModule idiom]: ./WebModuleIdiom
 [CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
 [AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
