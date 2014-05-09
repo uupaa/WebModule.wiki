@@ -116,9 +116,11 @@ Class.js に施す拡張は、以下の通りです。
     })((this || 0).self || global);
     ```
 
-1. `Class.prototype.method = function(name) { ... };` と直書きしている function 式を function 文に直します
-    - 宣言部分を interface に記述し、実装部分を implement に記述します
-    - function 文は、DevTools 上でプロファイラを使ったパフォーマンス・チューニングをするためにも必要です
+1. `Class.prototype.method = function(name) { ... };` と直書きしている function 式を  
+    function 文 (`function Class_method() { ... }`)に直します
+    - function 式を function 文に直すことで、メソッドの実体(Body)と宣言部(Header)を分離できます
+        - DevTools のプロファイラを使ったパフォーマンス・チューニングするためにも function 文への変換が必要になります
+    - 実装(Body)を implement に記述し、宣言部分(Header)を interface に記述します
     ```js
     // before
 
@@ -139,6 +141,17 @@ Class.js に施す拡張は、以下の通りです。
     }
     ```
 
+1.  `Class["repository"]` を追加します
+    - interface ブロックに、モジュールのリポジトリ `Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";` を追加します
+    
+    ```js
+    // --- interface -------------------------------------------
+    function Class() {
+    }
+
+    Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";
+    ```
+
 1.  `function Class() { ... }`, `Class.prototype.method = Class_method;`, `function Class_method(name) {...}` に [Help.js](https://github.com/uupaa/Help.js/wiki/Help) の [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
     - JavaDoc スタイルは使いません。Help.js のオンラインリファレンススタイルを使います
     - `Class#method` は `Class.prototype.method` の省略形です
@@ -147,8 +160,8 @@ Class.js に施す拡張は、以下の通りです。
     // --- interface -------------------------------------------
     function Class() { // @help: Class
     }
-    Class["name"] = "Class";
-    Class["repository"] = "https://github.com/YOUR_NAME/Class.js";
+
+    Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";
 
     Class.prototype["method"] = Class_method; // Class#method(name:String):void
 
@@ -166,8 +179,8 @@ Class.js に施す拡張は、以下の通りです。
 1. プラットフォームごとの処理を(必要に応じて)追加します
     - `if (_inNode) { }`, `if (_inWorker) { }`, `if (_inBrowser) { }`
 
-1. リネームされたくない識別子やプロパティをドットシンタックスから `["name"]` でアクセスするように書き換えます
-    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するために必要です
+1. Minifier にリネームされたくない識別子やプロパティを、ドットシンタックス`["文字列"]` でアクセスするように書き換えます
+    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するためには必須です
     - モジュールの外部から参照する名前はガードする必要があります
     ```js
     // before
@@ -178,7 +191,7 @@ Class.js に施す拡張は、以下の通りです。
     ```js
     // after
 
-    Class.prototype["method"] = Class_method;
+    Class["prototype"]["method"] = Class_method;
     ```
 
 1. Node.js 用のエクスポート処理を追加します
@@ -192,13 +205,14 @@ Class.js に施す拡張は、以下の通りです。
 
 ### Node.js, Browser, WebWorkers の各環境でグローバルオブジェクトを取得する
 
-global オブジェクトの導出部分を改良しましょう。
+global オブジェクトの導出部分を改良します。  
+
 コードの末尾を [WebModule idiom][] ( `(this || 0).self || global` )の形に書き換えると、
 モジュールの内側から、global オブジェクトにアクセス可能になり、
 モジュールのエクスポートが簡単になります。
 
 ```js
-// 元のコード
+// before
 
 (function(win) {
 
@@ -206,7 +220,7 @@ global オブジェクトの導出部分を改良しましょう。
 ```
 
 ```js
-// 書き換え後のコード
+// after
 
 (function(global) {
 
@@ -215,7 +229,7 @@ global オブジェクトの導出部分を改良しましょう。
 
 ### プラットフォーム判定用の定数を追加する
 
-先ほどの書き換えで、Node.js, Browser, WebWorkers の global オブジェクトが取得可能になりました。  
+先ほどの書き換えで、Node.js, Browser, WebWorkers の global オブジェクトがモジュール内側から取得可能になりました。  
 つぎは、プラットフォームを判別する定数を追加してみましょう。
 
 variable ブロックに3行追加します。
@@ -258,8 +272,7 @@ if (youNeed) {
 
 ### Node.js 用のエクスポート処理を追加する
 
-いよいよ最後の作業です。  
-モジュールをエクスポートしましょう。
+Node.js 用にモジュールをエクスポートしましょう。
 
 export ブロックに以下のコードを追加します。
 
@@ -268,6 +281,23 @@ if (_inNode) {
     module["exports"] = Class;
 }
 ```
+
+### Browser, WebWorkers 用のエクスポート処理を追加する
+
+いよいよ最後の作業です。  
+Browser, WebWorkers 用にモジュールをエクスポートしましょう。
+
+export ブロックに以下のコードを追加します。  
+Class_ についての説明は [SecondaryModulePattern](#SecondaryModulePattern) を参照してください。
+
+```js
+if (global["Class"]) {
+    global["Class_"] = Class; // secondary
+} else {
+    global["Class"]  = Class; // primary
+}
+```
+
 
 ### まとめ
 
@@ -288,10 +318,9 @@ var _inBrowser = "document" in global;
 // --- interface -------------------------------------------
 function Class() { // @help: Class
 }
-Class["name"] = "Class";
-Class["repository"] = "https://github.com/YOUR_NAME/Class.js";
+Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";
 
-Class.prototype["method"] = Class_method; // Class#method(name:String):void
+Class["prototype"]["method"] = Class_method; // Class#method(name:String):void
 
 // --- implement -------------------------------------------
 function Class_method(name) { // @arg String:
@@ -319,45 +348,11 @@ if (youNeed) {
 if (_inNode) {
     module["exports"] = Class;
 }
-global["Class"] = Class;
-
-})((this || 0).self || global);
-```
-
-
-### WebModule コードパターン テンプレート
-
-WebModule コードパターンで書かれたコードのテンプレートです。
-
-```js
-// @name: Class.js
-
-(function(global) {
-"use strict";
-
-// --- variable --------------------------------------------
-var _inNode  = "process" in global;
-var _inWorker = "WorkerLocation" in global;
-var _inBrowser = "document" in global;
-
-// --- define ----------------------------------------------
-// --- interface -------------------------------------------
-function Class() { // @help: Class
+if (global["Class"]) {
+    global["Class_"] = Class; // secondary
+} else {
+    global["Class"]  = Class; // primary
 }
-Class["name"] = "Class";
-Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";
-
-// --- implement -------------------------------------------
-if (_inNode) {
-} else if (_inWorker) {
-} else if (_inBrowser) {
-}
-
-// --- export ----------------------------------------------
-if (_inNode) {
-    module["exports"] = Class;
-}
-global["Class"] = Class;
 
 })((this || 0).self || global);
 ```
@@ -413,6 +408,7 @@ function _if(value, fn, hint) {
 //}@assert
 ```
 
+<a name="SecondaryModulePattern">
 ### Primary and Secondary Module
 
 global["Zzz"] が定義済みの場合に、global["Zzz"] を上書きせず global["Zzz_"] を定義するようになっています。  
