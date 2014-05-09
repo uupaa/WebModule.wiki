@@ -80,22 +80,40 @@ var Class = require("./Class.js");
 new Class().method("JavaScriptModule"); // "Hello JavaScriptModule"
 ```
 
-Class.js に施す拡張は、以下の通りです。
+Class.js に施す変更は、以下の通りです。
 
-1. `"use strict"` を追加します
-
-1. ヘッダ(宣言)とボディ(実装)が癒着しないようにコード内にコメントを追加し、ブロックを明確にします
+1. 先頭部分に `"use strict"` を追加します
 
     ```js
+    (function(win) {
+    "use strict"
+    ```
+
+1. ヘッダ(宣言)とボディ(実装)が癒着しないようにコード内にコメントを追加し、ブロックを明確にします
+    - [ヘッダとボディを分離する理由](./SplitBody)をご覧ください
+
+    ```js
+    (function(win) {
     // --- variable --------------------------------------------
     // --- define ----------------------------------------------
     // --- interface -------------------------------------------
+    function Class() {
+    }
+
     // --- implement -------------------------------------------
+    Class.prototype.method = function(name) {
+        console.log("Hello " + name);
+    };
+
     // --- export ----------------------------------------------
+    win.Class = Class;
+
+    })(window);
     ```
-    - [ヘッダとボディを分離する理由](./SplitBody)をご覧ください      
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
+    - コードの末尾を WebModule idiom ( (this || 0).self || global )の形に書き換えると、 モジュールの内側から、global オブジェクトにアクセス可能になり、 モジュールのエクスポートが簡単になります。
+
     ```js
     // before
 
@@ -124,6 +142,7 @@ Class.js に施す拡張は、以下の通りです。
     ```js
     // before
 
+    // --- implement -------------------------------------------
     Class.prototype.method = function(name) {
         console.log("Hello " + name);
     };
@@ -142,7 +161,7 @@ Class.js に施す拡張は、以下の通りです。
     ```
 
 1.  `Class["repository"]` を追加します
-    - interface ブロックに、モジュールのリポジトリ `Class["repository"] = "https://github.com/GITHUB_USER_NAME/Class.js";` を追加します
+    - interface ブロックに、モジュールのリポジトリURL を追加します
     
     ```js
     // --- interface -------------------------------------------
@@ -173,11 +192,38 @@ Class.js に施す拡張は、以下の通りです。
     }
     ```
 
-1. プラットフォームを判別する変数を追加します
-    - `var _inNode, _inWorker, _inBrowser;`
+1. プラットフォームを判別する変数を variable ブロックに追加します
+    - _inNode が true なら Node.js 上で動作しています
+    - _inWorker が true なら WebWorkers 上で動作しています
+    - _inBrowser が true なら Browser の Main Thread( UI Thread )上で動作しています
 
-1. プラットフォームごとの処理を(必要に応じて)追加します
-    - `if (_inNode) { }`, `if (_inWorker) { }`, `if (_inBrowser) { }`
+    ```js
+    // --- variable --------------------------------------------
+    var _inNode = "process" in global;
+    var _inWorker = "WorkerLocation" in global;
+    var _inBrowser = "document" in global;
+    ```
+
+1. プラットフォームごとの処理を必要に応じて implement ブロックに追加します
+
+    ```js
+    // --- implement -------------------------------------------
+
+    // ここは必要に応じて
+    if (youNeed) {
+        if (_inNode) {
+            console.log("run on Node.js");
+
+        } else if (_inWorker) {
+            onmessage = function(event) {
+                postMessage("run on WebWorkers");
+            };
+
+        } else if (_inBrowser) {
+            console.log("run on Browser");
+        }
+    }
+    ```
 
 1. Minifier にリネームされたくない識別子やプロパティを、ドットシンタックス`["文字列"]` でアクセスするように書き換えます
     - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するためには必須です
@@ -194,110 +240,29 @@ Class.js に施す拡張は、以下の通りです。
     Class["prototype"]["method"] = Class_method;
     ```
 
-1. Node.js 用のエクスポート処理を追加します
+1. Node.js 用のエクスポート処理を export ブロックに追加します
 
     ```js
+    // --- export ----------------------------------------------
     if (_inNode) {
         module["exports"] = Class;
     }
     ```
 
+1. Browser, WebWorkers 用のエクスポート処理を export ブロックに追加します
+    - Class_ についての説明は [SecondaryModulePattern](#SecondaryModulePattern) を参照してください。
 
-### Node.js, Browser, WebWorkers の各環境でグローバルオブジェクトを取得する
-
-global オブジェクトの導出部分を改良します。  
-
-コードの末尾を [WebModule idiom][] ( `(this || 0).self || global` )の形に書き換えると、
-モジュールの内側から、global オブジェクトにアクセス可能になり、
-モジュールのエクスポートが簡単になります。
-
-```js
-// before
-
-(function(win) {
-
-})(window);
-```
-
-```js
-// after
-
-(function(global) {
-
-})((this || 0).self || global);
-```
-
-### プラットフォーム判定用の定数を追加する
-
-先ほどの書き換えで、Node.js, Browser, WebWorkers の global オブジェクトがモジュール内側から取得可能になりました。  
-つぎは、プラットフォームを判別する定数を追加してみましょう。
-
-variable ブロックに3行追加します。
-
-```js
-
-// --- variable --------------------------------------------
-var _inNode = "process" in global;
-var _inWorker = "WorkerLocation" in global;
-var _inBrowser = "document" in global;
-
-```
-
-動作プラットフォームを個別に意識する必要がなければ、これらの変数は省略できます。
-
-### プラットフォームごとの処理を追加する
-
-ここまでの作業で、global オブジェクトの導出と、プラットフォームを判別する定数を追加しました。  
-今度は、プラットフォームごとの処理を追加してみましょう。
-
-implement ブロックから export ブロックの間に(必要に応じて)実装を追加していきます。
-
-```js
-// プラットフォームごとの処理
-
-if (youNeed) {
+    ```js
+    // --- export ----------------------------------------------
     if (_inNode) {
-        console.log("run on Node.js");
-
-    } else if (_inWorker) {
-        onmessage = function(event) {
-            postMessage("run on WebWorkers");
-        };
-
-    } else if (_inBrowser) {
-        console.log("run on Browser");
+        module["exports"] = Class;
     }
-}
-```
-
-### Node.js 用のエクスポート処理を追加する
-
-Node.js 用にモジュールをエクスポートしましょう。
-
-export ブロックに以下のコードを追加します。
-
-```js
-if (_inNode) {
-    module["exports"] = Class;
-}
-```
-
-### Browser, WebWorkers 用のエクスポート処理を追加する
-
-いよいよ最後の作業です。  
-Browser, WebWorkers 用にモジュールをエクスポートしましょう。
-
-export ブロックに以下のコードを追加します。  
-Class_ についての説明は [SecondaryModulePattern](#SecondaryModulePattern) を参照してください。
-
-```js
-if (global["Class"]) {
-    global["Class_"] = Class; // secondary
-} else {
-    global["Class"]  = Class; // primary
-}
-```
-
+    if (global["Class"]) {
+        global["Class_"] = Class; // secondary
+    } else {
+        global["Class"]  = Class; // primary
+    }
+    ```
 
 ### まとめ
 
