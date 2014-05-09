@@ -1,6 +1,6 @@
 Node.js, WebWorkers, Browser で動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する WebModule コードパターンを紹介します。
 
-WebModule コードパターン 及び [WebModule idiom](#WebModuleIdiom) は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
+WebModule コードパターン 及び [WebModule idiom][] は、[WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) の一部です。
 
 WebModule化は、JavaScript において **Write once run anywhere** を実現するための方法の1つです。
 
@@ -112,7 +112,7 @@ Class.js に施す変更は、以下の通りです。
     ```
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
-    - コードの末尾を WebModule idiom ( (this || 0).self || global )の形に書き換えると、 モジュールの内側から、global オブジェクトにアクセス可能になり、 モジュールのエクスポートが簡単になります。
+    - コードの末尾を [WebModule idiom][] ( (this || 0).self || global )の形に書き換えると、 モジュールの内側から、global オブジェクトにアクセス可能になり、 モジュールのエクスポートが簡単になります。
 
     ```js
     // before
@@ -322,26 +322,6 @@ if (global["Class"]) {
 })((this || 0).self || global);
 ```
 
-<a name="WebModuleIdiom">
-### WebModule idiom
-
-```js
-// WebModule idiom
-(function(global) {
-
-})((this || 0).self || global);
-```
-
-WebModule idiom( `(this || 0).self || global` ) は各プラットフォームで以下のように評価されます。
-
-| プラットフォーム   | 評価             |
-|-----------------|-----------------|
-| Node.js         | `((undefined ││ 0).self ││ global)`<br />→ `((0).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
-| WebWorkers      | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ Global Object |
-| Browser(ES5 strict mode) | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
-
-このイディオムにより、どのような環境においても Global Object (Top Level Object) を取得することができます。
-
 
 ## Other Code Pattern 
 
@@ -402,7 +382,7 @@ if (global["Zzz"]) {
 
 
 
-[WebModule idiom]: #WebModuleIdiom
+[WebModule idiom]: ./WebModuleIdiom
 [CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
 [AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
 [Asynchronous Module Definition]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
