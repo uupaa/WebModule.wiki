@@ -43,3 +43,6 @@ Valid.type のテストに失敗すると、
 - Google 検索用のリンク
 
 リンクをクリックすると、新しいタブが開き、必要な情報が得られるようになっています。
+
+
+[Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
