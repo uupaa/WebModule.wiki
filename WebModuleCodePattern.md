@@ -192,6 +192,38 @@ Class.js に施す変更は、以下の通りです。
     }
     ```
 
+1. [ValidationPattern][] に沿って、 @assert コードブロックと _if 関数を追加します
+
+    ```js
+    // --- implement -------------------------------------------
+    function Class_method(name) { // @arg String:
+                                  // @help: Class#method
+                                  // @desc: Module Hello World
+    //{@assert
+        _if(!Valid.type(name, "String"), Class_method, "name");
+    //}@assert
+
+        console.log("Hello " + name);
+    }
+    ```
+
+    ```js
+    //{@assert
+    function _if(value, fn, hint) {
+        if (value) {
+            var msg = fn.name + " " + hint;
+
+            console.error(Valid.stack(msg));
+            if (global["Help"]) {
+                global["Help"](fn, hint);
+            }
+            throw new Error(msg);
+        }
+    }
+    //}@assert
+    ```
+
+
 1. プラットフォームを判別する変数を variable ブロックに追加します
     - _inNode が true なら Node.js 上で動作しています
     - _inWorker が true なら WebWorkers 上で動作しています
@@ -291,6 +323,10 @@ Class["prototype"]["method"] = Class_method; // Class#method(name:String):void
 function Class_method(name) { // @arg String:
                               // @help: Class#method
                               // @desc: Module Hello World
+//{@assert
+    _if(!Valid.type(name, "String"), Class_method, "name");
+//}@asseer
+
     console.log("Hello " + name);
 }
 
@@ -309,6 +345,20 @@ if (youNeed) {
     }
 }
 
+//{@assert
+function _if(value, fn, hint) {
+    if (value) {
+        var msg = fn.name + " " + hint;
+
+        console.error(Valid.stack(msg));
+        if (global["Help"]) {
+            global["Help"](fn, hint);
+        }
+        throw new Error(msg);
+    }
+}
+//}@assert
+
 // --- export ----------------------------------------------
 if (_inNode) {
     module["exports"] = Class;
@@ -325,7 +375,7 @@ if (global["Class"]) {
 
 
 
-
+[ValidationPattern]: ./ValidationPattern
 [WebModule idiom]: ./WebModuleIdiom
 [CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
 [AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
