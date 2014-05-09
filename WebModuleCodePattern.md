@@ -323,62 +323,6 @@ if (global["Class"]) {
 ```
 
 
-## Other Code Pattern 
-
-`$ node WebModule/clone` コマンドで生成される [lib/モジュール名.js]((https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) にはさらに以下のコードパターンが組み込まれています。
-
-### Validation (Assertion)
-
-`//{@assert ... //}@assert` や [Valid.js][] による、実行時引数の範囲チェックと型チェックが実装されています。
-
-```js
-//{@assert
-    _if(!Valid.type(変数名, "型1/型2"), 関数名, "コードハイライト");
-//}@asseer
-```
-
-```js
-//{@assert
-function _if(value, fn, hint) {
-    if (value) {
-        var msg = fn.name + " " + hint;
-
-        console.error(Valid.stack(msg));
-        if (global["Help"]) {
-            global["Help"](fn, hint);
-        }
-        throw new Error(msg);
-    }
-}
-//}@assert
-```
-
-<a name="SecondaryModulePattern">
-### Primary and Secondary Module
-
-global["Zzz"] が定義済みの場合に、global["Zzz"] を上書きせず global["Zzz_"] を定義するようになっています。  
-このとき、Zzz をプライマリーモジュール, Zzz_ をセカンダリーモジュールと呼びます。
-
-この仕組には２つの意味があります。
-
-1. 同じモジュールを多重に読み込んでも、既に読み込まれ動作しているモジュールの影響がないようにする
-2. ソースコードとMinify済みのコードを同一の環境でテスト可能にする(ZzzとZzz_ を切り替えてテスト可能にする)
-
-```js
-// --- export ----------------------------------------------
-//{@node
-if (_inNode) {
-    module["exports"] = Zzz;
-}
-//}@node
-if (global["Zzz"]) {
-    global["Zzz_"] = Zzz; // secondary
-} else {
-    global["Zzz"]  = Zzz; // primary
-}
-```
-
-
 
 
 
