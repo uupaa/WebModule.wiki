@@ -27,7 +27,7 @@ WebModule コードパターンも含め、CommonJS、 AMD が、3〜5年後に�
 | `<script src=...>` | Browser Module pattern      |
 | `require(...)`       | [CommonJS][] Module pattern |
 | `define(...)`        | [Asynchronous Module Definition][] |
-| `module ...` `export ...` `import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
+| `module ...`<br />`export ...`<br />`import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
 | `(function(global) {`<br />    ...<br /> `})((this ││ 0).self ││ global)` | [WebModule idiom][] | 
 
 このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModule コードパターン)を提案します。
@@ -93,31 +93,7 @@ Class.js に施す拡張は、以下の通りです。
     // --- implement -------------------------------------------
     // --- export ----------------------------------------------
     ```
-    - ヘッダとボディを分離するのは、コードの行数が増えた場合にも、コードの先頭部分(ヘッダ部分)を一瞥すれば 60〜80% の情報を得られるようにするためです
-        - ヘッダとボディを分離せず、何千〜何万行ものコードがフラットに書かれているライブラリを見たことはありませんか?  
-          スコープ(コンテキスト)が大きすぎて、一見するとさっぱり意味が分からないコードに遭遇したことはありませんか? 
-
-        ```js
-        // スコープが巨大化する、ダメな実装例
-        // このようにしてしまうと、時間とともにファットに、見通しが悪くなっていく
-        (function(window, undefined) {
-        var Class = {
-            method1: function() {
-                ...
-            },
-            ...
-            method99: function() {
-                ...
-            },
-            method100: function() {
-            }
-        };
-        window.Class = Class;
-        })(window);
-        ```
-
-    - API 一覧を把握をしたいだけなのに、ソースコードを最後まで査読するのは時間の無駄です
-    - ヘッダとボディを分離する事で、このような無駄を無くす事ができます
+    - [ヘッダとボディを分離する理由](./SplitBody)をご覧ください      
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
     ```js
