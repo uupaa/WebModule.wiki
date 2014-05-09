@@ -28,7 +28,7 @@ WebModule コードパターンも含め、CommonJS、 AMD が、3〜5年後に�
 | `require(...)`       | [CommonJS][] Module pattern |
 | `define(...)`        | [Asynchronous Module Definition][] |
 | `module ...` `export ...` `import ...` | http://wiki.ecmascript.org/doku.php?id=harmony:modules |
-| `(function(global) { ... })((this ││ 0).self ││ global)` | [WebModule idiom][] | 
+| `(function(global) {`<br />    ...<br /> `})((this ││ 0).self ││ global)` | [WebModule idiom][] | 
 
 このドキュメントでは、Node, Worker, Browser のいずれでも動作する新しいモジュールパターン(WebModule コードパターン)を提案します。
 
