@@ -236,23 +236,24 @@ Class.js に施す変更は、以下の通りです。
     var _inBrowser = "document" in global;
     ```
 
-1. プラットフォームごとの処理を必要に応じて implement ブロックに追加します
+1. プラットフォームごとの処理を必要に応じて追加します
 
     ```js
     // --- implement -------------------------------------------
+    function Class_method(name) { // @arg String:
+                                  // @help: Class#method
+                                  // @desc: Module Hello World
+    //{@assert
+        _if(!Valid.type(name, "String"), Class_method, "name");
+    //}@assert
 
-    // ここは必要に応じて
-    if (youNeed) {
+        // ここは必要に応じて
         if (_inNode) {
-            console.log("run on Node.js");
-
+            console.log("(Node.js) Hello " + name);
         } else if (_inWorker) {
-            onmessage = function(event) {
-                postMessage("run on WebWorkers");
-            };
-
+            console.log("(WebWorkers) Hello " + name);
         } else if (_inBrowser) {
-            console.log("run on Browser");
+            console.log("(Browser) Hello " + name);
         }
     }
     ```
@@ -327,21 +328,12 @@ function Class_method(name) { // @arg String:
     _if(!Valid.type(name, "String"), Class_method, "name");
 //}@asseer
 
-    console.log("Hello " + name);
-}
-
-// ここは必要に応じて
-if (youNeed) {
     if (_inNode) {
-        console.log("run on Node.js");
-
+        console.log("(Node.js) Hello " + name);
     } else if (_inWorker) {
-        onmessage = function(event) {
-            postMessage("run on WebWorkers");
-        };
-
+        console.log("(WebWorkers) Hello " + name);
     } else if (_inBrowser) {
-        console.log("run on Browser");
+        console.log("(Browser) Hello " + name);
     }
 }
 
