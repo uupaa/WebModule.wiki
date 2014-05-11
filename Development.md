@@ -1,9 +1,20 @@
 # for WebModule Developers
 
-1. Install development dependency tools
+1. Install Node.js
 
     ```sh
     $ brew install node
+    ```
+
+2. Set NODE_PATH
+
+    ```sh 
+    export NODE_PATH="/usr/local/lib/node_modules"
+    ```
+
+3. Install development dependency tools
+
+    ```sh
     $ npm install -g plato
     $ npm install -g uupaa.compile.js
     ```
@@ -26,8 +37,11 @@
     `$ npm run build`
 
 5. Test
-
-    `$ npm run test`
+    
+    ```sh
+    $ npm run test-page   # at first time
+    $ npm run test
+    ```
 
 6. Lint
 
