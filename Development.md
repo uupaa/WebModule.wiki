@@ -34,7 +34,9 @@
 
 4. Build and Minify
 
-    `$ npm run build`
+    ```sh
+    $ npm run build
+    ```
 
 5. Test
     
@@ -45,4 +47,7 @@
 
 6. Lint
 
-    `$ npm run lint`
+    ```sh
+    $ npm run lint
+    ```
+
