@@ -5,81 +5,86 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
-| WebModule name    | Type                    | [Target](#Target) | [State](#State)   | Function      |
-|-------------------|-------------------------|---------|---------|----------------|
-| [AudioSpec.js][]  | Sound, Spec, Detection  | Browser | Stable  | サウンドの可否と利用可能なフォーマットの特定 |
-| [Base64.js][]     | Codec, Polyfill         | All     | Stable  | Base64 の実装  |
-| [Browser.js][]    | Spec, Detection         | Browser | Experimental | ブラウザ, エンジン, 言語, 接続本数の特定 |
-| [ByteArray.js][]  | Codec, ByteArray, TypedArray | All     | Stable  | UINT8 Array utility |
-| [ClassExtend.js][] | OOP, Class             | All     | Stable  | クラスベースOOP |
-| [Clock.js][]      | Clock, Timer, Animation | All     | Unstable | 負荷軽減を目的としたベースクロックを提供 |
-| [Clone.js][]      | StructuredClone         | All     | Experimental | オブジェクトのクローン |
-| [Console.js][]    | Polyfill                | Worker  | Experimental | console.log |
-| [Device.js][]     | Spec, Device, Detection | All     | Unstable | デバイスの静的なスペック情報 |
-| [Doubler.js][]    | Codec                   | All     | Experimental | バイナリデータを2倍圧縮(SQLite用) |
-| [Easing.js][]     | Animation               | All     | Stable  | Easing 関数 |
-| [ES.js][]         | ES5, ES6, Polyfill      | All     | Unstable | ES5, ES6 の Polyfill |
-| [EventListener.js][] | EventListener        | All     | Unstable | イベントリスナの基本機能 |
-| [Extend.js][]     | Extend, Mixin, Polyfill | All     | Stable  | ES5に準拠した NativeObject の拡張 |
-| [Foo.js][]        | WebModule, Example      | All     | Stable  | WebModule 学習用 |
-| [Help.js][]       | OnlineReference         | Browser | Stable  | ブラウザと連携したオンラインリファレンス |
-| [HMAC.js][]       | HMAC                    | All     | Stable  | HMAC_MD5, HMAC_SHA1 |
-| [JSON.js][]       | Tools, JSON             | Node    | Stable  | ツールチェーン用JSON変換機能 |
-| [Mail.js][]       | MessagePassing          | All     | Experimental | メッセージパッシング。疎結合の促進 |
-| [Matrix2D.js][]   | Matrix, 2D              | All     | Stable  | SVG, Canvas 用の2D Matrix |
-| [MessagePack.js][] | MessagePack, Codec     | All     | Unstable | MessagePack TypedArray version |
-| [MD5.js][]        | Codec                   | All     | Stable  | MD5 |
-| [Minify.js][]     | Tools, Compiler, Minifier | Node  | Stable  | ClosureCompiler, Minifier, モジュールの結合 |
-| [NodeProxy.js][]  | XHR, Polyfill           | Node    | Experimental | Node.js 向け XMLHttpRequest 互換機能 |
-| [PageVisibilityEvent.js][] | Event, UI, Polyfill | Browser | Stable  | Page Visibility Event |
-| [ParticleBench.js][] | Bench, Worker, TestBed | Browser | Stable | 端末性能(FPS)の測定と、<br />適当な負荷を掛ける機能を提供 |
-| [Plato.js][]      | Tools, CodeCoverage     | Node    | Stable  | コードカバレッジ, 品質の見える化 |
-| [Proxy.js][]      | XHR, Polyfill           | Browser, Worker | Experimental | XMLHttpRequest wrapper<br />キャッシュプロキシ |
-| [Ruby.js][]       | Ruby, Utility           | All     | Experimental | Array, String, Number のユティリティ機能 |
-| [SHA1.js][]       | Codec                   | All     | Stable  | SHA1 |
-| [Sort.js][]       | Sort                    | All     | Stable  | Natソート, ランダムソート |
-| [Sound.js][]      | Sound, SoundSplite, Mobile | Browser | Under Construction | モバイル対応のBGM,SE再生機能 |
-| [Spec.js][]       | Spec, Detection         | All     | Stable  | スペック |
-| [Task.js][]       | Task, Flow, Async       | All     | Stable  | 同期/非同期,並列/直列,待ち合わせ |
-| [Test.js][]       | Test                    | All     | Stable  | 6通りの環境で同時にテスト |
-| [UID.js][]        | ID, Example             | All     | Stable  | WebModule 学習用 |
-| [URI.js][]        | URI, URL, Utility       | All     | Stable  | URLの変換と分解,ユティリティ |
-| [UserAgent.js][]  | Browser, Detection      | Browser | Stable  | ユーザエージェントから機種IDを特定 |
-| [UTF8.js][]       | Unicode, UTF8, Codec    | All     | Stable  | UTF16とUTF8の相互変換 |
-| [Valid.js][]      | Assert, Validator       | All     | Stable  | Assertion, 型とプロパティをチェック |
-| [Watch.js][]      | Tools                   | Node    | Stable  | ツールチェーン用のwatch機能 |
-| [WebModule][]     | WebModule               | All     | Stable  | WebModule のひな形を生成 |
-| [WebWorker.js][]  | Worker                  | Browser | Unstable | Worker ラッパー |
-| [WordArray.js][]  | Code, Array, TypedArray | All     | Stable  | Uint16 Array utility |
-| [XORShift.js][]   | Random                  | All     | Stable  | 再現性のある乱数を生成 |
+| WebModule name                | [Target][]    | [State][]     | Function       | Tag |
+|-------------------------------|---------------|---------------|----------------|-----|
+| [AudioSpec.js][]              | B--           | Stable        | サウンドの可否と利用可能なフォーマットの特定    | Sound, Spec, Detection           |
+| [Base64.js][]                 | BWN           | Stable        | Base64 の実装                                   | Codec, Polyfill                  |
+| [Browser.js][]                | B--           | Experimental  | ブラウザ, エンジン, 言語, 接続本数の特定        | Spec, Detection                  |
+| [ByteArray.js][]              | BWN           | Stable        | UINT8 Array utility                             | Codec, ByteArray, TypedArray     |
+| [ClassExtend.js][]            | BWN           | Stable        | クラスベースOOP                                 | OOP, Class                       |
+| [Clock.js][]                  | BWN           | Unstable      | 負荷軽減を目的としたベースクロックを提供        | Clock, Timer, Animation          |
+| [Clone.js][]                  | BWN           | Experimental  | オブジェクトのクローン                          | StructuredClone                  |
+| [Console.js][]                | BWN           | Experimental  | console.log                                     | Polyfill                         |
+| [Device.js][]                 | BWN           | Unstable      | デバイスの静的なスペック情報                    | Spec, Device, Detection          |
+| [Doubler.js][]                | BWN           | Experimental  | バイナリデータを2倍圧縮(SQLite用)               | Codec                            |
+| [Easing.js][]                 | BWN           | Stable        | Easing 関数                                     | Animation                        |
+| [ES.js][]                     | BWN           | Unstable      | ES5, ES6 の Polyfill                            | ES5, ES6, Polyfill               |
+| [EventListener.js][]          | BWN           | Unstable      | イベントリスナの基本機能                        | EventListener                    |
+| [Extend.js][]                 | BWN           | Stable        | ES5に準拠した NativeObject の拡張               | Extend, Mixin, Polyfill          |
+| [Foo.js][]                    | BWN           | Stable        | WebModule 学習用                                | WebModule, Example               |
+| [Help.js][]                   | B-N           | Stable        | ブラウザと連携したオンラインリファレンス        | OnlineReference                  |
+| [HMAC.js][]                   | BWN           | Stable        | HMAC_MD5, HMAC_SHA1                             | HMAC                             |
+| [JSON.js][]                   | --N           | Stable        | ツールチェーン用JSON変換機能                    | Tools, JSON                      |
+| [Mail.js][]                   | BWN           | Experimental  | メッセージパッシング。疎結合の促進              | MessagePassing                   |
+| [Matrix2D.js][]               | BWN           | Stable        | SVG, Canvas 用の2D Matrix                       | Matrix, 2D                       |
+| [MessagePack.js][]            | BWN           | Unstable      | MessagePack TypedArray version                  | MessagePack, Codec               |
+| [MD5.js][]                    | BWN           | Stable        | MD5                                             | Codec                            |
+| [Minify.js][]                 | --N           | Stable        | ClosureCompiler, Minifier, モジュールの結合     | Tools, Compiler, Minifier        |
+| [NodeProxy.js][]              | --N           | Experimental  | Node.js 向け XMLHttpRequest 互換機能            | XHR, Polyfill                    |
+| [PageVisibilityEvent.js][]    | B--           | Stable        | Page Visibility Event                           | Event, UI, Polyfill              |
+| [ParticleBench.js][]          | B--           | Stable        | FPSの測定と、負荷試験用                         | Bench, Worker, TestBed           |
+| [Plato.js][]                  | --N           | Stable        | コードカバレッジ, 品質の見える化                | Tools, CodeCoverage              |
+| [Proxy.js][]                  | BW-           | Experimental  | XMLHttpRequest wrapper<br />キャッシュプロキシ  | XHR, Polyfill                    |
+| [Ruby.js][]                   | BWN           | Experimental  | Array, String, Number のユティリティ機能        | Ruby, Utility                    |
+| [SHA1.js][]                   | BWN           | Stable        | SHA1                                            | Codec                            |
+| [Sort.js][]                   | BWN           | Stable        | Natソート, ランダムソート                       | Sort                             |
+| [Sound.js][]                  | B--           | Incomplete    | モバイル対応のBGM,SE再生機能                    | Sound, SoundSplite               |
+| [Spec.js][]                   | BWN           | Stable        | スペック                                        | Spec, Detection                  |
+| [Task.js][]                   | BWN           | Stable        | 同期/非同期,並列/直列,待ち合わせ                | Task, Flow, Async                |
+| [Test.js][]                   | BWN           | Stable        | 6通りの環境で同時にテスト                       | Test                             |
+| [UID.js][]                    | BWN           | Stable        | WebModule 学習用                                | ID, Example                      |
+| [URI.js][]                    | BWN           | Stable        | URLの変換と分解,ユティリティ                    | URI, URL, Utility                |
+| [UserAgent.js][]              | B--           | Stable        | ユーザエージェントから機種IDを特定              | Browser, Detection               |
+| [UTF8.js][]                   | BWN           | Stable        | UTF16とUTF8の相互変換                           | Unicode, UTF8, Codec             |
+| [Valid.js][]                  | BWN           | Stable        | Assertion, 型とプロパティをチェック             | Assert, Validator                |
+| [Watch.js][]                  | --N           | Stable        | ツールチェーン用のwatch機能                     | Tools                            |
+| [WebModule][]                 | BWN           | Stable        | WebModule のひな形を生成                        | WebModule                        |
+| [WebWorker.js][]              | B--           | Unstable      | Worker ラッパー                                 | Worker                           |
+| [WordArray.js][]              | BWN           | Stable        | Uint16 Array utility                            | Code, Array, TypedArray          |
+| [XORShift.js][]               | BWN           | Stable        | 再現性のある乱数を生成                          | Random                           |
 
 <a name="Target">
 ## Target
 
-Target は、WebModule の動作環境についてです。
+Target は、WebModule の動作環境についての情報です。
 
 | Target  | 利用可能な実行環境    |
 |---------|---------------------|
-| Browser | ブラウザで利用可能です    |
-| Worker  | WebWorkers で利用可能です |
-| Node    | Node.js で利用可能です    |
-| All     | 全ての環境で利用可能です  |
+| B--     | Browser (UI Thread) で利用可能です    |
+| -W-     | WebWorkers (Worker Thread) で利用可能です |
+| --N     | Node.js で利用可能です          |
+| BWN     | これら全ての環境で利用可能です  |
 
 <a name="State">
 ## State
 
-State は、WebModule の安定度についてです。
+State は、WebModule の安定度についての指標です。
 
-| State | 利用可否 | 状態 |
-|-------|------|--------|
-| Stable | ◎ (広く利用可能) | 安定しています |
-| Unstable | ○ (利用可能だが注意) | 定期的なデータの追加や、1ヶ月以内に修正がありました |
-| Experimental | △ (開発者向け) | 実験的なモジュールです。<br />仕様変更がありえます(おそらくテストも不十分です) |
-| Under Construction | × (利用不能) | 作成中です |
+<a name="Stable"></a>
+<a name="Unstable"></a>
+<a name="Experimental"></a>
+<a name="Doing"></a>
+
+| State         | 利用可否              | 状態           |
+|---------------|-----------------------|----------------|
+| Stable        | ◎ (広く利用可能)     | 安定しています |
+| Unstable      | ○ (利用可能だが注意) | 定期的なデータの追加や、1ヶ月以内に修正がありました |
+| Experimental  | △ (開発者向け)       | 実験的なモジュールです。<br />仕様変更がありえます(おそらくテストも不十分です) |
+| Incomplete    | × (利用不能)         | 作成中または不完全な状態です |
 
 
-
-
+[Target]: #Target
+[State]: #State
 [AudioSpec.js]: https://github.com/uupaa/AudioSpec.js/wiki/AudioSpec
 [Base64.js]: https://github.com/uupaa/Base64.js/wiki/Base64
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
@@ -125,4 +130,5 @@ State は、WebModule の安定度についてです。
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
 [WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
 [XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
+
 
