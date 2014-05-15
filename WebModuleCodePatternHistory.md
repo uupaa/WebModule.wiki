@@ -2,7 +2,8 @@ WebModuleCodePattern change history
 
 ## 2014-05-15
 
-1. ソースコードの先頭から @name, @require, @cutoff を除去し, package.json x-build に label: ["@dev"] を追加
+1. ソースコードの先頭から @name, @require, @cutoff を除去し、  
+    package.json x-build に label: ["@dev"] を追加
 
     ```js
       // @name: Zzz.js
