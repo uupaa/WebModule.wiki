@@ -1,4 +1,4 @@
-WebModuleCodePattern history
+WebModuleCodePattern change history
 
 ## 2014-05-15
 
