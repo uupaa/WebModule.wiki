@@ -21,8 +21,8 @@ WebModuleCodePattern change history
 
     ```js
     + // --- dependency module -----------------------------------
-    + var Help  = global["Help"]  || require("uupaa.help.js");  // online help
-    + var Valid = global["Valid"] || require("uupaa.valid.js"); // assertion
+    + var Help  = global["Help"]  || require("uupaa.help.js");  // http://git.io/Help
+    + var Valid = global["Valid"] || require("uupaa.valid.js"); // http://git.io/Valid
     ```
 
 3. variable ブロックを local variable に変更
