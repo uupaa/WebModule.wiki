@@ -13,7 +13,7 @@ WebModuleCodePattern change history
 
     ```js
     "x-build": {
-        "label": ["@dev"]
+        "labels": ["@dev"]
     },
     ```
 
