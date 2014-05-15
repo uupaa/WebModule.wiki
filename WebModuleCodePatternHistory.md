@@ -6,9 +6,9 @@ WebModuleCodePattern change history
     package.json x-build に label: ["@dev"] を追加
 
     ```js
-      // @name: Zzz.js
+    - // @name: Zzz.js
     - // @require: Valid.js
-      // @cutoff: @assert @node
+    - // @cutoff: @assert @node
     ```
 
     ```js
