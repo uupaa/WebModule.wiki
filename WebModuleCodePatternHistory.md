@@ -17,7 +17,8 @@ WebModuleCodePattern change history
     },
     ```
 
-2. dependency module ブロックを追加。Help と Valid に説明を追加
+2. dependency module ブロックを追加。Help と Valid に説明を追加  
+   package.json の x-build.module.develop に "uupaa.help.js" を追加
 
     ```js
     + // --- dependency module -----------------------------------
@@ -25,6 +26,14 @@ WebModuleCodePattern change history
     + var Help  = global["Help"]  || require("uupaa.help.js");  // http://git.io/Help
     + var Valid = global["Valid"] || require("uupaa.valid.js"); // http://git.io/Valid
     + //}@dev
+    ```
+
+    ```js
+    + "x-build": {
+    +   "module": {
+    +     "develop": ["uupaa.help.js", "uupaa.valid.js"],
+    +   }
+    + }
     ```
 
 3. variable ブロックを local variable に変更
