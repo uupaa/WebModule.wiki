@@ -21,8 +21,10 @@ WebModuleCodePattern change history
 
     ```js
     + // --- dependency module -----------------------------------
+    + //{@dev
     + var Help  = global["Help"]  || require("uupaa.help.js");  // http://git.io/Help
     + var Valid = global["Valid"] || require("uupaa.valid.js"); // http://git.io/Valid
+    + //}@dev
     ```
 
 3. variable ブロックを local variable に変更
@@ -41,7 +43,7 @@ WebModuleCodePattern change history
     + //}@dev
     ```
 
-5. function _if() をコンパクトにし、Help.dump() に機能を移譲。 console.error, throw new Error は Help.dump 内で行う
+5. function _if() をコンパクトにし、Help.assert() に機能を移譲。 console.error, throw new Error は Help.assert 内で行う
 
     ```js
     - //{@assert
@@ -60,8 +62,8 @@ WebModuleCodePattern change history
     
     + //{@dev
     + function _if(value, fn, hint) {
-    +     if (value) {
-    +         Help.assert(fn, hint);
+    +     if (global["Help"] && value) {
+    +         global["Help"]["assert"](fn, hint);
     +     }
     + }
     + //}@dev
