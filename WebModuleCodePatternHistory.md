@@ -17,8 +17,7 @@ WebModuleCodePattern change history
     },
     ```
 
-2. dependency module ブロックを追加。Help と Valid に説明を追加  
-   package.json の x-build.module.develop に "uupaa.help.js" を追加
+2. dependency module ブロックを追加。Valid に説明を追加  
 
     ```js
     + // --- dependency module -----------------------------------
@@ -31,7 +30,7 @@ WebModuleCodePattern change history
     ```js
     + "x-build": {
     +   "module": {
-    +     "develop": ["uupaa.help.js", "uupaa.valid.js"],
+    +     "develop": ["uupaa.valid.js"],
     +   }
     + }
     ```
@@ -52,7 +51,7 @@ WebModuleCodePattern change history
     + //}@dev
     ```
 
-5. function _if() をコンパクトにし、Help.assert() に機能を移譲。 console.error, throw new Error は Help.assert 内で行う
+5. function _if() をコンパクトにし、Valid.assert() に機能を移譲。 console.error, Help(), throw new Error は Valid.assert 内で行う
 
     ```js
     - //{@assert
@@ -71,8 +70,8 @@ WebModuleCodePattern change history
     
     + //{@dev
     + function _if(value, fn, hint) {
-    +     if (global["Help"] && value) {
-    +         global["Help"]["assert"](fn, hint);
+    +     if (value) {
+    +         Valid.assert(fn, hint);
     +     }
     + }
     + //}@dev
