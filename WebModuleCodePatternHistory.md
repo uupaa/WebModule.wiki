@@ -2,7 +2,7 @@ WebModuleCodePattern change history
 
 ## 2014-05-15
 
-1. ソースコードの先頭から @require: を除去
+1. ソースコードの先頭から @require: を除去し、 @cutoff を @preprocess に
 
     ```js
       // @name: Zzz.js
