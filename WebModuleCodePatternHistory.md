@@ -2,12 +2,18 @@ WebModuleCodePattern change history
 
 ## 2014-05-15
 
-1. ソースコードの先頭から @require: を除去し、 @cutoff を @preprocess に
+1. ソースコードの先頭から @name, @require, @cutoff を除去し, package.json x-build に label: ["@dev"] を追加
 
     ```js
       // @name: Zzz.js
     - // @require: Valid.js
       // @cutoff: @assert @node
+    ```
+
+    ```js
+    "x-build": {
+        "label": ["@dev"]
+    },
     ```
 
 2. dependency module ブロックを追加
@@ -23,7 +29,7 @@ WebModuleCodePattern change history
     + // --- local variable --------------------------------------
     ```
 
-4. 全ての @assert ブロックを @dev に変更し、Minify.js の preprocess に `["@dev", "@develop"]` を追加
+4. 全ての @assert ブロックを @dev に変更し、Minify.js の label/preprocess の説明に `["@dev", "@develop"]` を追加
 
     ```js
     - //{@assert
@@ -32,7 +38,7 @@ WebModuleCodePattern change history
     + //}@dev
     ```
 
-5. function _if() をコンパクトにし、Help.dump() に機能を移譲
+5. function _if() をコンパクトにし、Help.dump() に機能を移譲。 console.error, throw new Error は Help.dump 内で行う
 
     ```js
     - //{@assert
@@ -52,7 +58,7 @@ WebModuleCodePattern change history
     + //{@dev
     + function _if(value, fn, hint) {
     +     if (value) {
-    +         throw Help.assert(fn, hint);
+    +         Help.assert(fn, hint);
     +     }
     + }
     + //}@dev
