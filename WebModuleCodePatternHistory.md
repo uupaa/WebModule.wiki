@@ -17,10 +17,12 @@ WebModuleCodePattern change history
     },
     ```
 
-2. dependency module ブロックを追加
+2. dependency module ブロックを追加。Help と Valid に説明を追加
 
     ```js
     + // --- dependency module -----------------------------------
+    + var Help  = global["Help"]  || require("uupaa.help.js");  // online help
+    + var Valid = global["Valid"] || require("uupaa.valid.js"); // assertion
     ```
 
 3. variable ブロックを local variable に変更
