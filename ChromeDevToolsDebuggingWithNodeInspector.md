@@ -1,4 +1,5 @@
-node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作する WebModule のコードをリモートデバッグする方法について説明します。
+node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作する WebModule のコードをデバッグする方法について説明します。  
+使い慣れた DevTools でステップ実行を行ったり、ブレークポイントの設定や 変数の watch が可能になります。
 
 例として `$ npm run test-page` で動作する NodeModule.js をデバッグします。
 
@@ -61,16 +62,15 @@ $ node-inspector
 > Visit http://127.0.0.1:8080/debug?port=5858 to start debugging.
 ```
 
-Chrome のタブを一つ開き、 http://127.0.0.1:8080/debug?port=5858 にアクセスします。
-
 ## npm run test-page を実行し、デバッグを開始する
 
 1. node-inspector を起動したまま、
-2. ブラウザで http://127.0.0.1:8080/debug?port=5858 にアクセスし、
-3. npm run test-page を実行する
+2. npm run test-page を実行し、
 
    ```sh
    $ npm run test-page 
    ```
 
-これにより、DevTools 上で、Node.js のコードをデバッグする環境が整います。
+3. Chrome のタブを一つ開き、 http://127.0.0.1:8080/debug?port=5858 にアクセスします
+
+これにより、DevTools 上で、Node.js のコードをステップ実行する環境が整います。
