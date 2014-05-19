@@ -10,17 +10,7 @@ node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作す
 lib/NodeModule.js のデバッグを行いたい箇所に debugger; を追加します。必要に応じて console.log なども追加します。
 
 ```js
-function NodeModule_files(param) { // @arg Object # { dir, ignore, develop, packageFiles }
-                                   //   param.dir - PathString(= ""): search path.
-                                   //   param.ignore - ModuleNameArray(= []): ["uupaa.watch.js", ...]
-                                   //   param.develop - Boolean(= false): true is search develop information.
-                                   //   param.packageFiles - Object(= null): package.json files for debug.
-                                   // @ret Object # { all, node, worker, browser, labels }
-                                   //   return.all - RelativeFilePathArray: all
-                                   //   return.node - RelativeFilePathArray: for Node.js
-                                   //   return.worker - RelativeFilePathArray: for WebWorker
-                                   //   return.browser - RelativeFilePathArray: for Browser
-                                   //   return.labels - PathStringArray: labels.
+function NodeModule_files(param) {
     param = param || {};
 
     var data  = NodeModule_collectPackageData(param); // { json, tree, list }
