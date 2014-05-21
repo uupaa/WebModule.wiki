@@ -159,7 +159,8 @@ x-build.target が不正な場合は、必要なモジュールが読み込ま�
 }
 ```
 
-dependencies と devDependencies を更新した場合は、`$ npm install; npm run test-page` コマンドを実行し、依存するnpmモジュールを追加インストールし、テストページ(test/index.html, test/index.node.js) を再生成してください。
+dependencies と devDependencies を更新した場合は、`$ npm update; npm run test-page` コマンドを実行してください。  
+このコマンドを実行することで、必要な外部モジュールの補填と、テストページ(test/index.html, test/index.node.js) の再生成が行われます。
 
 ### 手動で外部モジュールを追加する
 
