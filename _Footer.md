@@ -13,11 +13,12 @@
     - [JSON](https://github.com/uupaa/JSON.js)
     - [MessagePack](https://github.com/uupaa/MessagePack.js)
 - Algorithm
-    - [XORShift](https://github.com/uupaa/XORShift.js)
+    - [Task](https://github.com/uupaa/Task.js)
+    - [Mail](https://github.com/uupaa/Mail.js)
     - [Clone](https://github.com/uupaa/Clone.js)
     - [Easing](https://github.com/uupaa/Easing.js)
     - [Matrix2D](https://github.com/uupaa/Matrix2D.js)
-    - [Mail](https://github.com/uupaa/Mail.js)
+    - [XORShift](https://github.com/uupaa/XORShift.js)
 - Spec
     - [Spec](https://github.com/uupaa/Spec.js) [Browser](https://github.com/uupaa/Browser.js) [Device](https://github.com/uupaa/Device.js) [UserAgent](https://github.com/uupaa/UserAgent.js) [AudioSpec](https://github.com/uupaa/AudioSpec.js)
 - ES5, ES6, Polyfill, Feature
