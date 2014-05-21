@@ -24,8 +24,8 @@
 2. Clone WebModule Repository
 
     ```sh
-    $ git clone git@github.com:uupaa/{{MyWebModule}}.git    # git clone git@github.com:uupaa/Foo.js.git
-    $ cd {{MyWebModule}}   # cd Foo.js
+    $ git clone git@github.com....git    # git clone git@github.com:uupaa/Foo.js.git
+    $ cd {{MyWebModule}}                 # cd Foo.js
     ```
 
 3. npm install
