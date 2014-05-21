@@ -9,6 +9,8 @@
 2. Set NODE_PATH
 
     ```sh 
+    # for Mac user
+
     export NODE_PATH="/usr/local/lib/node_modules"
     ```
 
@@ -51,3 +53,9 @@
     $ npm run lint
     ```
 
+
+Easy to run
+
+```sh
+npm install; npm run build; npm run test-page; npm run test;
+```
