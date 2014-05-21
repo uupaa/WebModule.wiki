@@ -25,7 +25,12 @@
   "x-build": {
     "files":        ["lib/MyWebModule.js"],
     "output":       "release/MyWebModule.min.js",
-    "target":       ["all"]
+    "target":       ["all"],
+    "labels":       ["@dev"],
+    "module": {
+      "develop":    ["uupaa.valid.js"],
+      "release":    []
+    }
   },
   "dependencies": {
   },
@@ -92,15 +97,24 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 必要に応じて、package.json の `x-build` に、ビルドするために必要なソースコードのパスを追加します。
 
-`x-build.files` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定し、  
-`x-build.output` には 出力ファイルを指定します。  
-`x-build.target` には 動作する環境を文字列の配列で指定します。
+- `x-build.files` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定します
+- `x-build.output` には 出力ファイルを指定します
+- `x-build.target` には 動作する環境を文字列の配列で指定します
+- `x-build.labels` には x-build.files に指定したソースコード内で使用している @ラベル を列挙します
+- `x-build.module.develop` には、デバッグビルド時に必要となる外部依存モジュール名を指定します
+    - ソースコード内で、Valid(...) を使っている場合は、uupaa.valid.js を指定する必要があります
+- `x-build.module.release` には、リリースビルド時に必要となる外部依存モジュール名を指定します
 
 ```js
   "x-build": {
     "files":        ["lib/MyWebModule.js"],
     "output":       "release/MyWebModule.min.js",
     "target":       ["all"]
+    "labels":       ["@dev"],
+    "module": {
+      "develop":    ["uupaa.valid.js"],
+      "release":    []
+    }
   },
 ```
 
@@ -130,19 +144,22 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 x-build.target が不正な場合は、必要なモジュールが読み込まれないためにテストが失敗してしまうテストページが生成される事になります。
 
 
-## 依存する外部モジュールを dependencies に追加する
+## 依存する外部モジュールを dependencies と devDependencies に追加する
 
-必要に応じて、package.json の dependencies に外部モジュールを追加します。
+必要に応じて、package.json の dependencies と devDependencies に外部モジュールを追加します。
 
 ```js
 {
   "dependencies": {
     // ここに追加します
+  },
+  "devDependencies": {
+    // ここに追加します
   }
 }
 ```
 
-dependencies に外部モジュールを追加した場合は、`$ npm run test-page` コマンドを実行し、テストページ(test/index.html,  test/index.node.js) を再生成します。
+dependencies と devDependencies を更新した場合は、`$ npm install; npm run test-page` コマンドを実行し、依存するnpmモジュールを追加インストールし、テストページ(test/index.html, test/index.node.js) を再生成してください。
 
 ### 手動で外部モジュールを追加する
 
