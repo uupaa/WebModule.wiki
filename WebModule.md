@@ -12,8 +12,8 @@ WebModule は、
 
 まずは、[WebModule のスライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、[WebModule の概要](./WebModuleOverview) をご覧ください。
 
-WebModule をベースとしたモジュールを開発する具体的な流れについては [WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を、  
-考え方については [WebModule の考え方(Zen)](WebModuleZen) を、  
+WebModule をベースとしたモジュールを開発する具体的な流れについては [WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を、
+考え方については [WebModule の考え方(Zen)](WebModuleZen) を、
 WebModuleで書かれたモジュールの一覧は [WebModule List](./WebModuleList) を参照してください。
 
 
