@@ -18,8 +18,7 @@ WebModule をベースとしたモジュールを開発する具体的な流れ�
 考え方については [WebModule の考え方(Zen)](WebModuleZen) を、
 WebModuleで書かれたモジュールの一覧は [WebModule List](./WebModuleList) を参照してください。
 
-
-## 目的はソリューションの提供
+## WebModule の目的
 
 WebModule の目的は、JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、Module Loader ライブラリを提供することではありません。  
 
