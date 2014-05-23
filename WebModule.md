@@ -10,24 +10,18 @@ WebModule は、
 
 そんな部品群を量産するための開発フローと関連ツールを提供します。
 
-まずは、[WebModule のスライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、[WebModule の概要](./WebModuleOverview) をご覧ください。  
-WebModule をベースとしたモジュールを開発する具体的な流れについては、
-[WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を参照してください。  
-[WebModule の考え方 (Zen)](WebModuleZen) も参照してください。
+まずは、[WebModule のスライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、[WebModule の概要](./WebModuleOverview) をご覧ください。
+
+WebModule をベースとしたモジュールを開発する具体的な流れについては [WebModule ワークフロー](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow) を、  
+考え方については [WebModule の考え方(Zen)](WebModuleZen) を、  
+WebModuleで書かれたモジュールの一覧は [WebModule List](./WebModuleList) を参照してください。
 
 
 # WebModule の目的はソリューションの提供
 
-WebModule の目的は、  
-JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、  
-Module Loader ライブラリを提供することではありません。  
+WebModule の目的は、JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、Module Loader ライブラリを提供することではありません。  
 
-モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理と、  
-コンテンツ作成のためのワークフローを大きく前進させる、確かなソリューションを提供することです。
-
-# WebModule 一覧
-
-[WebModule List](./WebModuleList) を参照してください。
+モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理と、コンテンツ作成のためのワークフローを大きく前進させる、確かなソリューションを提供することです。
 
 
 
