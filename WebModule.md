@@ -22,7 +22,7 @@ WebModuleで書かれたモジュールの一覧は [WebModule List](./WebModule
 
 WebModule の目的は、[AMD や CommonJS](https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern) のようにモジュールローダーが読み込めるようにソースコードをラップする方法を提供したり、モジュールローダーライブラリを提供することではありません。  
 
-モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理と、コンテンツ作成のためのワークフローを大きく前進させる確かなソリューションと、[JavaScriptの開発に有用と思われるアイデアやイディオム](./WebModuleCodePattern)を提供することです。
+モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理と、コンテンツ作成のためのワークフローを大きく前進させる確かなソリューションと、[JavaScript の開発に有用と思われるアイデアやイディオム](./WebModuleCodePattern)を提供することです。
 
 
 
