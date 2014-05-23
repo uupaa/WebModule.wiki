@@ -7,8 +7,8 @@
         - [Secondary module](https://github.com/uupaa/WebModule/wiki/SecondaryModulePattern)
         - [Validation](https://github.com/uupaa/WebModule/wiki/ValidationPattern)
     - [ワークフロー(WorkFlow)](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
-    - [モジュールの作成(Create)](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
-    - [モジュールのクローン(Clone)](https://github.com/uupaa/WebModule/wiki/Development)
+    - [Create new module](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
+    - [Clone module](https://github.com/uupaa/WebModule/wiki/Development)
 
 - [Develop]()
     - Browser
