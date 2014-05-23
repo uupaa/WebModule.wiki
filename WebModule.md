@@ -1,3 +1,5 @@
+## WebModule が提供するもの
+
 WebModule は、
 
 - JavaScript で書かれており
@@ -17,7 +19,7 @@ WebModule をベースとしたモジュールを開発する具体的な流れ�
 WebModuleで書かれたモジュールの一覧は [WebModule List](./WebModuleList) を参照してください。
 
 
-# WebModule の目的はソリューションの提供
+## 目的はソリューションの提供
 
 WebModule の目的は、JavaScript ソースコードを Module Loader API が読み込めるようにラップする方法を提供したり、Module Loader ライブラリを提供することではありません。  
 
