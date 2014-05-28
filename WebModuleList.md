@@ -123,6 +123,6 @@ Target は、WebModule の動作環境についての情報です。
 
 [Random.js]: https://github.com/uupaa/Random.js/wiki/Random
 [DataType.js]: https://github.com/uupaa/DataType.js/wiki/DataType
-
+[Reflection.js]: https://github.com/uupaa/Reflection.js/wiki/Reflection
 
 
