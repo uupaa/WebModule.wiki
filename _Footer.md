@@ -7,7 +7,7 @@
 - Online help, Reference
     - [Help](https://github.com/uupaa/Help.js)
 - Codec
-    - [DateType](https://github.com/uupaa/DateType.js) [UTF8](https://github.com/uupaa/UTF8.js) [Base64](https://github.com/uupaa/Base64.js)
+    - [DataType](https://github.com/uupaa/DataType.js) [UTF8](https://github.com/uupaa/UTF8.js) [Base64](https://github.com/uupaa/Base64.js)
     - [Doubler](https://github.com/uupaa/Doubler.js)
     - [HMAC](https://github.com/uupaa/HMAC.js) [MD5](https://github.com/uupaa/MD5.js) [SHA1](https://github.com/uupaa/SHA1.js)
     - [Sort](https://github.com/uupaa/Sort.js) 
