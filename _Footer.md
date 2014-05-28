@@ -7,18 +7,18 @@
 - Online help, Reference
     - [Help](https://github.com/uupaa/Help.js)
 - Codec
-    - [ByteArray](https://github.com/uupaa/ByteArray.js) [WordArray](https://github.com/uupaa/WordArray.js) [UTF8](https://github.com/uupaa/UTF8.js) [Base64](https://github.com/uupaa/Base64.js)
+    - [DateType](https://github.com/uupaa/DateType.js) [UTF8](https://github.com/uupaa/UTF8.js) [Base64](https://github.com/uupaa/Base64.js)
     - [Doubler](https://github.com/uupaa/Doubler.js)
     - [HMAC](https://github.com/uupaa/HMAC.js) [MD5](https://github.com/uupaa/MD5.js) [SHA1](https://github.com/uupaa/SHA1.js)
     - [Sort](https://github.com/uupaa/Sort.js) 
-    - [JSON](https://github.com/uupaa/JSON.js) [MessagePack](https://github.com/uupaa/MessagePack.js)
+    - [MessagePack](https://github.com/uupaa/MessagePack.js)
 - Algorithm
     - [Task](https://github.com/uupaa/Task.js)
     - [Mail](https://github.com/uupaa/Mail.js)
     - [Clone](https://github.com/uupaa/Clone.js)
     - [Easing](https://github.com/uupaa/Easing.js)
     - [Matrix2D](https://github.com/uupaa/Matrix2D.js)
-    - [XORShift](https://github.com/uupaa/XORShift.js)
+    - [Random](https://github.com/uupaa/Random.js)
 - Spec
     - [Spec](https://github.com/uupaa/Spec.js) [Browser](https://github.com/uupaa/Browser.js) [Device](https://github.com/uupaa/Device.js) [UserAgent](https://github.com/uupaa/UserAgent.js) [AudioSpec](https://github.com/uupaa/AudioSpec.js)
 - ES5, ES6, Polyfill, Feature
