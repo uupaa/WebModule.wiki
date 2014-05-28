@@ -5,53 +5,64 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
-| WebModule name                | [Target][]    | [State][]     | Function       | Tag |
-|-------------------------------|---------------|---------------|----------------|-----|
-| [AudioSpec.js][]              | B--           | Stable        | サウンドの可否と利用可能なフォーマットの特定    | Sound, Spec, Detection           |
-| [Base64.js][]                 | BWN           | Stable        | Base64 の実装                                   | Codec, Polyfill                  |
-| [Browser.js][]                | B--           | Experimental  | ブラウザ, エンジン, 言語, 接続本数の特定        | Spec, Detection                  |
-| [ByteArray.js][]              | BWN           | Stable        | UINT8 Array utility                             | Codec, ByteArray, TypedArray     |
-| [ClassExtend.js][]            | BWN           | Stable        | クラスベースOOP                                 | OOP, Class                       |
-| [Clock.js][]                  | BWN           | Unstable      | 負荷軽減を目的としたベースクロックを提供        | Clock, Timer, Animation          |
-| [Clone.js][]                  | BWN           | Experimental  | オブジェクトのクローン                          | StructuredClone                  |
-| [Console.js][]                | BWN           | Experimental  | console.log                                     | Polyfill                         |
-| [Device.js][]                 | BWN           | Unstable      | デバイスの静的なスペック情報                    | Spec, Device, Detection          |
-| [Doubler.js][]                | BWN           | Experimental  | バイナリデータを2倍圧縮(SQLite用)               | Codec                            |
-| [Easing.js][]                 | BWN           | Stable        | Easing 関数                                     | Animation                        |
-| [ES.js][]                     | BWN           | Unstable      | ES5, ES6 の Polyfill                            | ES5, ES6, Polyfill               |
-| [EventListener.js][]          | BWN           | Unstable      | イベントリスナの基本機能                        | EventListener                    |
-| [Extend.js][]                 | BWN           | Stable        | ES5に準拠した NativeObject の拡張               | Extend, Mixin, Polyfill          |
-| [Foo.js][]                    | BWN           | Stable        | WebModule 学習用                                | WebModule, Example               |
-| [Help.js][]                   | B-N           | Stable        | ブラウザと連携したオンラインリファレンス        | OnlineReference                  |
-| [HMAC.js][]                   | BWN           | Stable        | HMAC_MD5, HMAC_SHA1                             | HMAC                             |
-| [JSON.js][]                   | --N           | Stable        | ツールチェーン用JSON変換機能                    | Tools, JSON                      |
-| [Mail.js][]                   | BWN           | Experimental  | メッセージパッシング。疎結合の促進              | MessagePassing                   |
-| [Matrix2D.js][]               | BWN           | Stable        | SVG, Canvas 用の2D Matrix                       | Matrix, 2D                       |
-| [MessagePack.js][]            | BWN           | Unstable      | MessagePack TypedArray version                  | MessagePack, Codec               |
-| [MD5.js][]                    | BWN           | Stable        | MD5                                             | Codec                            |
-| [Minify.js][]                 | --N           | Stable        | ClosureCompiler, Minifier, モジュールの結合     | Tools, Compiler, Minifier        |
-| [NodeProxy.js][]              | --N           | Experimental  | Node.js 向け XMLHttpRequest 互換機能            | XHR, Polyfill                    |
-| [PageVisibilityEvent.js][]    | B--           | Stable        | Page Visibility Event                           | Event, UI, Polyfill              |
-| [ParticleBench.js][]          | B--           | Stable        | FPSの測定と、負荷試験用                         | Bench, Worker, TestBed           |
-| [Plato.js][]                  | --N           | Stable        | コードカバレッジ, 品質の見える化                | Tools, CodeCoverage              |
-| [Proxy.js][]                  | BW-           | Experimental  | XMLHttpRequest wrapper<br />キャッシュプロキシ  | XHR, Polyfill                    |
-| [Ruby.js][]                   | BWN           | Experimental  | Array, String, Number のユティリティ機能        | Ruby, Utility                    |
-| [SHA1.js][]                   | BWN           | Stable        | SHA1                                            | Codec                            |
-| [Sort.js][]                   | BWN           | Stable        | Natソート, ランダムソート                       | Sort                             |
-| [Sound.js][]                  | B--           | Incomplete    | モバイル対応のBGM,SE再生機能                    | Sound, SoundSplite               |
-| [Spec.js][]                   | BWN           | Stable        | スペック                                        | Spec, Detection                  |
-| [Task.js][]                   | BWN           | Stable        | 同期/非同期,並列/直列,待ち合わせ                | Task, Flow, Async                |
-| [Test.js][]                   | BWN           | Stable        | 6通りの環境で同時にテスト                       | Test                             |
-| [UID.js][]                    | BWN           | Stable        | WebModule 学習用                                | ID, Example                      |
-| [URI.js][]                    | BWN           | Stable        | URLの変換と分解,ユティリティ                    | URI, URL, Utility                |
-| [UserAgent.js][]              | B--           | Stable        | ユーザエージェントから機種IDを特定              | Browser, Detection               |
-| [UTF8.js][]                   | BWN           | Stable        | UTF16とUTF8の相互変換                           | Unicode, UTF8, Codec             |
-| [Valid.js][]                  | BWN           | Stable        | Assertion, 型とプロパティをチェック             | Assert, Validator                |
-| [Watch.js][]                  | --N           | Stable        | ツールチェーン用のwatch機能                     | Tools                            |
-| [WebModule][]                 | BWN           | Stable        | WebModule のひな形を生成                        | WebModule                        |
-| [WebWorker.js][]              | B--           | Unstable      | Worker ラッパー                                 | Worker                           |
-| [WordArray.js][]              | BWN           | Stable        | Uint16 Array utility                            | Code, Array, TypedArray          |
-| [XORShift.js][]               | BWN           | Stable        | 再現性のある乱数を生成                          | Random                           |
+| WebModule name                | [Target][]    | Function                                        | Tag                              |
+|-------------------------------|---------------|-------------------------------------------------|----------------------------------|
+| [AudioSpec.js][]              | B--           | サウンドの可否と利用可能なフォーマットの特定    | Sound, Spec, Detection           |
+| [Base64.js][]                 | BWN           | Base64 の実装                                   | Codec, Polyfill                  |
+| [Browser.js][]                | B--           | ブラウザ, エンジン, 言語, 接続本数の特定        | Spec, Detection                  |
+| [ClassExtend.js][]            | BWN           | クラスベースOOP                                 | OOP, Class                       |
+| [Clock.js][]                  | BWN           | 負荷軽減を目的としたベースクロックを提供        | Clock, Timer, Animation          |
+| [Clone.js][]                  | BWN           | オブジェクトのクローン                          | StructuredClone                  |
+| [Console.js][]                | BWN           | console.log                                     | Polyfill                         |
+| [DataType.js][]               | BWN           | DataType conversion                             | DataType, unit, clone            |
+| [Device.js][]                 | BWN           | デバイスの静的なスペック情報                    | Spec, Device, Detection          |
+| [Doubler.js][]                | BWN           | バイナリデータを2倍圧縮(SQLite用)               | Codec                            |
+| [Easing.js][]                 | BWN           | Easing 関数                                     | Animation                        |
+| [ES.js][]                     | BWN           | ES5, ES6 の Polyfill                            | ES5, ES6, Polyfill               |
+| [EventListener.js][]          | BWN           | イベントリスナの基本機能                        | EventListener                    |
+| [Extend.js][]                 | BWN           | ES5に準拠した NativeObject の拡張               | Extend, Mixin, Polyfill          |
+| [Foo.js][]                    | BWN           | WebModule 学習用                                | WebModule, Example               |
+| [Help.js][]                   | B-N           | ブラウザと連携したオンラインリファレンス        | OnlineReference                  |
+| [HMAC.js][]                   | BWN           | HMAC_MD5, HMAC_SHA1                             | HMAC                             |
+| [JSON.js][]                   | --N           | ツールチェーン用JSON変換機能                    | Tools, JSON                      |
+| [Mail.js][]                   | BWN           | メッセージパッシング。疎結合の促進              | MessagePassing                   |
+| [Matrix2D.js][]               | BWN           | SVG, Canvas 用の2D Matrix                       | Matrix, 2D                       |
+| [MessagePack.js][]            | BWN           | MessagePack TypedArray version                  | MessagePack, Codec               |
+| [MD5.js][]                    | BWN           | MD5                                             | Codec                            |
+| [Minify.js][]                 | --N           | ClosureCompiler, Minifier, モジュールの結合     | Tools, Compiler, Minifier        |
+| [NodeProxy.js][]              | --N           | Node.js 向け XMLHttpRequest 互換機能            | XHR, Polyfill                    |
+| [PageVisibilityEvent.js][]    | B--           | Page Visibility Event                           | Event, UI, Polyfill              |
+| [ParticleBench.js][]          | B--           | FPSの測定と、負荷試験用                         | Bench, Worker, TestBed           |
+| [Plato.js][]                  | --N           | コードカバレッジ, 品質の見える化                | Tools, CodeCoverage              |
+| [Proxy.js][]                  | BW-           | XMLHttpRequest wrapper<br />キャッシュプロキシ  | XHR, Polyfill                    |
+| [Random.js][]                 | BWN           | 再現性のある乱数生成器                          | Random                           |
+| [Reflection.js][]             | BWN           | Reflection API                                  | Reflection                       |
+| [Ruby.js][]                   | BWN           | Array, String, Number のユティリティ機能        | Ruby, Utility                    |
+| [SHA1.js][]                   | BWN           | SHA1                                            | Codec                            |
+| [Sort.js][]                   | BWN           | Natソート, ランダムソート                       | Sort                             |
+| [Sound.js][]                  | B--           | モバイル対応のBGM,SE再生機能                    | Sound, SoundSplite               |
+| [Spec.js][]                   | BWN           | スペック                                        | Spec, Detection                  |
+| [Task.js][]                   | BWN           | 同期/非同期,並列/直列,待ち合わせ                | Task, Flow, Async                |
+| [Test.js][]                   | BWN           | 6通りの環境で同時にテスト                       | Test                             |
+| [UID.js][]                    | BWN           | WebModule 学習用                                | ID, Example                      |
+| [URI.js][]                    | BWN           | URLの変換と分解,ユティリティ                    | URI, URL, Utility                |
+| [UserAgent.js][]              | B--           | ユーザエージェントから機種IDを特定              | Browser, Detection               |
+| [UTF8.js][]                   | BWN           | UTF16とUTF8の相互変換                           | Unicode, UTF8, Codec             |
+| [Valid.js][]                  | BWN           | Assertion, 型とプロパティをチェック             | Assert, Validator                |
+| [Watch.js][]                  | --N           | ツールチェーン用のwatch機能                     | Tools                            |
+| [WebModule][]                 | BWN           | WebModule のひな形を生成                        | WebModule                        |
+| [WebWorker.js][]              | B--           | Worker wrapper                                | Worker                           |
+
+## 削除されたWebModule
+
+統廃合されたWebModule の一覧です。代替モジュールを利用してください。
+
+| WebModule name                | 代替          |
+|-------------------------------|---------------|
+| ByteArray.js                  | DataType.js   |
+| WordArray.js                  | DataType.js   |
+| XORShift.js                   | Random.js     |
+
 
 <a name="Target">
 ## Target
@@ -65,30 +76,11 @@ Target は、WebModule の動作環境についての情報です。
 | --N     | Node.js で利用可能です          |
 | BWN     | これら全ての環境で利用可能です  |
 
-<a name="State">
-## State
-
-State は、WebModule の安定度についての指標です。
-
-<a name="Stable"></a>
-<a name="Unstable"></a>
-<a name="Experimental"></a>
-<a name="Doing"></a>
-
-| State         | 利用可否              | 状態           |
-|---------------|-----------------------|----------------|
-| Stable        | ◎ (広く利用可能)     | 安定しています |
-| Unstable      | ○ (利用可能だが注意) | 定期的なデータの追加や、1ヶ月以内に修正がありました |
-| Experimental  | △ (開発者向け)       | 実験的なモジュールです。<br />仕様変更がありえます(おそらくテストも不十分です) |
-| Incomplete    | × (利用不能)         | 作成中または不完全な状態です |
-
 
 [Target]: #Target
-[State]: #State
 [AudioSpec.js]: https://github.com/uupaa/AudioSpec.js/wiki/AudioSpec
 [Base64.js]: https://github.com/uupaa/Base64.js/wiki/Base64
 [Browser.js]: https://github.com/uupaa/Browser.js/wiki/Browser
-[ByteArray.js]: https://github.com/uupaa/ByteArray.js/wiki/ByteArray
 [ClassExtend.js]: https://github.com/uupaa/ClassExtend.js/wiki/ClassExtend
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/Clock
 [Clone.js]: https://github.com/uupaa/Clone.js/wiki/Clone
@@ -128,7 +120,9 @@ State は、WebModule の安定度についての指標です。
 [Watch.js]: https://github.com/uupaa/Watch.js/wiki/Watch
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
-[WordArray.js]: https://github.com/uupaa/WordArray.js/wiki/WordArray
-[XORShift.js]: https://github.com/uupaa/XORShift.js/wiki/XORShift
+
+[Random.js]: https://github.com/uupaa/Random.js/wiki/Random
+[DataType.js]: https://github.com/uupaa/DataType.js/wiki/DataType
+
 
 
