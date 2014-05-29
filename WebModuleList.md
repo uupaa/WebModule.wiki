@@ -5,7 +5,7 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
-| WebModule name                | [Target][]    | Function                                        | Tag                              |
+| WebModule                     | [Target][]    | Function                                        | Tag                              |
 |-------------------------------|---------------|-------------------------------------------------|----------------------------------|
 | [AudioSpec.js][]              | B--           | サウンドの可否と利用可能なフォーマットの特定    | Sound, Spec, Detection           |
 | [Base64.js][]                 | BWN           | Base64 の実装                                   | Codec, Polyfill                  |
@@ -57,9 +57,9 @@
 
 統廃合されたWebModule の一覧です。代替モジュールを利用してください。
 
-| WebModule name                | 代替          |                           |
+| 削除されたWebModule           | 代替WebModule | API Conversion            |
 |-------------------------------|---------------|---------------------------|
-| ByteArray.js                  | DataType.js   | ByteArray.toString -> DataType.array.toString <br />ByteArray.fromString -> DataType.array.fromString() |
+| ByteArray.js                  | DataType.js   | ByteArray.toString -> DataType.array.toString <br />ByteArray.fromString -> DataType.array.fromString |
 | WordArray.js                  | DataType.js   | WordArray.toString -> DataType.array.toString <br />WordArray.fromString -> DataType.array.fromString(, 2) |
 | XORShift.js                   | Random.js     | XORShift.random  ->  Random#value(true), Random#values(1,true) |
 
