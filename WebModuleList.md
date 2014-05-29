@@ -57,11 +57,11 @@
 
 統廃合されたWebModule の一覧です。代替モジュールを利用してください。
 
-| WebModule name                | 代替          |
-|-------------------------------|---------------|
-| ByteArray.js                  | DataType.js   |
-| WordArray.js                  | DataType.js   |
-| XORShift.js                   | Random.js     |
+| WebModule name                | 代替          |                           |
+|-------------------------------|---------------|---------------------------|
+| ByteArray.js                  | DataType.js   | ByteArray.toString -> DataType.array.toString <br />ByteArray.fromString -> DataType.array.fromString() |
+| WordArray.js                  | DataType.js   | WordArray.toString -> DataType.array.toString <br />WordArray.fromString -> DataType.array.fromString(, 2) |
+| XORShift.js                   | Random.js     | XORShift.random  ->  Random#value(true), Random#values(1,true) |
 
 
 <a name="Target">
@@ -124,5 +124,4 @@ Target は、WebModule の動作環境についての情報です。
 [Random.js]: https://github.com/uupaa/Random.js/wiki/Random
 [DataType.js]: https://github.com/uupaa/DataType.js/wiki/DataType
 [Reflection.js]: https://github.com/uupaa/Reflection.js/wiki/Reflection
-
 
