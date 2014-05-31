@@ -92,7 +92,7 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 }
 ```
 
-<a id="wiki-build" name="build"></a>
+<a id="build" name="wiki-build"></a>
 ## ビルドに必要な情報を追加する
 
 必要に応じて、package.json の `x-build` に、ビルドするために必要なソースコードのパスを追加します。
