@@ -146,8 +146,7 @@ $ tree
 ```
 
 
-<a name="clone_webmodule">
-## WebModule/clone で MyWebModule.js を生成します
+## clone
 
 MyWebModule.js に移動し `node ../WebModule/clone GITHUB-USER-NAME` を実行することで、  
 MyWebModule.js ディレクトリ以下に雛形を作成します。
