@@ -1,5 +1,3 @@
-TBD: 後でドキュメントを整理します
-
 - [WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) ([Slide](http://uupaa.github.io/Slide/slide/WebModule/)) ([List](https://github.com/uupaa/WebModule/wiki/WebModuleList))
     - [考え方(Zen)](https://github.com/uupaa/WebModule/wiki/WebModuleZen)
     - [概要(Overview)](https://github.com/uupaa/WebModule/wiki/WebModuleOverview)
