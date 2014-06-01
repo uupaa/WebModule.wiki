@@ -1,6 +1,6 @@
-このエントリでは、WebModule/clone コマンドが自動生成する package.json の読み解き方について説明します。
+このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/wiki/cloneCommand) コマンドが生成する package.json の読み解き方について説明します。
 
-以下のコマンドを実行すると、 MyWebModule/package.json が生成されます。
+WebModule/clone を実行すると、 MyWebModule/package.json が生成されます。
 
 ```sh
 $ git clone git@github.com:uupaa/MyWebModule.js.git
