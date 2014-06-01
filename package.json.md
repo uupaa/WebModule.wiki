@@ -1,4 +1,14 @@
-`node ../WebModule/clone GITHUB_USER_NAME` コマンドで作成したモジュール(MyWebModule)の package.json は、以下のようになっています。
+このエントリでは、WebModule/clone コマンドが自動生成する package.json の読み解き方について説明します。
+
+以下のコマンドを実行すると、 MyWebModule/package.json が生成されます。
+
+```sh
+$ git clone git@github.com:uupaa/MyWebModule.js.git
+$ cd MyWebModule
+$ node ../WebModule/clone GITHUB-USER-NAME
+```
+
+生成された MyWebModule/package.json は以下のような内容になっています。
 
 ```json
 {
@@ -51,29 +61,6 @@
   "author":         "uupaa <uupaa.js@gmail.com>",
   "license":        "MIT",
   "contributors":   []
-}
-```
-
-## WebModule の npm パッケージ名について
-
-npm で管理しているパッケージ名は、npm 全体でユニークな名前にする必要があります。  
-既に [npmjs.org](https://www.npmjs.org/) に登録済みの名前は package.json の name に設定できません(npm publish の段階でエラーになります)。  
-
-ここで問題になるのは、以下の制限です。
-
-- 大抵の名前は、既にどこかの誰かに取得されています
-- name に利用可能な文字種は a から z, 0 から 9, ドットとアンダーバーだけです(アルファベットの大文字は利用できません)
-
-WebModule では、パッケージ名の先頭部分に、GitHubのユーザ名をプリフィクスとして追加し、ユニークな npm パッケージ名にすることを推奨しています。
-
-```js
-{
-  "name": "example"       // 既に存在するためエラーになります
-}
-```
-```js
-{
-  "name": "uupaa.example" // ユーザ名を先頭に追加することでユニークになります
 }
 ```
 
