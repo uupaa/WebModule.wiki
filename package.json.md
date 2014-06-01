@@ -97,13 +97,19 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 必要に応じて、package.json の `x-build` に、ビルドするために必要なソースコードのパスを追加します。
 
-- `x-build.files` には、node, worker, browser で共通の入力ファイル(ビルドするファイル)を指定します
-- `x-build.output` には 出力ファイルを指定します
+- `x-build.files` には、そのモジュールを構成するソースコード(ビルド対象のファイル)を指定します
+    - lib/***.js などを指定します
+- `x-build.output` には ビルド結果を出力するファイルを指定します
+    - release/***.min.js などを指定します
 - `x-build.target` には 動作する環境を文字列の配列で指定します
-- `x-build.labels` には x-build.files に指定したソースコード内で使用している @ラベル を列挙します
-- `x-build.module.develop` には、デバッグビルド時に必要となる外部依存モジュール名を指定します
+    - `["node", "browser", "worker"]` や `["all"]` などを指定します
+- `x-build.labels` には x-build.files に指定したソースコード内で使用している @label を列挙します
+    - `["@dev"]` などを指定します
+- `x-build.module.develop` には、`npm run build` や `npm run build-simple` といった単位体テスト用のビルドに必要となる外部依存モジュールを指定します
     - ソースコード内で、Valid(...) を使っている場合は、uupaa.valid.js を指定する必要があります
-- `x-build.module.release` には、リリースビルド時に必要となる外部依存モジュール名を指定します
+    - `["uupaa.valid.js"]` などを指定します
+- `x-build.module.release` には、リリースビルド時に必要となる外部依存モジュールを指定します
+    - `["uupaa.datatype.js"]` などを指定します
 
 ```js
   "x-build": {
@@ -120,8 +126,10 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 ## x-build.target
 
-動作ターゲットを文字列の配列で指定します。  
-使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません。
+モジュールの動作ターゲットを文字列の配列で指定します。
+
+使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません。  
+`["all"]` は `["browser", "worker", "node"]` と同じ意味になります。
 
 | target    | mean      |
 |-----------|-----------|
@@ -134,14 +142,11 @@ WebModule をベースに作成したモジュールの package.json は、デ�
 
 ```js
   "x-build": {
-    "files":        ["lib/MyWebModule.js"],
-    "output":       "release/MyWebModule.min.js",
     "target":       ["browser", "worker"]
   },
 ```
 
 `$ npm run test-page` コマンドは、 x-build.target を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。  
-x-build.target が不正な場合は、必要なモジュールが読み込まれないためにテストが失敗してしまうテストページが生成される事になります。
 
 
 ## 依存する外部モジュールを dependencies と devDependencies に追加する
@@ -161,52 +166,3 @@ x-build.target が不正な場合は、必要なモジュールが読み込ま�
 
 dependencies と devDependencies を更新した場合は、`$ npm update; npm run test-page` コマンドを実行してください。  
 このコマンドを実行することで、必要な外部モジュールの補填と、テストページ(test/index.html, test/index.node.js) の再生成が行われます。
-
-### 手動で外部モジュールを追加する
-
-`$ npm run test-page` コマンドを使わずに、手動で外部モジュールを追加する場合は以下のようにしてください。
-
-```html
-    <!DOCTYPE html><html><head><title>test</title>
-    <meta charset="utf-8"></head><body>
-
-    <script id="worker" type="javascript/worker">
-    onmessage = function(event) {
-        var baseDir = event.data.baseDir;
-
-        importScripts(baseDir + "../node_modules/uupaa.console.js/lib/Console.js");
-        importScripts(baseDir + "../node_modules/uupaa.valid.js/lib/Valid.js");
-        importScripts(baseDir + "../node_modules/uupaa.help.js/lib/Help.js");
-        importScripts(baseDir + "../node_modules/uupaa.task.js/lib/Task.js");
-        importScripts(baseDir + "../node_modules/uupaa.test.js/lib/Test.js");
-        // ここに追加します
-        importScripts(baseDir + "../lib/MyWebModule.js");
-        importScripts(baseDir + "../release/MyWebModule.min.js");
-        importScripts(baseDir + "./test.js");
-
-        self.postMessage({ error: self.errorMessage || "" });
-    };
-    </script>
-
-    <script src="../node_modules/uupaa.valid.js/lib/Valid.js"></script>
-    <script src="../node_modules/uupaa.help.js/lib/Help.js"></script>
-    <script src="../node_modules/uupaa.task.js/lib/Task.js"></script>
-    <script src="../node_modules/uupaa.test.js/lib/Test.js"></script>
-    // ここに追加します
-    <script src="../lib/MyWebModule.js"></script>
-    <script src="../release/MyWebModule.min.js"></script>
-    <script src="./test.js"></script>
-    </body></html>
-```
-
-```js
-    require("uupaa.vlaid.js");
-    require("uupaa.task.js");
-    require("uupaa.test.js");
-    // ここに追加します
-    require("../lib/MyWebModule.js");
-    require("../release/MyWebModule.min.js");
-    require("./test.js");
-```
-
-[Device.js/test/](https://github.com/uupaa/Device.js/tree/master/test) も参考にしてください。
