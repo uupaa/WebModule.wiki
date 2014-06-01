@@ -24,22 +24,26 @@ WebModule をベースとしたモジュールは、2つの名前を持つこと
 
 ## モジュール名の命名規則
 
-WebModule が推奨するモジュールの命名規則は、以下の通りです。単語と単語の接続にはハイフン(-)を使ってください。
+WebModule が推奨するモジュールの命名規則は、以下の通りです。
 
 ```js
-var joint = ".";
-var moduleName = [GITHUB-USER-NAME, FUNCTION-NAME, ".js"].join(joint);
+var moduleName = [GITHUB-USER-NAME, MODULE-FUNCTIONAL-NAME, ".js"].join(".");
 ```
 
-また、npm は公式に「末尾に".js"をつける必要はありません。不要です」と説明していますが、WebModule では ".js" をつける事を推奨しています。理由は2つあります。
+- GITHUB-USER-NAME は、あなたの github ユーザ名です
+- MODULE-FUNCTIONAL-NAME は、モジュールの機能を端的に表したキーワードです。単語と単語の接続にはハイフン(-)を使ってください。
+- 末尾には、".js" を付けてください。
+
+### 末尾に ".js" をつける理由
+
+npm 公式では「モジュール名(パッケージ名)の末尾に".js"をつける必要はありません。不要です」と説明がありますが、WebModule では ".js" をつける事を推奨しています。理由は2つあります。
 
 1. AltJS のように js をトランスレーションで作成するケースが増えてきたため、モジュール名の末尾に記述言語を、".ts" や ".coffee" のように付けたほうが分類しやすい
 2. ".js" をつけたほうが、github上の名前と ⇔ npm上の名前の関係性が明白になるから(自動変換も可能になるから)
 
 です。
 
-
-命名例:
+## モジュールの命名例
 
 ```json
 // package.json
