@@ -1,4 +1,4 @@
-このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/wiki/cloneCommand) コマンドが生成する package.json の読み解き方について説明します。
+このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow#clone) コマンドが生成する package.json の読み解き方について説明します。
 
 WebModule/clone を実行すると、 MyWebModule/package.json が生成されます。
 
