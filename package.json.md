@@ -64,6 +64,8 @@ $ node ../WebModule/clone GITHUB-USER-NAME
 }
 ```
 
+package.json を眺めているうちに、1つのモジュールに2つの名前(MyWebModule.js, uupaa.mywebmodule.js)があることに気がついた方もいると思います。[モジュール名](https://github.com/uupaa/WebModule/wiki/ModuleName)を参照してください。
+
 ## モジュールの情報を書き換える
 
 WebModule をベースに作成したモジュールの package.json は、デフォルトの状態です。  
