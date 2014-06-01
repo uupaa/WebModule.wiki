@@ -55,14 +55,15 @@ npm 公式では「モジュール名(パッケージ名)の末尾に".js"をつ
 
 モジュールの命名例です。
 
-```json
+```js
 // package.json
+
 {
   "name": "valid"       // 既に存在するため npm publish でエラーになります
 }
 ```
 
-```json
+```js
 // package.json
 
 {
