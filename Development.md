@@ -18,6 +18,7 @@
 
     ```sh
     $ npm install -g plato
+    $ npm install -g http-server
     $ npm install -g uupaa.compile.js
     ```
 
