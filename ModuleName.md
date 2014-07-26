@@ -72,7 +72,7 @@ npm 公式では「モジュール名(パッケージ名)の末尾に".js"をつ
 // package.json
 
 {
-  "name": "uupaa.Valid.js", // npm 名を指定します
+  "name": "uupaa.valid.js", // npm 名を指定します
   "url":  "https://github.com/uupaa/Valid.js", // github 名を指定します
   "repository": {
     "type": "git",
