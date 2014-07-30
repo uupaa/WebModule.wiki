@@ -11,18 +11,17 @@
     $ git clone https://github.com/uupaa/WebModule.git
     $ cd WebModule
     $ npm install
+    $ cd ..
     ```
 
 2. [MyWebModule.js リポジトリを github.com に作成します](#create_foo_repository)
     ```sh
-    $ git clone https://github.com/uupaa/WebModule.git
-    $ cd MyWebModule.js
-    $ npm install
+    $ git clone https://github.com/uupaa/MyWebModule.js.git
     ```
 
 3. [WebModule/clone で MyWebModule.js を生成します](#clone_webmodule)
     ```sh
-    $ node ../WebModule/clone GITHUB-USER_NAME
+    $ node ../WebModule/clone GITHUB-USER-NAME
     ```
 
 4. [package.json を書き換えます](#edit_package)
@@ -130,7 +129,7 @@ GitHub で MyWebModule.js リポジトリを作成しクローンします。
 - ![](http://gyazo.com/49c8008217219172ad3dfd610fccccf3.png)
 
 ```sh
-$ git clone git@github.com:uupaa/MyWebModule.js.git
+$ git clone https://github.com/uupaa/MyWebModule.js.git
 ```
 
 ```sh
@@ -544,5 +543,4 @@ npm パッケージ名は全て小文字で `github-username.mywebmodule.js` の
 [AMD]: https://www.google.co.jp/search?q=AMD+module
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [JSDoc]: http://usejsdoc.org/
-
 
