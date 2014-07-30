@@ -243,7 +243,7 @@ package.json の `build` に MyWebModule.js をビルドするために必要な
 package.json の dependencies に必要な外部モジュールを追加します。  
 (外部モジュールを利用しない場合はこの作業は不要です)
 
-[依存する外部モジュールを dependencies に追加する](https://github.com/uupaa/WebModule/wiki/package.json#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%A4%96%E9%83%A8%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%82%92-dependencies-%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
+[依存する外部モジュールを dependencies と devDependencies に追加する](https://github.com/uupaa/WebModule/wiki/package.json#%E4%BE%9D%E5%AD%98%E3%81%99%E3%82%8B%E5%A4%96%E9%83%A8%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB%E3%82%92-dependencies-%E3%81%A8-devdependencies-%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
 を参照してください。
 
 
@@ -543,4 +543,3 @@ npm パッケージ名は全て小文字で `github-username.mywebmodule.js` の
 [AMD]: https://www.google.co.jp/search?q=AMD+module
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [JSDoc]: http://usejsdoc.org/
-
