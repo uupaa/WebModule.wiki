@@ -45,14 +45,16 @@
 5. Test
     
     ```sh
-    $ npm run test-page   # at first time
-    $ npm run test
+    $ npm run test-page   # at first time. build test/index.html, test/index.node.js 
+    $ npm run test        # at every time. open test/index.html, test/index.node.js
+    $ npm run test-sim    # at sometimes. run iOS Simulator
     ```
 
-6. Lint
+6. Check and Lint
 
     ```sh
-    $ npm run lint
+    $ npm run hint       # run jshint lib/*.js 
+    $ npm run lint       # run coverage tools
     ```
 
 
