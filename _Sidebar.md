@@ -7,7 +7,7 @@
         - [Secondary module](https://github.com/uupaa/WebModule/wiki/SecondaryModulePattern)
         - [Validation](https://github.com/uupaa/WebModule/wiki/ValidationPattern)
     - [ワークフロー(WorkFlow)](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
-    - [Create new module](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
+    - Create new module
     - [Clone module](https://github.com/uupaa/WebModule/wiki/Development)
 
 - Develop
