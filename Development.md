@@ -1,12 +1,12 @@
 # for WebModule Developers
 
-1. Install Node.js
+1. Install Node.js. ( need [Homebrew](http://brew.sh/) )
 
     ```sh
     $ brew install node
     ```
 
-2. Set NODE_PATH
+2. Add a NODE_PATH environment variable.
 
     ```sh 
     # for Mac user
@@ -14,7 +14,7 @@
     export NODE_PATH="/usr/local/lib/node_modules"
     ```
 
-3. Install development dependency tools
+3. Install development dependency tools.
 
     ```sh
     $ npm install -g plato
@@ -23,26 +23,26 @@
     $ npm install -g uupaa.compile.js
     ```
 
-2. Clone WebModule Repository
+2. Clone WebModule repository.
 
     ```sh
     $ git clone git@github.com....git    # git clone git@github.com:uupaa/Foo.js.git
     $ cd {{MyWebModule}}                 # cd Foo.js
     ```
 
-3. npm install
+3. npm install.
 
     ```sh
     $ npm install
     ```
 
-4. Build and Minify
+4. Build and Minify.
 
     ```sh
     $ npm run build
     ```
 
-5. Test
+5. Tests.
     
     ```sh
     $ npm run test-page   # at first time. build test/index.html, test/index.node.js 
@@ -50,7 +50,7 @@
     $ npm run test-sim    # at sometimes. run iOS Simulator
     ```
 
-6. Check and Lint
+6. Check and Lint.
 
     ```sh
     $ npm run hint       # run jshint lib/*.js 
@@ -58,7 +58,7 @@
     ```
 
 
-Easy to run
+Easy to run.
 
 ```sh
 npm install; npm run build; npm run test-page; npm run test;
