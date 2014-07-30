@@ -122,7 +122,8 @@ $ tree
 ## MyWebModule.js リポジトリを作成します
 
 GitHub で MyWebModule.js リポジトリを作成しクローンします。  
-
+モジュールの命名規則については[WebModule のモジュール名について
+](https://github.com/uupaa/WebModule/wiki/ModuleName)を参照してください。
 
 - ![](http://gyazo.com/317ebba0237932f40488a8c0ff030eed.png)
 - ![](http://gyazo.com/439266a44a7a9103388f783bf49f3b42.png)
