@@ -18,20 +18,20 @@ WebModule の名前空間は、いくつかの制約を出発点に設計を行�
 
 |                      | 例                              | 命名規則                 |
 |----------------------|---------------------------------|--------------------------|
-| GitHubユーザ名       | uupaa                           | A-Za-z0-9_のみ<br />これ以外はアンダーバーに置換し使用する |
-| モジュール名         | Foo                             | A-Za-z0-9_のみ<br />CamelCase |
-| GitHubモジュール名   | Foo.js                          | モジュール名の末尾に言語名を付与した名前  |
-| GitHubのURL          | https://github.com/uupaa/Foo.js |  |
-| GitHubリポジトリ     | git@github.com:uupaa/Foo.js.git |  |
-| npmモジュール名      | uupaa.foo.js                    | a-z0-9._ のみ。<br />(GitHubユーザ名.GitHubモジュール名).toLowerCase() |
-| global["..."]        | global["Foo"]                   | global["モジュール名"] |
-| requre("...")        | require("uupaa.foo.js")         | require("npmモジュール名") |
+| GitHubUserName       | uupaa                           | A-Za-z0-9_のみ           |
+| ModuleName           | Foo                             | A-Za-z0-9_のみ<br />CamelCase |
+| GitHubModuleName     | Foo.js                          | ModuleName + ".js"       |
+| GitHubURL            | https://github.com/uupaa/Foo.js |  |
+| GitHubRepository     | git@github.com:uupaa/Foo.js.git |  |
+| NPMModuleName        | uupaa.foo.js                    | a-z0-9._ のみ<br />GitHubUserName + "." + GitHubModuleName |
+| global["..."]        | global["Foo"]                   | global["ModuleName"]     |
+| requre("...")        | require("uupaa.foo.js")         | require("NPMModuleName") |
 
 
 ポイントは2つあります。
 
-1. require("...")で使用する npmモジュール名(uupaa.foo.js)には GitHubユーザ名 が付与されているため、npmの名前空間においてもユニークです。衝突しません。
-2. 一方、global["..."]で使用するモジュール名(Foo)は **ユニークではなく衝突します。**
+1. require("...")で使用する NPMModuleName(uupaa.foo.js) には GitHubUserName が付与されているため、npmの名前空間においてもユニークです。衝突しません。
+2. 一方、global["..."]で使用する ModuleName(Foo) は **ユニークではなく衝突します。**
     - JavaScript の global 空間に何か新しい名前が追加されるたびに、 **衝突する危険性をはらんでいます。**
     - 実際に global["Proxy"] が衝突しました
 
@@ -83,21 +83,21 @@ var foo = new Foo();
 
 新しい WebModule の名前空間は以下のようにしたいと考えています。
 
-基本的には今の設計を引き継ぎつつ、モジュール名の先頭に"WM"またはユーザ独自のプリフィクスを付与することで、global["..."] においても **ユニークであることを保証したい** と考えています。
+基本的には今の設計を引き継ぎつつ、ModuleName の先頭に "WM" またはユーザ独自の Prefix を付与することで、global["..."] においても **ユニークであることを保証したい** と考えています。
 
-プリフィクスの付与は、REQUIRED(しなければならない)ではなく、RECOMMENDED(すべきである)扱いとします。
+ModulePrefix の付与は、REQUIRED(しなければならない)ではなく、RECOMMENDED(すべきである)扱いとします。
 
-|                       | 例                              | 命名規則                 |
-|-----------------------|---------------------------------|--------------------------|
-| GitHubユーザ名        | uupaa                           | A-Za-z0-9_のみ<br />これ以外はアンダーバーに置換し使用する |
-| モジュールプリフィクス | WM                             | CamelCase または UPPER_CASE |
-| モジュール名          | WMFoo                           | A-Za-z0-9_のみ<br />モジュールプリフィクス + CamelCase |
-| GitHubモジュール名    | WMFoo.js                        | モジュール名の末尾に言語名を付与した名前  |
-| GitHubのURL           | https://github.com/uupaa/WMFoo.js |  |
-| GitHubリポジトリ      | git@github.com:uupaa/WMFoo.js.git |  |
-| npmモジュール名       | uupaa.wmfoo.js                  | a-z0-9._ のみ。<br />(GitHubユーザ名.GitHubモジュール名).toLowerCase() |
-| global["..."]         | global["WMFoo"]                 | global["モジュール名"] |
-| requre("...")         | require("uupaa.wmfoo.js")       | require("npmモジュール名") |
+|                      | 例                              | 命名規則                 |
+|----------------------|---------------------------------|--------------------------|
+| GitHubUserName       | uupaa                           | A-Za-z0-9_のみ           |
+| ModulePrefix         | WM                              | CamelCase または UPPER_CASE |
+| ModuleName           | WMFoo                           | A-Za-z0-9_のみ<br />ModulePrefix + CamelCase |
+| GitHubModuleName     | WMFoo.js                        | ModuleName + ".js"       |
+| GitHubURL            | https://github.com/uupaa/WMFoo.js |  |
+| GitHubRepository     | git@github.com:uupaa/WMFoo.js.git |  |
+| NPMModuleName        | uupaa.wmfoo.js                  | a-z0-9._ のみ<br />GitHubUserName + "." + GitHubModuleName |
+| global["..."]        | global["WMFoo"]                 | global["ModuleName"] |
+| requre("...")        | require("uupaa.wmfoo.js")       | require("NPMModuleName") |
 
 この例におけるモジュールの実装と、利用する側のユーザコードはこのようになります。
 
