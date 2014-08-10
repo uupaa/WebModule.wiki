@@ -9,8 +9,6 @@
 2. Add a NODE_PATH environment variable.
 
     ```sh 
-    # for Mac user
-
     export NODE_PATH="/usr/local/lib/node_modules"
     ```
 
@@ -58,8 +56,10 @@
     ```
 
 
-Easy to run.
+## Easy to run.
 
 ```sh
-npm install; npm run build; npm run test-page; npm run test;
+$ npm run init
 ```
+
+`npm run init` command is `npm install; npm run build; npm run test-page; npm run test;` alias.
