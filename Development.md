@@ -10,7 +10,7 @@
 
     > Homebrew 0.9.5
 
-    $ brew install -g node
+    $ brew install node
     $ npm -v
 
     > 1.4.6
