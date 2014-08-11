@@ -1,18 +1,33 @@
 # for WebModule Developers
 
-1. Install Node.js. ( need [Homebrew](http://brew.sh/) )
+## Initialize
+
+1. Install [Homebrew](http://brew.sh/) and [Node.js](http://nodejs.org/).
 
     ```sh
-    $ brew install node
+    $ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+    $ brew -v
+
+    > Homebrew 0.9.5
+
+    $ brew install -g node
+    $ npm -v
+
+    > 1.4.6
     ```
 
-2. Add a NODE_PATH environment variable.
+2. Add a NODE_PATH.
 
-    ```sh 
-    export NODE_PATH="/usr/local/lib/node_modules"
+    ```sh
+    $ echo 'export NODE_PATH="/usr/local/lib/node_modules"' >> ${HOME}/.zshrc
+
+    $ source ${HOME}/.zshrc
+    $ env | grep NODE_PATH
+
+    > NODE_PATH=/usr/local/lib/node_modules
     ```
 
-3. Install development dependency tools.
+3. Install dependency npm modules.
 
     ```sh
     $ npm install -g plato
@@ -21,45 +36,58 @@
     $ npm install -g uupaa.compile.js
     ```
 
-2. Clone WebModule repository.
+## Create or Clone WebModule repository
 
-    ```sh
-    $ git clone git@github.com:uupaa/Foo.js.git
-    $ cd Foo.js
-    ```
+Create
 
-3. npm install.
+TBD
 
-    ```sh
-    $ npm install
-    ```
-
-4. Build and Minify.
-
-    ```sh
-    $ npm run build
-    ```
-
-5. Tests.
-    
-    ```sh
-    $ npm run test-page   # at first time. build test/index.html, test/index.node.js 
-    $ npm run test        # at every time. open test/index.html, test/index.node.js
-    $ npm run test-sim    # at sometimes. run iOS Simulator
-    ```
-
-6. Check and Lint.
-
-    ```sh
-    $ npm run hint       # run jshint lib/*.js 
-    $ npm run lint       # run coverage tools
-    ```
-
-
-## Easy to run.
+Clone
 
 ```sh
-$ npm run init
+$ git clone git@github.com:uupaa/{{WebModuleName}}.js.git
+$ cd {{WebModuleName}}.js
 ```
 
-`npm run init` command is `npm install; npm run build; npm run test-page; npm run test;` alias.
+## Install dependency modules, Compile, Make test pages
+
+```sh
+$ npm run init        # npm update
+                      # npm run build
+                      # npm run test-page
+```
+
+## Improvement
+
+```sh
+# edit lib/{{WebModuleName}}.js
+
+$ npm run hint        # run jshint lib/*.js
+$ npm run test        # npm test/index.node.js
+                      # open test/index.html
+$ npm run test-sim    # run MobileSafari on iOS Simulator
+```
+
+## Coverage
+
+```sh
+$ npm run lint        # run coverage tools
+```
+
+## Update version
+
+```sh
+$ npm run vup         # update patch version
+
+> update patch version. 0.0.1 -> 0.0.2
+```
+
+## Publish
+
+```sh
+$ git add .
+$ git commit -m "message"
+$ git push
+
+$ npm publish
+```
