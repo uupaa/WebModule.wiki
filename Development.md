@@ -74,7 +74,9 @@ $ npm run test-sim    # run MobileSafari on iOS Simulator
 $ npm run lint        # run coverage tools
 ```
 
-## Update version
+## Update package.json version
+
+[The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html)
 
 ```sh
 $ npm run vup         # update patch version
