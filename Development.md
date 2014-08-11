@@ -49,7 +49,7 @@ $ git clone git@github.com:uupaa/{{WebModuleName}}.js.git
 $ cd {{WebModuleName}}.js
 ```
 
-## Install dependency modules, Compile, Make test pages
+## Install dependency modules, Build, Make test pages
 
 ```sh
 $ npm run init        # npm update
