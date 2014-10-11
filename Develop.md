@@ -2,7 +2,7 @@ This file contains guidelines on WebModule developing workflow.
 
 1. Software requirements for WebModule:
     - Mac OS X 10.8 and later.
-        - [Homebrew](http://brew.sh/).
+    - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
     - Google Chrome Browser.
 
@@ -16,7 +16,7 @@ This file contains guidelines on WebModule developing workflow.
 
     $ brew install node
     $ npm -v
-    > 1.4.6
+    > 2.0.2
     ```
 
     - Add a NODE_PATH to your shell .rc file.
@@ -124,7 +124,7 @@ This file contains guidelines on WebModule developing workflow.
 
 <hr />
 
-## Improvement cycle.
+## Improvement cycle
 
 Edit and test.
 
@@ -143,7 +143,7 @@ Edit and test.
     - [The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html)
 
     ```sh
-    $ npm run vup           # update patch version
+    $ npm run patch         # update patch version
     > update patch version. 0.0.1 -> 0.0.2
 
     $ git add .
@@ -151,3 +151,4 @@ Edit and test.
     $ git push
     $ npm publish
     ```
+
