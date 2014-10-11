@@ -5,6 +5,7 @@ This file contains guidelines on WebModule developing workflow.
     - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
     - Google Chrome Browser.
+    - iOS Simulator. (bundled on Xcode) (optional)
 
 2. Installation steps:
     - Install [Homebrew](http://brew.sh/) and [Node.js](http://nodejs.org/).
