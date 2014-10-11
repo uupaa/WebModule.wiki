@@ -149,7 +149,7 @@ $ npm run coverage      # run coverage tools
 
     ```sh
     $ git add .
-    $ git commit -m "commit message"
+    $ git commit -m "first commit"
     $ git push
     $ npm publish
     ```
