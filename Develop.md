@@ -137,15 +137,19 @@ $ npm run test-sim      # run test on iOS Simulator
 $ npm run coverage      # run coverage tools
 ```
 
-## Commit and Publish
+## Commit and publish
 
-- update package.json version
+- Update package.json version.
     - [The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html)
 
     ```sh
     $ npm run patch         # update patch version
     > update patch version. 0.0.1 -> 0.0.2
+    ```
 
+- Commit and publish.
+
+    ```sh
     $ git add .
     $ git commit -m "commit message"
     $ git push
