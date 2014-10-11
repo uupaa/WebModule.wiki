@@ -139,7 +139,7 @@ $ npm run coverage      # run coverage tools
 
 ## Commit and publish
 
-- Update package.json version.
+- Update patch version.
     - [The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html)
 
     ```sh
