@@ -143,7 +143,7 @@ $ npm run coverage      # run coverage tools
     - [The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html)
 
     ```sh
-    $ npm run patch         # update patch version
+    $ npm run patched       # update patch version
     > update patch version. 0.0.1 -> 0.0.2
     ```
 
