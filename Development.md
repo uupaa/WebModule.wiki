@@ -104,8 +104,8 @@ This file contains guidelines on WebModule developing workflow.
     > clone:     ~/workspace/WMExample.js/lib/WMExample.js
     > clone:     ~/workspace/WMExample.js/test/test.js
     > clone:     ~/workspace/WMExample.js/package.json
-    > exists:    ~/workspace/WMExample.js/README.md - overwrite it? (y/n): n
-    > skip:      ~/workspace/WMExample.js/README.md
+    > exists:    ~/workspace/WMExample.js/README.md - overwrite it? (y/n): y
+    > overwrite: ~/workspace/WMExample.js/README.md
     ```
 
 6. Initialize WMExample.js:
