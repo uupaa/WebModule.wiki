@@ -101,8 +101,6 @@ This file contains guidelines on WebModule developing workflow.
     > clone:     ~/workspace/WMExample.js/.npmignore
     > clone:     ~/workspace/WMExample.js/.travis.yml
     > clone:     ~/workspace/WMExample.js/index.js
-    > exists:    ~/workspace/WMExample.js/LICENSE - overwrite it? (y/n): n
-    > skip:      ~/workspace/WMExample.js/LICENSE
     > clone:     ~/workspace/WMExample.js/lib/WMExample.js
     > clone:     ~/workspace/WMExample.js/test/test.js
     > clone:     ~/workspace/WMExample.js/package.json
@@ -144,7 +142,7 @@ $ npm run coverage      # run coverage tools
 
     ```sh
     $ npm run patched       # update patch version
-    > update patch version. 0.0.1 -> 0.0.2
+    > update patch version. 0.0.0 -> 0.0.1
     ```
 
 - Commit and publish.
