@@ -1,6 +1,6 @@
 This file contains guidelines on WebModule developing workflow.
 
-1. Software Requirements for WebModule:
+1. Software requirements for WebModule:
     - Mac OS X 10.8 and later.
         - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
