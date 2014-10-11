@@ -124,18 +124,18 @@ This file contains guidelines on WebModule developing workflow.
 
 <hr />
 
-## Improvement cycle
+## Improve cycle
 
 Edit and test.
 
-    ```sh
-    $ vi lib/WMExample.js   # edit
+```sh
+$ vi lib/WMExample.js   # edit
 
-    $ npm run hint          # run jshint
-    $ npm run test          # run tests
-    $ npm run test-sim      # run test on iOS Simulator
-    $ npm run coverage      # run coverage tools
-    ```
+$ npm run hint          # run jshint
+$ npm run test          # run tests
+$ npm run test-sim      # run test on iOS Simulator
+$ npm run coverage      # run coverage tools
+```
 
 ## Commit and Publish
 
