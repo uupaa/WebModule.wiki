@@ -48,7 +48,7 @@ This file contains guidelines on WebModule developing workflow.
 4. Create an example WebModule repository on GitHub:
     - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/)
         - (1) Select your account.
-        - (2) Input WebModule name, see [Hint of WebModule naming](./Naming).
+        - (2) Input WebModule name. [naming hint](./Naming).
         - (3) Input description (optional).
         - (4) Check the box and select license.
         - (5) Click to create.
