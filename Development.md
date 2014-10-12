@@ -57,7 +57,7 @@ This file contains guidelines on WebModule developing workflow.
     ```
     Owner                    Repository name
     +-------------------+   +-------------------+
-    | your account  (1) | / | WMExample.js  (2) |
+    | your account  (1) | / | MyExample.js  (2) |
     +-------------------+   +-------------------+
 
     Description (optional)
@@ -84,36 +84,36 @@ This file contains guidelines on WebModule developing workflow.
     $ pwd
     > ~/workspace
 
-    $ git clone git@github.com:YOUR-ACCOUNT/WMExample.js.git
-    $ cd WMExample.js
+    $ git clone git@github.com:YOUR-ACCOUNT/MyExample.js.git
+    $ cd MyExample.js
     ```
 
 5. Clone WebModule structure:
 
     ```sh
     $ pwd
-    > ~/workspace/WMExample.js
+    > ~/workspace/MyExample.js
 
     $ node ../WebModule/clone
-    > clone:     ~/workspace/WMExample.js/lint/plato/README.md
-    > clone:     ~/workspace/WMExample.js/release/README.md
-    > clone:     ~/workspace/WMExample.js/.gitignore
-    > clone:     ~/workspace/WMExample.js/.jshintrc
-    > clone:     ~/workspace/WMExample.js/.npmignore
-    > clone:     ~/workspace/WMExample.js/.travis.yml
-    > clone:     ~/workspace/WMExample.js/index.js
-    > clone:     ~/workspace/WMExample.js/lib/WMExample.js
-    > clone:     ~/workspace/WMExample.js/test/test.js
-    > clone:     ~/workspace/WMExample.js/package.json
-    > exists:    ~/workspace/WMExample.js/README.md - overwrite it? (y/n): y
-    > overwrite: ~/workspace/WMExample.js/README.md
+    > clone:     ~/workspace/MyExample.js/lint/plato/README.md
+    > clone:     ~/workspace/MyExample.js/release/README.md
+    > clone:     ~/workspace/MyExample.js/.gitignore
+    > clone:     ~/workspace/MyExample.js/.jshintrc
+    > clone:     ~/workspace/MyExample.js/.npmignore
+    > clone:     ~/workspace/MyExample.js/.travis.yml
+    > clone:     ~/workspace/MyExample.js/index.js
+    > clone:     ~/workspace/MyExample.js/lib/MyExample.js
+    > clone:     ~/workspace/MyExample.js/test/test.js
+    > clone:     ~/workspace/MyExample.js/package.json
+    > exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
+    > overwrite: ~/workspace/MyExample.js/README.md
     ```
 
-6. Initialize WMExample.js:
+6. Initialize MyExample.js:
 
     ```sh
     $ pwd
-    > ~/workspace/WMExample.js
+    > ~/workspace/MyExample.js
 
     $ npm run init
     > npm update
@@ -128,7 +128,7 @@ This file contains guidelines on WebModule developing workflow.
 Edit and test.
 
 ```sh
-$ vi lib/WMExample.js   # edit
+$ vi lib/MyExample.js   # edit
 
 $ npm run hint          # run jshint
 $ npm run test          # run tests
