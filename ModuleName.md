@@ -18,7 +18,7 @@ WebModule の命名には制約があります。
 WebModule のモジュール名は、`MyExample.js` のように、プリフィクス("My") + 機能名("Example") + 拡張子(".js") で構成されます。
 
 - プリフィクスには "My" などの適当な短い文字列を付けてください
-    - 省略が可能ですが、省略した場合は、WebModule 名前空間における衝突が発生する可能性があります
+    - 省略可能ですが、省略した場合は、WebModule 名前空間における衝突が発生する可能性があります
     - WebModule 初期に生成されたモジュールはプリフィクスを持っていませんが、2014-08 以降に生成されたモジュールは "WM" プリフィクスが設定されています
 - 機能名にはモジュールの機能性を表す文字列を付けてください
     - 基本的に PacalCase で命名してください
@@ -57,7 +57,7 @@ Owner                    Repository name
 }
 ```
 
-`npm publish` コマンドで npm に登録されるパッケージ名は `uupaa.wmexample.js` になります。
+`npm publish` コマンドで npm に登録されるパッケージ名は `uupaa.myexample.js` になります。
 
 
 
@@ -68,6 +68,6 @@ Owner                    Repository name
 | GitHub ユーザ名       | `uupaa`        |
 | WebModule 名         | `MyExample.js` |
 | GitHub リポジトリ名   | `uupaa/MyExample.js` または単に `MyExample.js` |
-| npm パッケージ名      | `uupaa.wmexample.js` |
+| npm パッケージ名      | `uupaa.myexample.js` |
 | JavaScript Class名   | window["MyExample"]<br />new MyExample() |
 | require名            | require("path/MyExample.js") |
