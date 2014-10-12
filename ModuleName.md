@@ -69,5 +69,14 @@ Owner                    Repository name
 | WebModule 名         | `MyExample.js` |
 | GitHub リポジトリ名   | `uupaa/MyExample.js` または単に `MyExample.js` |
 | npm パッケージ名      | `uupaa.myexample.js` |
-| JavaScript Class名   | window["MyExample"]<br />new MyExample() |
+| JavaScript クラス名   | window["MyExample"]<br />new MyExample() |
 | require名            | require("path/MyExample.js") |
+
+## 名前の衝突について
+
+npm に登録するパッケージ名には 強制的にGitHub ユーザ名を付与しているため、
+npm のグローバルな名前空間におけるパッケージの衝突はありません。
+
+WebModule のプリフィクスを省略したり、他者が利用しているプリフィクスと同じものを使った場合に、JavaScript クラス名が衝突する危険性があります。  
+
+既存のプリフィクスは、 `npm search WebModule` コマンドで検索可能です。
