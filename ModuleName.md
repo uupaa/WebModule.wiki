@@ -67,7 +67,7 @@ Owner                    Repository name
 |----------------------|--------------|
 | GitHub ユーザ名       | `uupaa`        |
 | WebModule 名         | `MyExample.js` |
-| GitHub リポジトリ名   | `MyExample.js` |
+| GitHub リポジトリ名   | `uupaa/MyExample.js` または単に `MyExample.js` |
 | npm パッケージ名      | `uupaa.wmexample.js` |
 | JavaScript Class名   | window["MyExample"]<br />new MyExample() |
 | require名            | require("path/MyExample.js") |
