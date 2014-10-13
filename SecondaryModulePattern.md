@@ -6,7 +6,8 @@ function MyWebModule() {
 }
 
 // --- export ----------------------------------------------
-global["MyWebModule" in global ? "MyWebModule_" : "MyWebModule"] = MyWebModule;
+global["MyWebModule" in global ? "MyWebModule_"
+                               : "MyWebModule"] = MyWebModule;
 
 })(WEBMODULE_IDIOM);
 ```
