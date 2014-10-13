@@ -212,7 +212,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     }
     ```
 
-1. Valid.js を使った $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
+1. [Valid.js](https://github.com/uupaa/Valid.js/wiki/Valid) を使った $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
 
     ```js
     // --- implements -------------------------------------------
