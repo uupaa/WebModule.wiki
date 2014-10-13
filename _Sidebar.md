@@ -2,7 +2,7 @@
     - [Overview](./Overview)
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
-    - [Workflow](./Workflow_ja) [english](./Workflow)
+    - [Workflow](./Workflow_ja)
     - Pattern and Idiom
         - [WebModulePattern](./WebModulePattern)
             - [Idiom](./WebModuleIdiom)
