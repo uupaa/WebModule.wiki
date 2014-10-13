@@ -11,13 +11,13 @@ http://uupaa.hatenablog.com/entry/2014/05/19/060735 も参照してください�
 
 ```js
 //{@dev
-    Valid.args(関数名, arguments);
+    $args(関数名, arguments);
 //}@dev
 ```
 
 ### バリデーションテストの例
 
-Valid のテストに失敗すると、
+バリデーションテストに失敗すると、
 
 ![](http://gyazo.com/33872686391e379c1f010a799ae8af34.png)
 
