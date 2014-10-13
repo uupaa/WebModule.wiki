@@ -29,7 +29,7 @@ This file contains guidelines on WebModule developing workflow.
     > NODE_PATH=/usr/local/lib/node_modules
     ```
 
-    - Install dependency npm modules.
+    - Install dependency npm packages.
 
     ```sh
     $ npm install -g plato
