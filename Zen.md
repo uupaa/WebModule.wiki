@@ -1,4 +1,6 @@
-# [WebModule](./WebModule) の考え方
+このエントリでは [WebModule](./WebModule) の考え方について説明します。
+
+## WebModule の考え方
 
 [WebModule](./WebModule) は、コンパクトで品質が保証されているモジュールを沢山用意することで、
 部品の利用率を高めるというスタイルを推奨しています。
