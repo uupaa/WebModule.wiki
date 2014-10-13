@@ -23,8 +23,9 @@
 
 このような期待に応える術をもたない人や、そもそも読み手の行動をイメージできない人は、API を集中的に記載したヘッダ部分を作らず、実装(ボディ)にAPIの定義を混ぜ込んだ練度の低いごちゃごちゃとしたコードを書きます。
 
-このようなコードは、時間当たりに得られる情報量が低いと考えられるため、多忙な人からは「あまり読みたくないコード」「汚いコード」と判断されてしまう事になります。  
-(コードの読み手が、転職希望先の(多忙を極める)面接官だった場合は、どうなるでしょうか?)
+このようなコードは、時間当たりに得られる情報量が低いと考えられるため、多忙な人からは「あまり読みたくないコード」「汚いコード」と判断されてしまう事になります。
+
+コードの読み手が、転職希望先の多忙を極める面接官だった場合は、どうなるでしょうか?
 
 ## どうすればよいか
 
@@ -34,20 +35,38 @@
 これらは特別な新しいアイデアではなく、C/C++ のヘッダファイルの役割そのものです。
 
 ### 悪い例
+
+こちらは、ヘッダ部分にも API の一覧がなく、またコードの追加でどんどん見通しが悪くなる(ファットになる)ため、読み手の無駄に時間を奪ってしまうダメな実装例です。  
+スクロールが必要です。
+
 ```js
-// 見通しが悪く、読み手の時間を奪うダメな実装例
 (function(window, undefined) {
 var MyClass = function() {
 };
 
-MyClass.prototype.method1 = function(arg1) {
+MyClass.prototype.get = function(arg1) {
+    ...
+};
+MyClass.prototype.set = function(arg1) {
+    ...
+};
+MyClass.prototype.clear = function(arg1) {
+    ...
+};
+MyClass.prototype.reset = function(arg1) {
     ...
 };
 ...
-MyClass.prototype.method29 = function(arg1, arg2, arg3) {
+MyClass.prototype.move = function(arg1, arg2, arg3) {
     ...
 };
-MyClass.prototype.method30 = function(arg1, arg2) {
+MyClass.prototype.copy = function(arg1, arg2, arg3) {
+    ...
+};
+MyClass.prototype.make = function(arg1, arg2, arg3) {
+    ...
+};
+MyClass.prototype.remove = function(arg1, arg2) {
     ...
 };
 
@@ -56,6 +75,11 @@ window.MyClass = MyClass;
 ```
 
 ### 良い例
+
+こちらは、コードの先頭部分に API の一覧を集約したコードです。  
+どんな機能が有るかを一目で把握できます。  
+スクロールは不要です。
+
 ```js
 (function(global) {
 
@@ -65,20 +89,40 @@ function MyClass() {
 
 MyClass.prototype = {
     constructor:  MyClass,          // new MyClass():MyClass
-    method1:      MyClass_method1,  // MyClass#method1(arg1:Any):this
+    get:          MyClass_get,      // MyClass#get(arg1:Any):this
+    set:          MyClass_set,      // MyClass#set(arg1:Any):this
+    clear:        MyClass_clear,    // MyClass#clear(arg1:Any):this
+    reset:        MyClass_reset,    // MyClass#reset(arg1:Any):this
       :
-    method29:     MyClass_method29, // MyClass#method29(arg1:Any, arg2:Boolean, arg3:String):this
-    method30:     MyClass_method39  // MyClass#method30(arg1:Any, arg2:Number):this
-}; 
+    move:         MyClass_move,     // MyClass#move(arg1:Any, arg2:Boolean, arg3:String):this
+    copy:         MyClass_copy,     // MyClass#copy(arg1:Any, arg2:Boolean, arg3:String):this
+    make:         MyClass_make,     // MyClass#make(arg1:Any, arg2:Boolean, arg3:String):this
+    remove:       MyClass_remove    // MyClass#remove(arg1:Any, arg2:Number):this
+};
 // --- implements ------------------------------------------
-function MyClass_method1(arg1) {
+function MyClass_get(arg1) {
+    ...
+}
+function MyClass_set(arg1) {
+    ...
+}
+function MyClass_clear(arg1) {
+    ...
+}
+function MyClass_reset(arg1) {
     ...
 }
 ...
-function MyClass_method29(arg1, arg2, arg3) {
+function MyClass_move(arg1, arg2, arg3) {
     ...
 }
-function MyClass_method30(arg1, arg2) {
+function MyClass_copy(arg1, arg2, arg3) {
+    ...
+}
+function MyClass_make(arg1, arg2, arg3) {
+    ...
+}
+function MyClass_remove(arg1, arg2) {
     ...
 }
 // --- exports ---------------------------------------------
@@ -86,3 +130,4 @@ global["MyClass"] = MyClass;
 
 })((this || 0).self || global);
 ```
+
