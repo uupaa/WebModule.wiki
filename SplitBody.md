@@ -42,32 +42,53 @@
 ```js
 (function(window, undefined) {
 var MyClass = function() {
+
+    ...
+
 };
 
 MyClass.prototype.get = function(arg1) {
+
     ...
+
 };
 MyClass.prototype.set = function(arg1) {
+
     ...
+
 };
 MyClass.prototype.clear = function(arg1) {
+
     ...
+
 };
 MyClass.prototype.reset = function(arg1) {
+
     ...
+
 };
+
 ...
+
 MyClass.prototype.move = function(arg1, arg2, arg3) {
+
     ...
+
 };
 MyClass.prototype.copy = function(arg1, arg2, arg3) {
+
     ...
+
 };
 MyClass.prototype.make = function(arg1, arg2, arg3) {
+
     ...
+
 };
 MyClass.prototype.remove = function(arg1, arg2) {
+
     ...
+
 };
 
 window.MyClass = MyClass;
@@ -84,6 +105,9 @@ window.MyClass = MyClass;
 
 // --- class / interfaces ----------------------------------
 function MyClass() {
+
+    ...
+
 }
 
 MyClass.prototype = {
@@ -100,29 +124,47 @@ MyClass.prototype = {
 };
 // --- implements ------------------------------------------
 function MyClass_get(arg1) {
+
     ...
+
 }
 function MyClass_set(arg1) {
+
     ...
+
 }
 function MyClass_clear(arg1) {
+
     ...
+
 }
 function MyClass_reset(arg1) {
+
     ...
+
 }
+
 ...
+
 function MyClass_move(arg1, arg2, arg3) {
+
     ...
+
 }
 function MyClass_copy(arg1, arg2, arg3) {
+
     ...
+
 }
 function MyClass_make(arg1, arg2, arg3) {
+
     ...
+
 }
 function MyClass_remove(arg1, arg2) {
+
     ...
+
 }
 // --- exports ---------------------------------------------
 global["MyClass"] = MyClass;
