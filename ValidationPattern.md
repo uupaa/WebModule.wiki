@@ -14,7 +14,7 @@ function method(arg) { // @arg String
     $args(method, arguments);
 //}@dev
 
-   :
+    :
 }
 ```
 
