@@ -6,5 +6,4 @@
     - [WebModulePattern](./WebModulePattern)
         - [Idiom](./WebModuleIdiom)
         - [Secondary module](./SecondaryModulePattern)
-        - [Validation](./ValidationPattern)
 - [WebModule list](./List)
