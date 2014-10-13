@@ -1,25 +1,25 @@
-このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow#clone) コマンドが生成する package.json の読み解き方について説明します。
+このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/blob/master/clone) コマンドが生成する package.json の読み解き方について説明します。
 
-WebModule/clone を実行すると、 MyWebModule/package.json が生成されます。
+[WebModule/clone](https://github.com/uupaa/WebModule/wiki/Workflow_ja) コマンドを実行すると、 MyExample.js/package.json が生成されます。
 
 ```sh
-$ git clone git@github.com:uupaa/MyWebModule.js.git
-$ cd MyWebModule
-$ node ../WebModule/clone GITHUB-USER-NAME
+$ git clone git@github.com:uupaa/MyExample.js.git
+$ cd MyExample.js
+$ node ../WebModule/clone
 ```
 
-生成された MyWebModule/package.json は以下のような内容になっています。
+生成された MyExample.js/package.json は以下のような内容になっています。
 
 ```json
 {
-  "name":           "uupaa.mywebmodule.js",
-  "version":        "0.0.1",
-  "description":    "Module template for Mobile Web Application.",
-  "url":            "https://github.com/uupaa/MyWebModule.js",
-  "keywords":       ["WebModule"],
+  "name":           "uupaa.myexample.js",
+  "version":        "0.0.0",
+  "description":    "My first WebModule.",
+  "url":            "https://github.com/uupaa/MyExample.js",
+  "keywords":       ["GITHUB_USER_NAME", "WebModule"],
   "repository": {
     "type":         "git",
-    "url":          "https://github.com/uupaa/MyWebModule.js.git"
+    "url":          "https://github.com/uupaa/MyExample.js.git"
   },
   "scripts": {
     "watch":        "node node_modules/uupaa.watch.js --verbose --action build",
@@ -33,10 +33,10 @@ $ node ../WebModule/clone GITHUB-USER-NAME
     "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
   },
   "x-build": {
-    "files":        ["lib/MyWebModule.js"],
-    "output":       "release/MyWebModule.min.js",
+    "files":        ["lib/MyExample.js"],
+    "output":       "release/MyExample.min.js",
     "target":       ["all"],
-    "labels":       ["@dev"],
+    "label":        ["@dev"],
     "module": {
       "develop":    ["uupaa.valid.js"],
       "release":    []
@@ -64,32 +64,26 @@ $ node ../WebModule/clone GITHUB-USER-NAME
 }
 ```
 
-package.json を眺めているうちに、1つのモジュールに2つの名前(MyWebModule.js, uupaa.mywebmodule.js)が存在することに気がついた方もいると思います。
+## Edit package.json
 
-MyWebModule は github のリポジトリ名で、uupaa.mywebmodule.js は npm に登録するための名前です。
-詳しくは、[モジュール名](https://github.com/uupaa/WebModule/wiki/ModuleName)を参照してください。
-
-## package.json を修正する
-
-WebModule/clone で作成した package.json は、デフォルトの状態です。  
-version, description, keywords, author, x-build を修正する必要があります。
+WebModule/clone コマンドで作成した package.json は、デフォルトの状態です。  
+以下のプロパティを確認し必要に応じて修正してください。
 
 ```js
 {
-  "name":           "uupaa.mywebmodule.js", // npm 名です。変更不要です
-  "version":        "0.0.3",            // semver です
-  "description":    "...",              // モジュールの特徴を簡潔に説明する文言に差し替えてください
-  "keywords":       [..., "WebModule"], // npm search コマンド用の検索ワードを指定します。検索用に "WebModule" を入れてください
-  "x-build": {                          // モジュールのビルドに必要な情報です。後ほど詳しく説明します
+  "name":           "uupaa.myexample.js", // npm 名です。変更不要です
+  "version":        "0.0.0",              // MyExample.js のバージョン番号です
+  "description":    "...",                // モジュールの特徴を簡潔に説明する文言に差し替えてください
+  "keywords":       [..., "WebModule"],   // npm search コマンドで検索するタグを指定します
+  "x-build": {                            // モジュールのビルドに必要な情報です。後ほど詳しく説明します
     ...
   },
-  "author":         "...",              // ユーザ名やメールアドレスを設定してください
-  "license":        "MIT"               // 適切なライセンスに変更してください
+  "author":         "...",                // ユーザ名やメールアドレスを設定してください
+  "license":        "MIT"                 // 適切なライセンスに変更してください
 }
 ```
 
-<a id="wiki-build" name="build"></a>
-## ビルドに必要な情報を追加する
+## Edit build settings
 
 必要に応じて、package.json の `x-build` に、ビルドに必要な情報を追加します。
 
@@ -97,59 +91,41 @@ version, description, keywords, author, x-build を修正する必要があり�
 ```js
 {
   "x-build": {
-    "files":        ["lib/MyWebModule.js"],       // ビルド対象のファイルを指定します
-    "output":       "release/MyWebModule.min.js", // ビルド結果の出力先を指定します
-    "target":       ["all"],                      // 動作ターゲットを`["node", "browser", "worker"]` や `["all"]` などで指定します
-    "labels":       ["@dev"],                     // ビルド対象のファイル内で使用している @label を列挙します
+    "source":       ["lib/MyExample.js"],       // ビルド対象のファイルを指定します
+    "output":       "release/MyExample.min.js", // ビルド結果の出力先を指定します
+    "target":       ["browser", "worker"],      // 動作ターゲットを`["node", "browser", "worker"]` や `["all"]` などで指定します
+    "labels":       ["@dev", "@xbrowser"],      // ビルド対象のファイル内で使用している @label を列挙します
     "module": {
-      "develop":    ["uupaa.valid.js"],           // 単体テストで必要となる外部依存モジュールの npm 名を列挙します
-      "release":    []                            // リリースビルドで必要となる外部依存モジュールの npm 名を列挙します
+      "develop":    ["uupaa.valid.js"],         // 単体テストで必要となる外部依存モジュールの npm 名を列挙します
+      "release":    ["uupaa.wmcache.js"]        // リリースビルドで必要となる外部依存モジュールの npm 名を列挙します
     }
   },
+  "dependencies": {
+    "uupaa.wmcache.js": ""
+  }
 }
 ```
 
-- `x-build.module.develop` には、`npm run build` や `npm run build-simple` といった単位体テスト用のビルドに必要となる外部依存モジュールを列挙します
-    - ソースコード内で、Valid(...) を使っている場合は、`["uupaa.valid.js"]` を指定します
-    ```js
-    // lib/MyWebModule.js
-
-    //{@dev
-    var Valid = global["Valid"] || require("uupaa.valid.js");
-    //}@dev
-    var DataType = global["DataType"] || require("uupaa.datatype.js");
-    ```
-
-- `x-build.module.release` には、リリースビルド(`npm run build-release`)で必要となる外部依存モジュールを列挙します
-    - ソースコード内で、DataType(...) を使っている場合は、`["uupaa.datatype.js"]` を指定します
-
-
-
-## x-build.target
-
-モジュールの動作ターゲットを文字列の配列で指定します。
-
-使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません。  
-`["all"]` は `["browser", "worker", "node"]` と同じ意味になります。
-
-以下のように指定すると、ブラウザとワーカーで動作する WebModule になります。
-
-```js
-{
-  "x-build": {
-    "target":       ["browser", "worker"]
-  },
-}
-```
-
-`$ npm run test-page` コマンドは、 x-build.target を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。  
+- x-build.target には、モジュールの動作ターゲットを文字列の配列で指定します。
+    - 使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません
+    - `["all"]` は `["browser", "worker", "node"]` と同じ意味になります。
+    - `$ npm run test-page` コマンドは `x-build.target` を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。
+- `x-build.module.develop` には、デバッグビルドに必要な外部依存モジュールを指定します。`npm run build` コマンドが参照します
+- `x-build.module.release` には、リリースビルドに必要な外部依存モジュールを指定します。`npm run build-release` コマンドが参照します
+- `x-build.module.develop` と `x-build.module.release` に WebModule をベースに作成された npm パッケージを追加すると、一緒にビルドします
+    - 例: リリースビルドで WMCache.js と一緒にビルドするには
+        1. release に "uupaa.wmcache.js" を追加します
+        2. 忘れずに dependencies にも uupaa.wmcache.js を追加します
+        3. 最後に `npm update` コマンドを実行し、WMCache.js を npm_modules に取得してください
+- dependencies や devDependencies を編集した場合は忘れずに、`npm update` と `npm run test-page` コマンドを実行してください
+    - `npm update` コマンド実行中にネットワークが切断した場合など、よくわからない状態に陥った場合は、一度 `rm -rf node_modules` を実行し、再度 `npm update` を行ってください。
 
 
 ## 依存する外部モジュールを dependencies と devDependencies に追加する
 
-dependencies と devDependencies にモジュールを列挙しておくと、npm install または npm update でダウンロードとインストールが行われます。
+dependencies と devDependencies にモジュールを列挙しておくと、`npm run init` コマンドや `npm update` コマンド実行時に、npm パッケージのダウンロードとインストールが行われます。
 
-開発者が使用する `npm run ***` コマンドは、uupaa.watch.js, uupaa.minify.js, uupaa.test.js, uupaa.plato.js を使用しています。これらを devDependencies に指定する必要があります。
+開発中に使用する `npm run ***` コマンドは、以下の npm パッケージに依存しています。これらを devDependencies に指定する必要があります。
 
 ```js
 {
@@ -158,6 +134,7 @@ dependencies と devDependencies にモジュールを列挙しておくと、np
   "devDependencies": {
     "uupaa.nodemodule.js": "",
     "uupaa.reflection.js": "",
+    "uupaa.iphonesimulator.js": "",
     "uupaa.console.js": "",
     "uupaa.valid.js":   "",
     "uupaa.help.js":    "",
@@ -165,7 +142,8 @@ dependencies と devDependencies にモジュールを列挙しておくと、np
     "uupaa.test.js":    "",
     "uupaa.watch.js":   "",
     "uupaa.plato.js":   "",
-    "uupaa.minify.js":  ""
+    "uupaa.minify.js":  "",
+    "uupaa.webmoduleutility.js": ""
   },
 }
 ```
