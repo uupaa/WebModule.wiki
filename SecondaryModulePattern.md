@@ -1,5 +1,3 @@
-### Secondary Module Pattern
-
 global["MyWebModule"] が定義済みの場合に、global["MyWebModule"] を上書きせず global["MyWebModule_"] を定義するパターンを、  
 Secondary Module Pattern と呼んでいます。
 
