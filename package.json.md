@@ -1,6 +1,6 @@
 このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/blob/master/clone) コマンドが生成する package.json の読み解き方について説明します。
 
-[WebModule/clone](https://github.com/uupaa/WebModule/wiki/Workflow_ja) コマンドを実行すると、 MyExample.js/package.json が生成されます。
+[Workflow](https://github.com/uupaa/WebModule/wiki/Workflow_ja) に従い WebModule/clone コマンドを実行すると、 MyExample.js/package.json が生成されます。
 
 ```sh
 $ git clone git@github.com:uupaa/MyExample.js.git
