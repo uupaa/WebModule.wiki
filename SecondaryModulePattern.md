@@ -1,9 +1,9 @@
 ### Secondary Module Pattern
 
-global["Class"] が定義済みの場合に、global["Class"] を上書きせず global["Class_"] を定義するパターンを、  
+global["MyWebModule"] が定義済みの場合に、global["MyWebModule"] を上書きせず global["MyWebModule_"] を定義するパターンを、  
 Secondary Module Pattern と呼んでいます。
 
-このとき、global["Class"] をプライマリーモジュールとよび、global["Class_"] をセカンダリーモジュールと呼びます。
+このとき、global["MyWebModule"] をプライマリーモジュールとよび、global["MyWebModule_"] をセカンダリーモジュールと呼びます。
 
 Secondary Module Pattern には2つの用法があります
 
@@ -12,15 +12,17 @@ Secondary Module Pattern には2つの用法があります
     - プライマリーモジュール と セカンダリーモジュール を切り替えます
 
 ```js
+(function(global) {
+
+// --- class / interfaces ----------------------------------
+function MyWebModule() {
+}
+
 // --- export ----------------------------------------------
-//{@node
-if (_inNode) {
-    module["exports"] = Class;
+if ("process" in global) {
+    module["exports"] = MyWebModule;
 }
-//}@node
-if (global["Class"]) {
-    global["Class_"] = Class; // secondary
-} else {
-    global["Class"]  = Class; // primary
-}
+global["MyWebModule" in global ? "MyWebModule_" : "MyWebModule"] = MyWebModule;
+
+})(WEBMODULE_IDIOM);
 ```
