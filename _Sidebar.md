@@ -1,20 +1,11 @@
-- [WebModule](https://github.com/uupaa/WebModule/wiki/WebModule) ([Slide](http://uupaa.github.io/Slide/slide/WebModule/)) ([List](https://github.com/uupaa/WebModule/wiki/WebModuleList))
-    - [考え方(Zen)](https://github.com/uupaa/WebModule/wiki/WebModuleZen)
-    - [概要(Overview)](https://github.com/uupaa/WebModule/wiki/WebModuleOverview)
-    - Idiom / Idea / Code Pattern
-        - [Code pattern](https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern)
+- [WebModule](https://github.com/uupaa/WebModule/wiki/WebModule)
+    - [Overview](https://github.com/uupaa/WebModule/wiki/Overview)
+        - [Zen](https://github.com/uupaa/WebModule/wiki/Zen)
+        - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
+    - [Install and Development workflow](https://github.com/uupaa/WebModule/wiki/Workflow)
+    - Pattern and Idiom
+        - [WebModulePattern](https://github.com/uupaa/WebModule/wiki/WebModulePattern)
             - [Idiom](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom)
         - [Secondary module](https://github.com/uupaa/WebModule/wiki/SecondaryModulePattern)
         - [Validation](https://github.com/uupaa/WebModule/wiki/ValidationPattern)
-    - [ワークフロー(WorkFlow)](https://github.com/uupaa/WebModule/wiki/WebModuleWorkflow)
-    - Create new module
-    - [Clone module](https://github.com/uupaa/WebModule/wiki/Development)
-
-- Develop
-    - Browser
-    - WebWorkers
-    - Node.js
-        - [Debugging With NodeInspector](https://github.com/uupaa/WebModule/wiki/ChromeDevToolsDebuggingWithNodeInspector)
-
-- npm
-    - [package.json](https://github.com/uupaa/WebModule/wiki/package.json)
+- [Module list](https://github.com/uupaa/WebModule/wiki/List)
