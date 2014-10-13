@@ -39,7 +39,8 @@ Browser でしか動作しない JavaScript ソースコードを Node.js や We
 
 ### ES3スタイルで書かれたレガシーなコード
 
-以下は、ES3当時の古いスタイルで書かれた `MyClass` を定義するコード( MyClass.js )です。  
+以下は、ES3当時の古いスタイルで書かれた MyClass.js です。  
+MyClass をグローバル空間にエクスポートします。
 
 ```js
 // Before (変更前のソースコード)
@@ -64,12 +65,12 @@ new MyClass().method("JavaScriptModule"); // "Hello JavaScriptModule"
 </script>
 ```
 
-## ES3スタイルな古いコードを最新のスタイルに
+## ES3スタイルな古いコードを最新のスタイルにリライト
 
 残念ながら、このような古いスタイルのコードはブラウザ以外の環境では動作しません。  
 頑張って全ての行を書き直す必要があります。
 
-ES3スタイルなコードを、以下のように Node.js や WebWorkers でも使えるようにモジュール化します。
+ES3スタイルなコードを、以下のように Node.js や WebWorkers でも使えるようにモジュール化していきましょう。
 
 ```js
 importScripts("MyClass.js");
@@ -94,7 +95,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
 1. undefined を除去します
     - strict mode では undefined が上書きされる心配はすでにありません
-    - 引数を少なく渡す事で undefined を作成するアドホックなコードは既に不要です。strict mode との併用は「strict mode の事は良く分かってないけど、とりあえず書いときました」という恥ずかしい告白になり、「この人の書いたコード、全体的に大丈夫なのか?」と疑われるキッカケになります。
+    - 引数を少なく渡す事で undefined を作成するアドホックなコードは既に不要です。strict mode と併用すると「この人の書いたコード大丈夫なのか...?」と疑われる可能性が高まります。全力で回避しましょう
 
     ```js
     (function(win) {
@@ -131,6 +132,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
     ```js
     // before
+
     (function(win) {
 
         ...
@@ -140,6 +142,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
     ```js
     // after
+
     (function(global) {
 
         ...
@@ -189,7 +192,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
 1.  `function MyClass() { ... }`, `MyClass.prototype.method = MyClass_method;`, `function MyClass_method(name) {...}` に [Help.js][] の [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
     - JavaDoc スタイルは使いません。[Help.js][] のオンラインリファレンススタイルを使います
-    - `MyClass#method` は `MyClass.prototype.method` の省略形です
+    - `MyClass#method` は `MyClass.prototype.method` を短く省略したものです
 
     ```js
     // --- class / interfaces ----------------------------------
@@ -202,7 +205,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
     MyClass.prototype["method"] = MyClass_method; // MyClass#method(name:String):void
 
-    // --- implement -------------------------------------------
+    // --- implements -------------------------------------------
     function MyClass_method(name) { // @arg String
                                     // @desc - Module Hello World
         console.log("Hello " + name);
@@ -212,7 +215,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 1. [ValidationPattern][] に沿って、 @dev コードブロックと $valid や $type などのバリデーションコードを配置します。
 
     ```js
-    // --- implement -------------------------------------------
+    // --- implements -------------------------------------------
     function MyClass_method(name) { // @arg String
                                     // @desc - Module Hello World
     //{@dev
@@ -223,7 +226,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     }
     ```
 
-    また、コードの末尾にある validate / assertions  ブロックに、$valid, $type 関数を配置し必要な関数のコメントを外します。
+    また validate / assertions ブロックに $valid, $type 関数を配置し、必要に応じてコメントを外します。
 
     ```js
     // --- validate / assertions -------------------------------
@@ -260,16 +263,16 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
         // ここは必要に応じて
         if (_runOnNode) {
-            console.log("(Node.js) Hello " + name);
+            console.log("Hello " + name + " in Node.js");
         } else if (_runOnWorker) {
-            console.log("(WebWorkers) Hello " + name);
+            console.log("Hello " + name + " in WebWorkers");
         } else if (_runOnBrowser) {
-            console.log("(Browser) Hello " + name);
+            console.log("Hello " + name + " in Browser");
         }
     }
     ```
 
-1. Minifier にリネームされたくない識別子やプロパティを、ドットシンタックス`["文字列"]` でアクセスするように書き換えます
+1. Minifier にリネームされたくない識別子やプロパティを、`object.method` のドットシンタックスから `object["method"]` 形式でアクセスするように書き換えます
     - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するために、この作業が必要です
     - モジュールの外部から参照する名前はガードする必要があります
 
@@ -338,11 +341,11 @@ function MyClass_method(name) { // @arg String
 
     // ここは必要に応じて
     if (_runOnNode) {
-        console.log("(Node.js) Hello " + name);
+        console.log("Hello " + name + " in Node.js");
     } else if (_runOnWorker) {
-        console.log("(WebWorkers) Hello " + name);
+        console.log("Hello " + name + " in WebWorkers");
     } else if (_runOnBrowser) {
-        console.log("(Browser) Hello " + name);
+        console.log("Hello " + name + " in Browser");
     }
 }
 
