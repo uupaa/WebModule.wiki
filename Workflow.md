@@ -1,4 +1,5 @@
-This file contains guidelines on WebModule developing workflow. [Japanese version](./Workflow_ja)
+This file contains guidelines on WebModule developing workflow.  
+[Japanese version](./Workflow_ja)
 
 1. Software requirements for WebModule:
     - Mac OS X 10.8 and later.
