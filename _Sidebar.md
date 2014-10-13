@@ -3,9 +3,8 @@
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
     - [Workflow](./Workflow_ja)
-    - Pattern and Idiom
-        - [WebModulePattern](./WebModulePattern)
-            - [Idiom](./WebModuleIdiom)
+    - [WebModulePattern](./WebModulePattern)
+        - [Idiom](./WebModuleIdiom)
         - [Secondary module](./SecondaryModulePattern)
         - [Validation](./ValidationPattern)
-- [Module list](./List)
+- [WebModule list](./List)
