@@ -212,7 +212,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     }
     ```
 
-1. [ValidationPattern][] に沿って、 @dev コードブロックと $valid や $type などのバリデーションコードを配置します。
+1. Valid.js を使った $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
 
     ```js
     // --- implements -------------------------------------------
@@ -368,7 +368,6 @@ global["MyClass" in global ? "MyClass_" : "MyClass"] = MyClass;
 ```
 
 [ES6::modules]: http://wiki.ecmascript.org/doku.php?id=harmony:modules
-[ValidationPattern]: ./ValidationPattern
 [SecondaryModulePattern]: ./SecondaryModulePattern
 [WebModule idiom]: ./WebModuleIdiom
 [CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
