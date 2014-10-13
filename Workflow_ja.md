@@ -33,7 +33,8 @@
     > NODE_PATH=/usr/local/lib/node_modules
     ```
 
-    - 必要な npm パッケージをインストールします
+    - 必要な npm パッケージをインストールします。  
+      `npm run build` でエラーが出る場合は[Compile.js のエントリ](https://github.com/uupaa/Compile.js/wiki/CompileError)を参照してください。
 
     ```sh
     $ npm install -g plato
