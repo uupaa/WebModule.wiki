@@ -1,8 +1,8 @@
-## Overview
+このエントリでは WebModule の概要を説明します
 
 [WebModule](./WebModule) は、以下の要素から構成されています。
 
-1. [WebModule コードパターン][] をベースとした、どこでも動作するコードを書く下地を提供します
+1. [WebModulePattern][] をベースとした、どこでも動作するコードを書く下地を提供します
 2. [ClosureCompiler][] と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 3. Node.js, Browser, WebWorkers の各環境で一斉にテストする仕組みを提供します
 4. [JSHint][] や [Plato][] と連携し、コードの品質を改善し維持するための仕組みを提供します
@@ -14,25 +14,20 @@
 
 ## WebModule コードパターンをベースとした、どこでも動作するコードを書く下地を提供します
 
-[WebModule コードパターン][] は新しいモジュールの設計パターンです。
+[WebModulePattern][] は新しいモジュールの設計パターンです。
 
-WebModule コードパターンに沿ってコードを生成することで、  
+WebModulePatternに沿ってコードを生成することで、  
 Node.js, Browser, WebWorkers などのあらゆる環境で動作する部品を記述できます。
-
-[WebModule/lib/Zzz.js](https://github.com/uupaa/WebModule/blob/master/lib/Zzz.js) が WebModuleコードパターン で記述されています。
 
 
 
 ## Closure Compiler と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 
 WebModule は、[ClosureCompiler][] ([Compile.js][]) でコンパイルを行い、  
-コードの短縮、難読化と、不要なコードの除去やインライン展開を行います( @keyword の除去は [Minify.js][] の機能です )。 
+コードの短縮、難読化と、不要なコードの除去やインライン展開を行います( @keyword の除去は [Minify.js][] の機能です )。
 
-開発中は `$ npm run build`, `$ npm run build-simple` でテストを行い、  
+開発中は `$ npm run build` でテストを行い、  
 リリース時は、`$ npm run build-release` で依存モジュールを結合した状態でビルドします。
-
-Closure Compiler の機能により、  
-[CommonJS][], [AMD][] スタイルで書かれたモジュールを WebModule モジュールと結合することも可能です。
 
 
 
@@ -56,8 +51,7 @@ Closure Compiler の機能により、
 
 ![](http://gyazo.com/8e43b702ed63c8fa691fee550b8b8e59.png)
 
-コードの複雑度を測定し、問題のある箇所を指摘します。  
-将来問題が起きそうな箇所も表示します。
+コードの複雑度を測定し、問題のある箇所を指摘します。将来問題が起きそうな箇所も表示します。
 
 ![](http://gyazo.com/6ef86bde1fab07584b92f3e9f9cc0ddd.png)
 
@@ -73,19 +67,18 @@ Closure Compiler の機能により、
 ![](http://gyazo.com/e45530fc9958071960fd106a13948a1a.png)
 
 <pre>
-> Foo.help
+> MyExample.help
 
-  function Foo(value) { // @arg Number: the value.
-                        // @help: Foo
+  function MyExample(value) { // @arg Number: the value.
       this._value = value;
   }
 
   GitHub repository:
-      <a href="https://github.com/uupaa/Foo.js">https://github.com/uupaa/Foo.js</a>
+      <a href="https://github.com/uupaa/MyExample.js">https://github.com/uupaa/MyExample.js</a>
   GitHub wiki page:
-      <a href="https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo">https://github.com/uupaa/Foo.js/wiki/Foo#wiki-foo</a>
-  Google.search( Foo ):
-      <a href="http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo">http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Foo</a>
+      <a href="https://github.com/uupaa/MyExample.js/wiki/MyExample">https://github.com/uupaa/MyExample.js/wiki/MyExample</a>
+  Google.search( MyExample ):
+      <a href="http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=MyExample">http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=MyExample</a>
 </pre>
 
 
@@ -93,7 +86,7 @@ Closure Compiler の機能により、
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
-[WebModule コードパターン] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
+[WebModulePattern][] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
 ソースコード内には詳細にコメントを書かず、残すべき情報は、GitHub/wiki に記述するようにします。
 
 詳しくは、https://github.com/uupaa/Help.js/wiki/Help を参照してください。
@@ -104,7 +97,7 @@ Closure Compiler の機能により、
 
 ここまでの事をまとめます。
 
-- WebModule をベースに作業を進めると、色々とお得になる
+- WebModule をベースに作業を進めると、色々とお得です
     - 雛形(WebModuleコードパターン)があるため、モジュールの書き方でアレコレ迷う時間が不要になる
     - どこでも動作するコードを書ける
     - 実行速度とバイナリサイズを両立したコードを記述する下地が備わっている
@@ -121,17 +114,13 @@ Closure Compiler の機能により、
 
 
 
-[WebModule コードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
-[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
+[WebModulePattern]: https://github.com/uupaa/WebModule/wiki/WebModulePattern
 [ClosureCompiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
-[CommonJS]: https://www.google.co.jp/search?q=CommonJS
-[AMD]: https://www.google.co.jp/search?q=AMD+module
 [Compile.js]: https://github.com/uupaa/Compile.js
 [Minify.js]: https://github.com/uupaa/Minify.js
 [Help.js]: https://github.com/uupaa/Help.js
-[Test.js]: https://github.com/uupaa/Test.js
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
-[JSDoc]: http://usejsdoc.org/
 [Travis-CI]: https://travis-ci.org/
+
