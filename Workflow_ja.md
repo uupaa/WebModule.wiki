@@ -125,7 +125,7 @@
     ```
 
 1. 必要な外部モジュールがある場合は、package.json の dependencies や devDependencies に追加します:
-    - package.json を変更後に `$ npm update` コマンドを実行し、変更内容を適用してください
+    - package.json を変更後に `$ npm update` と `$ npm run test-page` コマンドを実行し、変更内容を適用してください
 
     ```sh
     {
@@ -168,15 +168,15 @@ $ tree
 └── MyExample.js
     ├── bin/
     ├── lib/
-    │  └── MyExample.js       <- モジュールのソースコードです
+    │  └── MyExample.js          <- モジュールのソースコードです
     ├── lint/
-    │  └── plato/               <- npm run coverage コマンドが生成するファイルを格納するディレクトリです
+    │  └── plato/                <- npm run coverage コマンドが生成するファイルを格納するディレクトリです
     ├── release/                 <- npm run build コマンドが生成するファイルを格納するディレクトリです
-    │  └── MyExample.min.js     <- npm run build コマンドが生成するMinifyされたソースコードです
+    │  └── MyExample.min.js      <- npm run build コマンドが生成するMinifyされたソースコードです
     ├── test/                    <- npm run test  で実行するファイルを格納するディレクトリです
-    │  ├── index.html           <- npm run test-page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
-    │  ├── index.node.js        <- npm run test-page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
-    │  └── test.js              <- テストロジックを記述するファイルです
+    │  ├── index.html            <- npm run test-page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
+    │  ├── index.node.js         <- npm run test-page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
+    │  └── test.js               <- テストロジックを記述するファイルです
     ├── .gitignore               <- git add, git push コマンドが参照する設定ファイルです
     ├── .npmignore               <- npm publish コマンドが参照する設定ファイルです
     ├── .jshintrc                <- npm run hint コマンドが参照する設定ファイルです
@@ -245,36 +245,7 @@ $ tree
 
 # Change build target
 
-package.json の x-build 以下を修正することで、ビルド対象を変更可能です。
-
-- x-build.target には "browser", "worker", "node" や "all" を指定できます。
-    - 例: "browser,node", "browser,worker"
-
-- x-build.module.develop と release に WebModule を追加すると、一緒にビルドします
-    - 例: リリースビルドで WMCache.js と一緒にビルドするには
-        1. release に "uupaa.wmcache.js" を追加します
-        2. 忘れずに dependencies にも uupaa.wmcache.js を追加します
-        3. 最後に `npm update` コマンドを実行し、WMCache.js を npm_modules に取得してください
-
-```js
-  "x-build": {
-    "source":       ["lib/MyExample.js"],
-    "output":       "release/MyMyExample.min.js",
-    "target":       ["browser"],
-    "label":        ["@dev", "@xbrowser"],
-    "module": {
-      "develop":    ["uupaa.valid.js"],
-      "release":    ["uupaa.wmcache.js"]
-    }
-  },
-  "dependencies": {
-    "uupaa.wmcache.js": ""
-  }
-```
-
-- dependencies や devDependencies を編集した場合は忘れずに、`npm update` コマンドを実行してください
-    - npm update 中にネットワークが切断した場合など、よくわからない状態に陥った場合は、一度 `rm -rf node_modules` を実行し、再度 `npm update` を行ってください。
-
+[package.json](./package.json) の x-build 以下を修正することで、ビルド対象の変更や、一緒にビルドするモジュールを指定できます。
 
 --------------------------------------------------------------------
 
