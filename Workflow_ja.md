@@ -151,7 +151,13 @@
 
 1. Edit tags
     - package.json の keywords に検索用のタグを追加できます
-    - `WebModule` と ユーザ名は消さないでください
+    - ユーザ名 と `WebModule` は消さないでください
+
+    ```js
+    {
+      "keywords": ["GITHUB_USER_NAME", "WebModule", "Unstable"],
+    }
+    ```
 
 
 -------------------------------------------
