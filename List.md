@@ -33,7 +33,7 @@
 | [Sort.js][]                   | BWN--         | Natソート, ランダムソート                       |
 | [Spec.js][]                   | BWN--         | スペック                                        |
 | [Task.js][]                   | BWN--         | 同期/非同期,並列/直列,待ち合わせ                |
-| [Test.js][]                   | BWNCT         | Test unit for WebModule                         |
+| [Test.js][]                   | BWNCT         | Unit test for WebModule                         |
 | [UID.js][]                    | BWN--         | WebModule 学習用                                |
 | [UTF8.js][]                   | BWN--         | UTF16とUTF8の相互変換                           |
 | [Valid.js][]                  | BWN--         | Assertion, 型とプロパティをチェック             |
@@ -119,6 +119,7 @@ Target は、WebModule の動作環境についての情報です。
 [WMEvent.js]: https://github.com/uupaa/WMEvent.js/wiki/WMEvent
 [WMMimeType.js]: https://github.com/uupaa/WMMimeType.js/wiki/WMMimeType
 [WMURL.js]: https://github.com/uupaa/WMURL.js/wiki/WMURL
+
 
 
 
