@@ -2,66 +2,76 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
+## Class and Functions
+
+`./lib/Module.js` を持ち `new Module()` や `Module.function()` として利用する WebModule の一覧です。
+
 | WebModule                     | [Target][]    | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
-| [Base64.js][]                 | BWN           | Base64 の実装                                   |
-| [ChromeTrigger.js][]          | B--           | Chrome for Android でページを開き直す           |
-| [ClassExtend.js][]            | BWN           | クラスベースOOP                                 |
-| [Clone.js][]                  | BWN           | オブジェクトのクローン                          |
-| [Console.js][]                | BWN           | console.log                                     |
-| [DataType.js][]               | BWN           | DataType conversion                             |
-| [DevtoolsDetector.js][]       | B--           | Detect devtools                                 |
-| [Doubler.js][]                | BWN           | バイナリデータを2倍圧縮(SQLite用)               |
-| [ES.js][]                     | BWN           | ES5, ES6 の Polyfill                            |
-| [Extend.js][]                 | BWN           | ES5に準拠した NativeObject の拡張               |
-| [Help.js][]                   | B-N           | ブラウザと連携したオンラインリファレンス        |
-| [HMAC.js][]                   | BWN           | HMAC_MD5, HMAC_SHA1                             |
-| [JSON.js][]                   | --N           | ツールチェーン用JSON変換機能                    |
-| [Matrix2D.js][]               | BWN           | SVG, Canvas 用の2D Matrix                       |
-| [Message.js][]                | BWN           | Message passing                                 |
-| [MessagePack.js][]            | BWN           | MessagePack TypedArray version                  |
-| [MD5.js][]                    | BWN           | MD5                                             |
-| [Minify.js][]                 | --N           | ClosureCompiler, Minifier, モジュールの結合     |
-| [NodeModule.js][]             | --N           | Node Module Utility                             |
-| [PageVisibilityEvent.js][]    | B--           | Page Visibility Event                           |
-| [ParticleBench.js][]          | B--           | FPSの測定と、負荷試験用                         |
-| [Plato.js][]                  | --N           | コードカバレッジ, 品質の見える化                |
-| [Random.js][]                 | BWN           | 再現性のある乱数生成器                          |
-| [Reflection.js][]             | BWN           | Reflection API                                  |
-| [Ruby.js][]                   | BWN           | Array, String, Number のユティリティ機能        |
-| [SHA1.js][]                   | BWN           | SHA1                                            |
-| [Sort.js][]                   | BWN           | Natソート, ランダムソート                       |
-| [Spec.js][]                   | BWN           | スペック                                        |
-| [Task.js][]                   | BWN           | 同期/非同期,並列/直列,待ち合わせ                |
-| [Test.js][]                   | BWN           | Test unit for WebModule                         |
-| [UID.js][]                    | BWN           | WebModule 学習用                                |
-| [UTF8.js][]                   | BWN           | UTF16とUTF8の相互変換                           |
-| [Valid.js][]                  | BWN           | Assertion, 型とプロパティをチェック             |
-| [Watch.js][]                  | --N           | ツールチェーン用のwatch機能                     |
-| [WeakMap.js][]                | BWN           | ES6::WeakMap implement                          |
-| [WebModule][]                 | BWN           | WebModule のひな形を生成                        |
-| [WebModuleUtility.js][]       | --N           | WebModule Utility functions                     |
-| [WebWorker.js][]              | B--           | Worker wrapper                                  |
-| [WMAudioUtil.js][]            | B--           | iOS の WebAudio の制限を突破します              |
-| [WMBaseTime.js][]             | BWN           | Timer API wrapper                               |
-| [WMCache.js][]                | B--           | Client side temporary storage                   |
-| [WMCacheTest.js][]            | B--           | Test asset for WMCache.js                       |
-| [WMClock.js][]                | BWN           | Master Clock                                    |
-| [WMEasing.js][]               | BWN           | Easing functions                                |
-| [WMEvent.js][]                | BWN           | DOM EventListener wrapper                       |
-| [WMMimeType.js][]             | BWN           | MimeType                                        |
-| [WMURL.js][]                  | BWN           | URL parse and build                             |
+| [Base64.js][]                 | BWN--         | Base64 の実装                                   |
+| [ChromeTrigger.js][]          | B----         | Chrome for Android でページを開き直す           |
+| [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
+| [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
+| [Console.js][]                | BWN--         | console.log                                     |
+| [DataType.js][]               | BWN--         | DataType conversion                             |
+| [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
+| [Doubler.js][]                | BWN--         | バイナリデータを2倍圧縮(SQLite用)               |
+| [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
+| [Extend.js][]                 | BWN--         | ES5に準拠した NativeObject の拡張               |
+| [HMAC.js][]                   | BWN--         | HMAC_MD5, HMAC_SHA1                             |
+| [Help.js][]                   | B-N--         | ブラウザと連携したオンラインリファレンス        |
+| [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
+| [Message.js][]                | BWN--         | Message passing                                 |
+| [MessagePack.js][]            | BWN--         | MessagePack TypedArray version                  |
+| [MD5.js][]                    | BWN--         | MD5                                             |
+| [Minify.js][]                 | --NCT         | ClosureCompiler, Minifier, モジュールの結合     |
+| [NodeModule.js][]             | ----T         | Node Module Utility                             |
+| [PageVisibilityEvent.js][]    | B----         | Page Visibility Event                           |
+| [ParticleBench.js][]          | B----         | FPSの測定と、負荷試験用                         |
+| [Random.js][]                 | BWN--         | 再現性のある乱数生成器                          |
+| [Reflection.js][]             | BWN--         | Reflection API                                  |
+| [Plato.js][]                  | ---CT         | コードカバレッジ, 品質の見える化                |
+| [Ruby.js][]                   | BWN--         | Array, String, Number のユティリティ機能        |
+| [SHA1.js][]                   | BWN--         | SHA1                                            |
+| [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
+| [Sort.js][]                   | BWN--         | Natソート, ランダムソート                       |
+| [Spec.js][]                   | BWN--         | スペック                                        |
+| [Task.js][]                   | BWN--         | 同期/非同期,並列/直列,待ち合わせ                |
+| [Test.js][]                   | BWNCT         | Test unit for WebModule                         |
+| [UID.js][]                    | BWN--         | WebModule 学習用                                |
+| [UTF8.js][]                   | BWN--         | UTF16とUTF8の相互変換                           |
+| [Valid.js][]                  | BWN--         | Assertion, 型とプロパティをチェック             |
+| [Watch.js][]                  | ---CT         | ツールチェーン用のwatch機能                     |
+| [WeakMap.js][]                | BWN--         | ES6::WeakMap implement                          |
+| [WebModule][]                 | BWN--         | WebModule のひな形を生成                        |
+| [WebModuleUtility.js][]       | ---CT         | WebModule Utility functions                     |
+| [WebWorker.js][]              | B----         | Worker wrapper                                  |
+| [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
+| [WMBaseTime.js][]             | BWN--         | Timer API wrapper                               |
+| [WMCache.js][]                | B----         | Client side temporary storage                   |
+| [WMCacheTest.js][]            | B----         | Test asset for WMCache.js                       |
+| [WMClock.js][]                | BWN--         | Master Clock                                    |
+| [WMEasing.js][]               | BWN--         | Easing functions                                |
+| [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
+| [WMMimeType.js][]             | BWN--         | MimeType                                        |
+| [WMURL.js][]                  | BWN--         | URL parse and build                             |
 
 ## Target
 
 Target は、WebModule の動作環境についての情報です。
 
-| Target  | 利用可能な実行環境    |
-|---------|---------------------|
-| B--     | Browser (UI Thread) で利用可能です    |
-| -W-     | WebWorkers (Worker Thread) で利用可能です |
-| --N     | Node.js で利用可能です          |
-| BWN     | これら全ての環境で利用可能です  |
+| Target  | 利用可能な実行環境                          |
+|---------|---------------------------------------------|
+| B----   | Browser (UI Thread) で利用可能です          |
+| -W---   | WebWorkers (Worker Thread) で利用可能です   |
+| --N--   | Node.js で利用可能です                      |
+| ---C-   | `bin/....js`を持ちコマンドラインから利用可能です |
+| ----T   | ツール/ユティリティとして機能します         |
+| BWNCT   | これら全ての用途で利用可能です              |
+
+## User made WebModules
+
+- まだありません
 
 
 [Target]: #Target
@@ -91,6 +101,7 @@ Target は、WebModule の動作環境についての情報です。
 [Reflection.js]: https://github.com/uupaa/Reflection.js/wiki/Reflection
 [Ruby.js]: https://github.com/uupaa/Ruby.js/wiki/Ruby
 [SHA1.js]: https://github.com/uupaa/SHA1.js/wiki/SHA1
+[Salvage.js]: https://github.com/uupaa/Salvage.js/wiki/Salvage
 [Sort.js]: https://github.com/uupaa/Sort.js/wiki/Sort
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/Spec
 [Task.js]: https://github.com/uupaa/Task.js/wiki/Task
