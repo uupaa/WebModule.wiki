@@ -67,6 +67,8 @@ Target は、WebModule の動作環境についての情報です。
 
 ## User made WebModules
 
+有志が作成した WebModule 一覧ページへのリンクです
+
 - まだありません
 
 
