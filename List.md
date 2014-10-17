@@ -54,16 +54,15 @@
 
 ## Target
 
-Target は、WebModule の動作環境についての情報です。
+WebModule は様々な環境で動作します。
 
-| Target  | 利用可能な実行環境                          |
+| Target  |                                             |
 |---------|---------------------------------------------|
-| B----   | Browser (UI Thread) で利用可能です          |
-| -W---   | WebWorkers (Worker Thread) で利用可能です   |
-| --N--   | Node.js で利用可能です                      |
-| ---C-   | `bin/....js`を持ちコマンドラインから利用可能です |
-| ----T   | ツール/ユティリティとして機能します         |
-| BWNCT   | これら全ての用途で利用可能です              |
+| B----   | `lib/Module.js` を持ち、<br /> Browser (UI Thread) から利用可能です          |
+| -W---   | `lib/Module.js` を持ち、<br /> WebWorkers (Worker Thread) から利用可能です   |
+| --N--   | `lib/Module.js` を持ち、<br /> Node.js から利用可能です                      |
+| ---C-   | `index.js` や `bin/Module.js` を持ち、<br />コマンドラインから利用可能です |
+| ----T   | ツールチェーンとしての機能を持ちます              |
 
 ## User made WebModules
 
