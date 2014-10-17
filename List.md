@@ -2,10 +2,6 @@
 
 この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
 
-## Class and Functions
-
-`./lib/Module.js` を持ち `new Module()` や `Module.function()` として利用する WebModule の一覧です。
-
 | WebModule                     | [Target][]    | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
 | [Base64.js][]                 | BWN--         | Base64 の実装                                   |
