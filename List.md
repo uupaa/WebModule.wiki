@@ -112,6 +112,7 @@ WebModule は様々な環境で動作します。
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
 [WebModuleUtility.js]: https://github.com/uupaa/WebModuleUtility.js/wiki/WebModuleUtility
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
+[WMAdler32.js]: https://github.com/uupaa/WMAdler32.js/wiki/WMAdler32
 [WMAudioUtil.js]: https://github.com/uupaa/WMAudioUtil.js/wiki/WMAudioUtil
 [WMBaseTime.js]: https://github.com/uupaa/WMBaseTime.js/wiki/WMBaseTime
 [WMCache.js]: https://github.com/uupaa/WMCache.js/wiki/WMCache
