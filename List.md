@@ -4,7 +4,7 @@
 
 | WebModule                     | [Target][]    | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
-| [Base64.js][]                 | BWN--         | Base64 の実装                                   |
+| [Base64.js][]                 | BWN--         | Base64 function                                 |
 | [ChromeTrigger.js][]          | B----         | Chrome for Android でページを開き直す           |
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
@@ -42,6 +42,7 @@
 | [WebModule][]                 | BWN--         | WebModule のひな形を生成                        |
 | [WebModuleUtility.js][]       | ---CT         | WebModule Utility functions                     |
 | [WebWorker.js][]              | B----         | Worker wrapper                                  |
+| [WMAdler32.js][]              | BWN--         | Adler32 function                                |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMBaseTime.js][]             | BWN--         | Timer API wrapper                               |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
