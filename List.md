@@ -14,6 +14,7 @@
 | [Doubler.js][]                | BWN--         | バイナリデータを2倍圧縮(SQLite用)               |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [Extend.js][]                 | BWN--         | ES5に準拠した NativeObject の拡張               |
+| [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                            |
 | [HMAC.js][]                   | BWN--         | HMAC_MD5, HMAC_SHA1                             |
 | [Help.js][]                   | B-N--         | ブラウザと連携したオンラインリファレンス        |
 | [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
@@ -83,6 +84,7 @@ WebModule は様々な環境で動作します。
 [Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/Doubler
 [ES.js]: https://github.com/uupaa/ES.js/wiki/ES
 [Extend.js]: https://github.com/uupaa/Extend.js/wiki/Extend
+[FPSpec.js]: https://github.com/uupaa/FPSpec.js/wiki/FPSpec
 [Help.js]: https://github.com/uupaa/Help.js/wiki/Help
 [HMAC.js]: https://github.com/uupaa/HMAC.js/wiki/HMAC
 [JSON.js]: https://github.com/uupaa/JSON.js/wiki/JSON
