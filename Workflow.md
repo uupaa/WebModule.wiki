@@ -5,7 +5,7 @@ This file contains guidelines on WebModule developing workflow.
     - Mac OS X 10.8 and later.
     - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
-    - Java runtime.
+    - Java runtime. (request from Closure compiler)
     - Google Chrome Browser.
     - iOS Simulator. (bundled on Xcode) (optional)
 
