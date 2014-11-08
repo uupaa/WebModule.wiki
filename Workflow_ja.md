@@ -8,6 +8,7 @@
     - Mac OS X 10.8 以上
     - [Homebrew](http://brew.sh/)
     - [Node.js](http://nodejs.org/) の最新版
+    - Java runtime
     - Google Chrome Browser
     - Xcode にバンドルされている iOS Simulator
 
