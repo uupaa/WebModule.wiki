@@ -40,6 +40,7 @@
     $ npm install -g plato
     $ npm install -g jshint
     $ npm install -g http-server
+    $ npm install -g uupaa.task.js
     $ npm install -g uupaa.compile.js
     ```
 
