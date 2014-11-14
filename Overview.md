@@ -1,16 +1,41 @@
-このエントリでは WebModule の概要を説明します
+[WebModule](./WebModule) はモジュールの管理とエコシステム化のためのワークフローを提供する、これまでにない新しい仕組みです。  
+以下の特徴を備えています。
 
-[WebModule](./WebModule) は、以下の要素から構成されています。
+1. どこでも動作するコードを書くための雛形を提供します
+    - [WebModulePattern][] を提供しています
+    - モジュールの書き方でアレコレ試行錯誤をしたり迷う時間をカットできます
+    - WebModule のフォーマットで書かれたコードは、単体のライブラリとしても利用できます
+        - コンパイルしなくても動作します。ソースコードが負債化しないように考えられています
+    - node.js 用のコードをChromeでビジュアルにステップ実行する仕組みなども提供します。
 
-1. [WebModulePattern][] をベースとした、どこでも動作するコードを書く下地を提供します
-2. [ClosureCompiler][] と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
-3. Node.js, Browser, WebWorkers の各環境で一斉にテストする仕組みを提供します
-4. [JSHint][] や [Plato][] と連携し、コードの品質を改善し維持するための仕組みを提供します
-5. ブラウザの DevTools と、GitHub/wiki(Markdown) を連携させるオンラインリファレンスを提供します
+2. Google が提供する [Closure Compiler][] を使ってコードを最適化します
+    - Closure Compiler の ADVANCED_OPTIMIZATIONS モードが標準です
+        - リネーム、不要コードの削除、インライン化が行われ、高速で小さなコードが生成されます
+    - デバッグ用ビルドの他に、依存関係を解消した状態のリリース用のビルドを行えます
+    - コードが負債化しません
+        - Closure Compiler を採用している WebModule は、  
+          将来に渡って ES6, ES7 のメリットを速やかに取り込める事がほぼ確定しています。  
+          ES6 や ES7 の仕様に左右されがちな AltJS とはこの点が大きく異なります
+
+3. Node.js, Browser, WebWorkers, iPhoneシミュレータ の各環境で一斉にテストする仕組みを提供します
+    - テストの為の環境が備わっています
+    - プログラマーには、テストが可能なようにモジュールを設計することを強制します
+
+4. コードの品質を可視化し、維持する仕組みを提供します
+    - コードの品質を検査する [JSHint][] と連携します
+    - 品質を可視化する仕組み(カバレッジツール) [Plato][] と連携します
+    - 品質劣化(デグレード)はグラフで可視化されます。気がつくことができます
+
+5. オンラインリファレンスという新しい提案をしています
+    - ブラウザの DevTools と、GitHub + wiki を連携させた検索システムを提案しています
+    - ドキュメントはオンラインに Markdown で書きます
+    - 誰でも参照できます。GitHub の権限を持っている人は書き換えることもできます
+
 6. ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
-7. モジュールの管理とエコシステム化のためのワークフローを提供します
+    - GitHub + wiki にドキュメントが外部化され、エコシステムが育ちやすい環境が備わっています
+    - [移動中の5分, 会議前の10分といった、ちょっとした隙間時間でドキュメントを記述したりチェックすることができるようになります](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument#helpjs-%E3%81%A7%E5%AE%9F%E7%8F%BE%E3%81%97%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8)
 
-
+以下のエントリでは、これらについて、より詳細に説明します。
 
 ## WebModule コードパターンをベースとした、どこでも動作するコードを書く下地を提供します
 
@@ -93,20 +118,6 @@ WebModule は、[ClosureCompiler][] ([Compile.js][]) でコンパイルを行い
 
 
 
-## モジュールの管理とエコシステム化のためのワークフローを提供します
-
-ここまでの事をまとめます。
-
-- WebModule をベースに作業を進めると、色々とお得です
-    - 雛形(WebModuleコードパターン)があるため、モジュールの書き方でアレコレ迷う時間が不要になる
-    - どこでも動作するコードを書ける
-    - 実行速度とバイナリサイズを両立したコードを記述する下地が備わっている
-    - テストの為の環境が備わっており、テストが可能なようにモジュールを設計することを強制される
-    - カバレッジ環境が最初から備わっており、デグレードが可視化される
-    - オンラインリファレンス(ドキュメント)を書くための環境が最初から備わっている
-    - GitHub/wiki, Markdown によりドキュメントが外部化され、エコシステムが育ちやすい環境が備わっている
-        - [移動中の5分, 会議前の10分といった、ちょっとした隙間時間でドキュメントを記述したりチェックすることができるようになる](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument#helpjs-%E3%81%A7%E5%AE%9F%E7%8F%BE%E3%81%97%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8)
-
 
 このように開発に必要な環境を一式提供することで、
 コーディング作業がワークフロー化され、部品化が促進されます。
@@ -115,6 +126,7 @@ WebModule は、[ClosureCompiler][] ([Compile.js][]) でコンパイルを行い
 
 
 [WebModulePattern]: https://github.com/uupaa/WebModule/wiki/WebModulePattern
+[Closure Compiler]: https://developers.google.com/closure/compiler/
 [ClosureCompiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
@@ -123,4 +135,3 @@ WebModule は、[ClosureCompiler][] ([Compile.js][]) でコンパイルを行い
 [Help.js]: https://github.com/uupaa/Help.js
 [JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
 [Travis-CI]: https://travis-ci.org/
-
