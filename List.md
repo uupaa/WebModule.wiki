@@ -42,7 +42,8 @@
 | [WeakMap.js][]                | BWN--         | ES6::WeakMap implement                          |
 | [WebModule][]                 | BWN--         | WebModule のひな形を生成                        |
 | [WebModuleUtility.js][]       | ---CT         | WebModule Utility functions                     |
-| [WebWorker.js][]              | B----         | Worker wrapper                                  |
+| [WebWorker.js][]              | B----         | Worker wrapper [DEPRECATED]                     |
+| [WorkerMessage.js][]          | BW---         | WebWorker + MessageChannel                      |
 | [WMAdler32.js][]              | BWN--         | Adler32 function                                |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMBaseTime.js][]             | BWN--         | Timer API wrapper                               |
@@ -114,6 +115,7 @@ WebModule は様々な環境で動作します。
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
 [WebModuleUtility.js]: https://github.com/uupaa/WebModuleUtility.js/wiki/WebModuleUtility
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
+[WorkerMessage.js]: https://github.com/uupaa/WorkerMessage.js/wiki/WorkerMessage
 [WMAdler32.js]: https://github.com/uupaa/WMAdler32.js/wiki/WMAdler32
 [WMAudioUtil.js]: https://github.com/uupaa/WMAudioUtil.js/wiki/WMAudioUtil
 [WMBaseTime.js]: https://github.com/uupaa/WMBaseTime.js/wiki/WMBaseTime
@@ -124,7 +126,6 @@ WebModule は様々な環境で動作します。
 [WMEvent.js]: https://github.com/uupaa/WMEvent.js/wiki/WMEvent
 [WMMimeType.js]: https://github.com/uupaa/WMMimeType.js/wiki/WMMimeType
 [WMURL.js]: https://github.com/uupaa/WMURL.js/wiki/WMURL
-
 
 
 
