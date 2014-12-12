@@ -1,8 +1,7 @@
-This file contains guidelines on WebModule developing workflow.  
-[Japanese version](./Workflow_ja)
+This file contains guidelines on WebModule developing workflow. ( [Japanese version](./Workflow_ja) )
 
 1. Software requirements for WebModule:
-    - Mac OS X 10.8 and later.
+    - Mac OS X 10.9.5 and later.
     - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
     - Java runtime. (request from Closure compiler)
@@ -36,16 +35,14 @@ This file contains guidelines on WebModule developing workflow.
     ```sh
     $ npm install -g plato
     $ npm install -g jshint
-    $ npm install -g http-server
-    $ npm install -g uupaa.task.js
     $ npm install -g uupaa.compile.js
     ```
 
-3. Clone WebModule to local workspace:
+3. Clone WebModule to local your workspace(e.g. ~/workspace):
 
     ```sh
     $ mkdir ~/workspace
-    $ cd workspace
+    $ cd ~/workspace
     $ git clone git@github.com:uupaa/WebModule.git
     ```
 
@@ -80,7 +77,7 @@ This file contains guidelines on WebModule developing workflow.
     +------------------------+
     ```
 
-4. Clone an example WebModule repository to local workspace:
+4. Clone an example WebModule repository to your local workspace:
     - Clone and change directory to it.
 
     ```sh
@@ -91,37 +88,43 @@ This file contains guidelines on WebModule developing workflow.
     $ cd MyExample.js
     ```
 
-5. Clone WebModule structure:
+5. Setup WebModule:
 
     ```sh
     $ pwd
     > ~/workspace/MyExample.js
 
-    $ node ../WebModule/clone
-    > clone:     ~/workspace/MyExample.js/lint/plato/README.md
-    > clone:     ~/workspace/MyExample.js/release/README.md
-    > clone:     ~/workspace/MyExample.js/.gitignore
-    > clone:     ~/workspace/MyExample.js/.jshintrc
-    > clone:     ~/workspace/MyExample.js/.npmignore
-    > clone:     ~/workspace/MyExample.js/.travis.yml
-    > clone:     ~/workspace/MyExample.js/index.js
-    > clone:     ~/workspace/MyExample.js/lib/MyExample.js
-    > clone:     ~/workspace/MyExample.js/test/test.js
-    > clone:     ~/workspace/MyExample.js/package.json
-    > exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
-    > overwrite: ~/workspace/MyExample.js/README.md
+    $ node ../WebModule/run/setup
+    >   - repositoryFullName: MyExample.js
+    >   - repositoryName:     MyExample
+    >   - copy source dir:    ~/workspace/WebModule/
+    >   - copy target dir:    ~/workspace/MyExample.js/
+    >
+    >   clone:     ~/workspace/MyExample.js/lint/plato/README.md
+    >   clone:     ~/workspace/MyExample.js/release/README.md
+    >   clone:     ~/workspace/MyExample.js/.gitignore
+    >   clone:     ~/workspace/MyExample.js/.jshintrc
+    >   clone:     ~/workspace/MyExample.js/.npmignore
+    >   clone:     ~/workspace/MyExample.js/.travis.yml
+    >   clone:     ~/workspace/MyExample.js/index.js
+    >   clone:     ~/workspace/MyExample.js/lib/MyExample.js
+    >   clone:     ~/workspace/MyExample.js/test/testcase.js
+    >   clone:     ~/workspace/MyExample.js/package.json
+    >   exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
+    >   overwrite: ~/workspace/MyExample.js/README.md
+    >
+    >   done.
+    >
+    >   Available next actions,
+    >   `$ npm run`        # list up npm run-script
+    >   `$ npm start`      # start local httpd server
+    >   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
     ```
 
-6. Initialize MyExample.js:
+6. Sync MyExample.js:
 
     ```sh
-    $ pwd
-    > ~/workspace/MyExample.js
-
-    $ npm run init
-    > npm update
-    > npm run build
-    > npm run test-page
+    $ npm run sync
     ```
 
 <hr />
@@ -135,8 +138,8 @@ $ vi lib/MyExample.js   # edit
 
 $ npm run hint          # run jshint
 $ npm run test          # run tests
-$ npm run test-sim      # run test on iOS Simulator
-$ npm run coverage      # run coverage tools
+$ npm run sim           # run test on iOS Simulator
+$ npm run score         # run coverage tools
 ```
 
 ## Commit and publish
