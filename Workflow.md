@@ -121,7 +121,7 @@ This entry contains guidelines on WebModule developing workflow. ( [Japanese ver
     >   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
     ```
 
-6. Sync MyExample.js:
+6. Sync WebModule/MODULE_package.json to MyExample.js/package.json:
 
     ```sh
     $ npm run sync
