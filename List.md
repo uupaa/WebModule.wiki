@@ -46,7 +46,6 @@
 | [WorkerMessage.js][]          | BW---         | WebWorker + MessageChannel                      |
 | [WMAdler32.js][]              | BWN--         | Adler32 function                                |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
-| [WMBaseTime.js][]             | BWN--         | Timer API wrapper                               |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
 | [WMCacheTest.js][]            | B----         | Test asset for WMCache.js                       |
 | [WMClock.js][]                | BWN--         | Master Clock                                    |
