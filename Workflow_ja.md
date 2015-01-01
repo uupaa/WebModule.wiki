@@ -131,7 +131,7 @@
     $ npm run sync
     ```
 
-1. 必要な外部モジュールがある場合は、package.json に追加します:
+1. 必要な外部モジュールがある場合は、[package.json](./package.json) に追加します:
     - `$npm run build` のコンパイル対象とする WebModule は dependencies 追加します
     - テストで必要となるモジュールは devDependencies に追加します
     - package.json を変更した場合は、`$ npm update; npm run page` コマンドを実行し、変更内容を適用してください
