@@ -122,13 +122,13 @@ webmodule.browser, worker, node はビルドターゲットの指定です。
       "output": "release/MyExample.min.n.js", // ビルド結果の出力先を指定します
     }
   },
-  "dependencies": {                           // このモジュールが必要とする(依存している)サブモジュールを指定します
+  "dependencies": {                           // このモジュールが必要とする(依存している)外部モジュールを指定します
                                               // ここで指定したモジュールは、`npm update` コマンドの実行で
                                               // node_modules ディレクトリ以下にインストールが行われます
-                                              // node_modules 以下のサブモジュールは `npm run build` で一緒にビルドが行われます
+                                              // node_modules 以下の外部モジュールは `npm run build` で一緒にビルドが行われます
     "uupaa.thread.js": ""
   },
-  "devDependencies": {                        // このモジュールがデバッグ時に必要とするサブモジュールを指定します
+  "devDependencies": {                        // このモジュールがデバッグ時に必要とする外部モジュールを指定します
                                               // ここに指定したモジュールは `npm run build` で一緒にビルドしません
                                               // あくまでデバッグ用として一時的に使用したい場合に指定します
     "uupaa.xxxxx.js": ""
