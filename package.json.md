@@ -1,64 +1,76 @@
-このエントリでは、[WebModule/clone](https://github.com/uupaa/WebModule/blob/master/clone) コマンドが生成する package.json の読み解き方について説明します。
+このエントリでは、[WebModule/run/setup](https://github.com/uupaa/WebModule/blob/master/run/setup.js) コマンドが生成する package.json の読み解き方について説明します。
 
-[Workflow](https://github.com/uupaa/WebModule/wiki/Workflow_ja) に従い WebModule/clone コマンドを実行すると、 MyExample.js/package.json が生成されます。
+[Workflow](https://github.com/uupaa/WebModule/wiki/Workflow_ja) に従い WebModule/run/setup コマンドを実行すると、 MyExample.js/package.json が生成されます。
 
 ```sh
 $ git clone git@github.com:uupaa/MyExample.js.git
 $ cd MyExample.js
-$ node ../WebModule/clone
+$ node ../WebModule/run/setup
 ```
 
-生成された MyExample.js/package.json は以下のような内容になっています。
+生成された MyExample.js/package.json は以下のようになっています。
+
+以下のキーワードは、setupコマンド実行時に置換が行われます。
+
+| Keyword                   | 置換後の内容                                |
+|---------------------------|---------------------------------------------|
+| GITHUB_USER_NAME          | GitHubユーザ名                              |
+| LOWER_REPOSITORY_FULLNAME | GitHubのリポジトリ名(小文字化)              |
+| DESCRIPTION               | GitHubで設定した description                |
+| REPOSITORY_FULLNAME       | GitHubのリポジトリ名(フルネーム)            |
+| REPOSITORY_NAME           | GitHubのリポジトリ名(拡張子を省略した名前)  |
 
 ```json
 {
-  "name":           "uupaa.myexample.js",
+  "name":           "GITHUB_USER_NAME.LOWER_REPOSITORY_FULLNAME",
   "version":        "0.0.0",
-  "description":    "My first WebModule.",
-  "url":            "https://github.com/uupaa/MyExample.js",
-  "keywords":       ["GITHUB_USER_NAME", "WebModule"],
+  "description":    "DESCRIPTION",
+  "url":            "https://github.com/GITHUB_USER_NAME/REPOSITORY_FULLNAME",
+  "keywords":       ["GITHUB_USER_NAME", "WebModule", "Unstable"],
   "repository": {
     "type":         "git",
-    "url":          "https://github.com/uupaa/MyExample.js.git"
+    "url":          "https://github.com/GITHUB_USER_NAME/REPOSITORY_FULLNAME.git"
   },
   "scripts": {
-    "watch":        "node node_modules/uupaa.watch.js --verbose --action build",
-    "build":        "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty",
-    "build-simple": "node node_modules/uupaa.minify.js --verbose --strict --keep --pretty --nowrap --simple",
-    "build-release":"node node_modules/uupaa.minify.js --verbose --strict --module",
-    "test":         "npm run test-node; npm run test-browser",
-    "test-page":    "node node_modules/uupaa.test.js/bin/TestPage.js",
-    "test-node":    "NODE_ENV=production NODE_PATH=lib node --harmony test/index.node.js",
-    "test-browser": "open test/index.html",
-    "lint":         "node node_modules/uupaa.plato.js; open lint/plato/index.html"
+    "sync":         "node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js",
+    "min":          "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
+    "build":        "node ../WebModule/run/minify.js --verbose --strict --keep --module",
+    "watch":        "node ../WebModule/run/watch.js --verbose --run hint",
+    "page":         "node ../WebModule/run/page.js --verbose",
+    "test":         "npm run min; npm run node; npm run browser",
+    "node":         "NODE_ENV=production NODE_PATH=lib node --harmony test/node.js",
+    "noded":        "NODE_ENV=production NODE_PATH=lib node --debug-brk --harmony test/node.js",
+    "browser":      "open http://localhost:8000/REPOSITORY_FULLNAME/test/index.html",
+    "sim":          "node ../WebModule/run/sim.js http://localhost:8000/REPOSITORY_FULLNAME/test/index.html",
+    "simx":         "node ../WebModule/run/sim.js stop",
+    "hint":         "jshint lib/*.js",
+    "score":        "node ../WebModule/run/score.js; open lint/plato/index.html",
+    "patch":        "node ../WebModule/run/patch.js",
+    "setup":        "node ../WebModule/run/setup.js",
+    "start":        "cd ../; Python -m SimpleHTTPServer 8000 &",
+    "stop":         "killall -- Python -m SimpleHTTPServer 8000; exit 0"
   },
-  "x-build": {
-    "files":        ["lib/MyExample.js"],
-    "output":       "release/MyExample.min.js",
-    "target":       ["all"],
+  "webmodule": {
+    "develop":      false,
     "label":        ["@dev"],
-    "module": {
-      "develop":    ["uupaa.valid.js"],
-      "release":    []
+    "browser": {
+      "source":     ["lib/REPOSITORY_NAME.js"],
+      "output":     "release/REPOSITORY_NAME.min.b.js"
+    },
+    "worker": {
+      "source":     ["lib/REPOSITORY_NAME.js"],
+      "output":     "release/REPOSITORY_NAME.min.w.js"
+    },
+    "node": {
+      "source":     ["lib/REPOSITORY_NAME.js"],
+      "output":     "release/REPOSITORY_NAME.min.n.js"
     }
   },
-  "dependencies": {
-  },
-  "devDependencies": {
-    "uupaa.nodemodule.js": "",
-    "uupaa.reflection.js": "",
-    "uupaa.console.js": "",
-    "uupaa.valid.js":   "",
-    "uupaa.help.js":    "",
-    "uupaa.task.js":    "",
-    "uupaa.test.js":    "",
-    "uupaa.watch.js":   "",
-    "uupaa.plato.js":   "",
-    "uupaa.minify.js":  ""
-  },
+  "dependencies": {},
+  "devDependencies": {},
   "lib":            "./lib/",
   "main":           "./index.js",
-  "author":         "uupaa <uupaa.js@gmail.com>",
+  "author":         "GITHUB_USER_NAME",
   "license":        "MIT",
   "contributors":   []
 }
@@ -66,16 +78,17 @@ $ node ../WebModule/clone
 
 ## Edit package.json
 
-WebModule/clone コマンドで作成した package.json は、デフォルトの状態です。  
+WebModule/run/setup コマンドで作成した package.json は、デフォルトの状態です。  
 以下のプロパティを確認し必要に応じて修正してください。
 
 ```js
 {
   "name":           "uupaa.myexample.js", // npm 名です。変更不要です
   "version":        "0.0.0",              // MyExample.js のバージョン番号です
-  "description":    "...",                // モジュールの特徴を簡潔に説明する文言に差し替えてください
+  "description":    "...",                // モジュールの特徴を簡潔に説明する文言です
+                                          // GitHubで設定した文字列がそのまま設定されています
   "keywords":       [..., "WebModule"],   // npm search コマンドで検索するタグを指定します
-  "x-build": {                            // モジュールのビルドに必要な情報です。後ほど詳しく説明します
+  "webmodule": {                          // モジュールのビルドに必要な情報です。後ほど詳しく説明します
     ...
   },
   "author":         "...",                // ユーザ名やメールアドレスを設定してください
@@ -85,68 +98,50 @@ WebModule/clone コマンドで作成した package.json は、デフォルト�
 
 ## Edit build settings
 
-必要に応じて、package.json の `x-build` に、ビルドに必要な情報を追加します。
+必要に応じて、package.json の `webmodule` を修正し、ビルドに必要な情報を追加します。
+
+webmodule.browser, worker, node はビルドターゲットの指定です。
+これらを省略した場合は、そのモジュールはその環境では動作しないという宣言になります。
 
 
 ```js
 {
-  "x-build": {
-    "source":       ["lib/MyExample.js"],       // ビルド対象のファイルを指定します
-    "output":       "release/MyExample.min.js", // ビルド結果の出力先を指定します
-    "target":       ["browser", "worker"],      // 動作ターゲットを`["node", "browser", "worker"]` や `["all"]` などで指定します
-    "labels":       ["@dev", "@xbrowser"],      // ビルド対象のファイル内で使用している @label を列挙します
-    "module": {
-      "develop":    ["uupaa.valid.js"],         // 単体テストで必要となる外部依存モジュールの npm 名を列挙します
-      "release":    ["uupaa.wmcache.js"]        // リリースビルドで必要となる外部依存モジュールの npm 名を列挙します
+  "webmodule": {
+    "develop": false,
+    "labels":  ["@dev", "@xbrowser"],         // ビルド対象のファイル内で使用している @label を列挙します
+    "browser": {                              // モジュールがブラウザ上で動作する場合はこのプロパティが必要です
+      "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
+      "output": "release/MyExample.min.b.js", // ビルド結果の出力先を指定します
+    },
+    "worker": {                               // モジュールがWebWorkers上で動作する場合はこのプロパティが必要です
+      "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
+      "output": "release/MyExample.min.w.js", // ビルド結果の出力先を指定します
+    },
+    "node": {                                 // モジュールがNode.js上で動作する場合はこのプロパティが必要です
+      "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
+      "output": "release/MyExample.min.n.js", // ビルド結果の出力先を指定します
     }
   },
-  "dependencies": {
-    "uupaa.wmcache.js": ""
+  "dependencies": {                           // このモジュールが必要とする(依存している)サブモジュールを指定します
+                                              // ここで指定したモジュールは、`npm update` コマンドの実行で
+                                              // node_modules ディレクトリ以下にインストールが行われます
+                                              // node_modules 以下のサブモジュールは `npm run build` で一緒にビルドが行われます
+    "uupaa.thread.js": ""
+  },
+  "devDependencies": {                        // このモジュールがデバッグ時に必要とするサブモジュールを指定します
+                                              // ここに指定したモジュールは `npm run build` で一緒にビルドしません
+                                              // あくまでデバッグ用として一時的に使用したい場合に指定します
+    "uupaa.xxxxx.js": ""
   }
 }
 ```
 
-- x-build.target には、モジュールの動作ターゲットを文字列の配列で指定します。
-    - 使用可能な文字列は "all", "brower", "worker", "node" です。大文字小文字は区別しません
-    - `["all"]` は `["browser", "worker", "node"]` と同じ意味になります。
-    - `$ npm run test-page` コマンドは `x-build.target` を参照することで、そのモジュールをテストするためのテストページ( test/index.html や test/index.node.js )を自動的に生成しています。
-- `x-build.module.develop` には、デバッグビルドに必要な外部依存モジュールを指定します。`npm run build` コマンドが参照します
-- `x-build.module.release` には、リリースビルドに必要な外部依存モジュールを指定します。`npm run build-release` コマンドが参照します
-- `x-build.module.develop` と `x-build.module.release` に WebModule をベースに作成された npm パッケージを追加すると、一緒にビルドします
-    - 例: リリースビルドで WMCache.js と一緒にビルドするには
-        1. release に "uupaa.wmcache.js" を追加します
-        2. 忘れずに dependencies にも uupaa.wmcache.js を追加します
-        3. 最後に `npm update` コマンドを実行し、WMCache.js を npm_modules に取得してください
-- dependencies や devDependencies を編集した場合は忘れずに、`npm update` と `npm run test-page` コマンドを実行してください
+- dependencies や devDependencies を編集した場合は忘れずに、`npm update` と `npm run page` コマンドを実行してください
     - `npm update` コマンド実行中にネットワークが切断した場合など、よくわからない状態に陥った場合は、一度 `rm -rf node_modules` を実行し、再度 `npm update` を行ってください。
+    - `npm run page` コマンドを実行すると、`test/index.html`, `test/node.js`, `test/worker.js` ファイルの再生成が行われます。
 
 
 ## 依存する外部モジュールを dependencies と devDependencies に追加する
 
-dependencies と devDependencies にモジュールを列挙しておくと、`npm run init` コマンドや `npm update` コマンド実行時に、npm パッケージのダウンロードとインストールが行われます。
+dependencies と devDependencies にモジュールを列挙しておくと、`npm run sync` コマンドや `npm update` コマンド実行時に、npm パッケージのダウンロードとインストールが行われます。
 
-開発中に使用する `npm run ***` コマンドは、以下の npm パッケージに依存しています。これらを devDependencies に指定する必要があります。
-
-```js
-{
-  "dependencies": {
-  },
-  "devDependencies": {
-    "uupaa.nodemodule.js": "",
-    "uupaa.reflection.js": "",
-    "uupaa.iphonesimulator.js": "",
-    "uupaa.console.js": "",
-    "uupaa.valid.js":   "",
-    "uupaa.help.js":    "",
-    "uupaa.task.js":    "",
-    "uupaa.test.js":    "",
-    "uupaa.watch.js":   "",
-    "uupaa.plato.js":   "",
-    "uupaa.minify.js":  "",
-    "uupaa.webmoduleutility.js": ""
-  },
-}
-```
-
-dependencies と devDependencies を更新した場合は、`$ npm update; npm run test-page` コマンドを実行してください。  
-このコマンドを実行することで、必要な外部モジュールの補填と、テストページ(test/index.html, test/index.node.js) の再生成が行われます。
