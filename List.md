@@ -7,14 +7,16 @@
 | [Base64.js][]                 | BWN--         | Base64 function                                 |
 | [ChromeTrigger.js][]          | B----         | Chrome for Android でページを開き直す           |
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
+| [Clock.js][]                  | BWN--         | Master Clock / Base Clock                       |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [Console.js][]                | BWN--         | console.log                                     |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
 | [Doubler.js][]                | BWN--         | バイナリデータを2倍圧縮(SQLite用)               |
+| [Easing.js][]                 | BWN--         | Easing functions                                |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [Extend.js][]                 | BWN--         | ES5に準拠した NativeObject の拡張               |
-| [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                            |
+| [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
 | [HMAC.js][]                   | BWN--         | HMAC_MD5, HMAC_SHA1                             |
 | [Help.js][]                   | B-N--         | ブラウザと連携したオンラインリファレンス        |
 | [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
@@ -48,8 +50,6 @@
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
 | [WMCacheTest.js][]            | B----         | Test asset for WMCache.js                       |
-| [WMClock.js][]                | BWN--         | Master Clock                                    |
-| [WMEasing.js][]               | BWN--         | Easing functions                                |
 | [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
 | [WMURL.js][]                  | BWN--         | URL parse and build                             |
@@ -120,11 +120,12 @@ WebModule は様々な環境で動作します。
 [WMBaseTime.js]: https://github.com/uupaa/WMBaseTime.js/wiki/WMBaseTime
 [WMCache.js]: https://github.com/uupaa/WMCache.js/wiki/WMCache
 [WMCacheTest.js]: https://github.com/uupaa/WMCacheTest.js/wiki/WMCacheTest
-[WMClock.js]: https://github.com/uupaa/WMClock.js/wiki/WMClock
-[WMEasing.js]: https://github.com/uupaa/WMEasing.js/wiki/WMEasing
+[Clock.js]: https://github.com/uupaa/Clock.js/wiki/
+[Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [WMEvent.js]: https://github.com/uupaa/WMEvent.js/wiki/WMEvent
 [WMMimeType.js]: https://github.com/uupaa/WMMimeType.js/wiki/WMMimeType
 [WMURL.js]: https://github.com/uupaa/WMURL.js/wiki/WMURL
+
 
 
 
