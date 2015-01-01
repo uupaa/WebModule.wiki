@@ -169,7 +169,8 @@ $ tree
     │  └── MyExample.min.js      <- Minify した状態のソースコードです
     ├── test/                    <- npm test で実行するファイルを格納するディレクトリです
     │  ├── index.html            <- npm run page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
-    │  ├── index.node.js         <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
+    │  ├── node.js               <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
+    │  ├── worker.js             <- npm run page コマンドが生成するテスト用のJavaScriptです。WebWorkers のテストで使用します
     │  └── testcase.js           <- テストロジックを記述するファイルです
     ├── .gitignore               <- git add, git push コマンドが参照する設定ファイルです
     ├── .npmignore               <- npm publish コマンドが参照する設定ファイルです
@@ -198,7 +199,7 @@ $ tree
 
 テストコードは ~/workspace/MyExample.js/test/testcase.js に記述します。
 
-- テストは、[Test.js][] と [Task.js][] を使用しています
+- テストは WebModule/lib/Test.js と WebModule/lib/Task.js 使用しています
 - テストコードの書き方は、 [repositories][] などを参考にしてください
 - テストの設定を変更するには、testcase.js の new Test("MyExample", param) を修正してください
 
@@ -253,7 +254,7 @@ $ vi lib/MyExample.js   # edit
 $ npm test              # tests
 $ npm run sim           # test on iOS Simulator
 
-$ npm run minify        # minify
+$ npm run min           # minify
 $ npm run build         # release build
 
 $ npm run hint          # run jshint
@@ -263,13 +264,14 @@ $ npm run score         # run coverage tools
 
 ## Build
 
-`npm run minify` や `npm run build` コマンドを実行すると ./release/MyExample.min.js を生成します。
+`npm run min` や `npm run build` コマンドを実行すると ./release/MyExample.min.*.js を生成します。  
+`*` には `b`, `w`, `n` が入ります。
 
 - ビルドに失敗した場合は、中間ファイル(./release/.Minify.tmp.js) を確認してください
 
 ```js
   "scripts": {
-    "minify":       "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
+    "min":          "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
     "build":        "node ../WebModule/run/minify.js --verbose --strict --module"
   }
 ```
@@ -277,16 +279,16 @@ $ npm run score         # run coverage tools
 
 ## Do test
 
-`npm test` または `npm run test` コマンドでテストが始まります。
+`npm test` コマンドでテストが走ります。
 
-最初に ./test/index.node.js によるNode.js のテストが走り、  
-次に ./test/index.html によるブラウザのテストが始まります。
+最初に `test/node.js` による Node.js のテストが走り、  
+次に `test/index.html` と `test/worker.js` によるブラウザのテストが始まります。
 
-- テストは ./lib/MyExample.js に対して node → browser → worker の順番で行い、./release/MyExample.min.js に対しても同様にテストを行います
+- テストは `lib/MyExample.js` に対して node → browser → worker の順番で行い、`release/MyExample.min.*.js` に対しても同様にテストを行います
 - テスト成功でブラウザの画面が緑に、失敗で赤くなります
-- [Closure Compiler][] による MyExample.min.js のコンパイルに失敗している場合も赤くなります
+- [Closure Compiler][] による `MyExample.min.*.js` のコンパイルに失敗している場合も赤くなります
 - Closure Compiler の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性があります
-    - MyExample.min.js を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
+    - `MyExample.min.*.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
     - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
 - リネームされたくない名前やプロパティは `global.MyExample.hoge = 1;` ではなく `global["MyExample"]["hoge"] = 1;` として保護してください。
 
@@ -302,7 +304,7 @@ $ npm run score         # run coverage tools
 
 - lint erros をゼロにし、Average Maintainability は65点以上を目指して下さい。60点以下は赤点です
 - JSHint のチェックを緩和するには、 .jshintrc を修正してください
-- 問題が発覚した場合は、 `npm run minify` → `npm test` →`npm run score` を繰り返し、動作をチェックしつつ修正します
+- 問題が発覚した場合は、コードを修正する → `npm run hint` → `npm run min` → `npm test` を繰り返し、動作をチェックしつつ修正します
 
 
 
@@ -313,8 +315,7 @@ $ npm run score         # run coverage tools
 コードが公開可能なクオリティに達した事を確認できたら、GitHub への push と npm publish で世界にモジュールを公開しましょう。
 
 - Update patch version.
-    - npm publish 後に ./lib/MyExample.js を修正した場合は、package.json の version も忘れずに修正します
-    - `npm run patch` コマンドで package.json のパッチバージョンをインクリメントできます
+    - npm publish 後に ./lib/MyExample.js を修正した場合は、`npm run patch` コマンドで package.json のパッチバージョンをインクリメントしてください
         - version は、major.minor.patch バージョン(Semver)で構成されています。
         - API の動作変更など、下位互換性がなくなる修正の場合は、major を +1 します
         - bugfix など軽微な修正の場合は、patch を +1 します。
@@ -345,7 +346,8 @@ $ git status
 > #    new file:   lib/MyExample.js
 > #    new file:   package.json
 > #    new file:   test/index.html
-> #    new file:   test/index.node.js
+> #    new file:   test/node.js
+> #    new file:   test/worker.js
 > #    new file:   test/testcase.js
 
 $ git commit -m "first commit"
