@@ -9,47 +9,31 @@
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
 | [Clock.js][]                  | BWN--         | Master Clock / Base Clock                       |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
-| [Console.js][]                | BWN--         | console.log                                     |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
 | [Doubler.js][]                | BWN--         | バイナリデータを2倍圧縮(SQLite用)               |
 | [Easing.js][]                 | BWN--         | Easing functions                                |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
-| [Extend.js][]                 | BWN--         | ES5に準拠した NativeObject の拡張               |
 | [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
 | [HMAC.js][]                   | BWN--         | HMAC_MD5, HMAC_SHA1                             |
-| [Help.js][]                   | B-N--         | ブラウザと連携したオンラインリファレンス        |
 | [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
-| [Message.js][]                | BWN--         | Message passing                                 |
 | [MessagePack.js][]            | BWN--         | MessagePack TypedArray version                  |
 | [MD5.js][]                    | BWN--         | MD5                                             |
-| [Minify.js][]                 | --NCT         | ClosureCompiler, Minifier, モジュールの結合     |
-| [NodeModule.js][]             | ----T         | Node Module Utility                             |
 | [PageVisibilityEvent.js][]    | B----         | Page Visibility Event                           |
 | [ParticleBench.js][]          | B----         | FPSの測定と、負荷試験用                         |
 | [Random.js][]                 | BWN--         | 再現性のある乱数生成器                          |
-| [Reflection.js][]             | BWN--         | Reflection API                                  |
-| [Plato.js][]                  | ---CT         | コードカバレッジ, 品質の見える化                |
 | [Ruby.js][]                   | BWN--         | Array, String, Number のユティリティ機能        |
 | [SHA1.js][]                   | BWN--         | SHA1                                            |
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
 | [Sort.js][]                   | BWN--         | Natソート, ランダムソート                       |
 | [Spec.js][]                   | BWN--         | スペック                                        |
 | [Task.js][]                   | BWN--         | 同期/非同期,並列/直列,待ち合わせ                |
-| [Test.js][]                   | BWNCT         | Unit test for WebModule                         |
-| [UID.js][]                    | BWN--         | WebModule 学習用                                |
+| [Thread.js][]                 | BW---         | Thread, ThreadPool, WebWorker, MessageChannel   |
 | [UTF8.js][]                   | BWN--         | UTF16とUTF8の相互変換                           |
-| [Valid.js][]                  | BWN--         | Assertion, 型とプロパティをチェック             |
-| [Watch.js][]                  | ---CT         | ツールチェーン用のwatch機能                     |
-| [WeakMap.js][]                | BWN--         | ES6::WeakMap implement                          |
 | [WebModule][]                 | BWN--         | WebModule のひな形を生成                        |
-| [WebModuleUtility.js][]       | ---CT         | WebModule Utility functions                     |
-| [WebWorker.js][]              | B----         | Worker wrapper [DEPRECATED]                     |
-| [WorkerMessage.js][]          | BW---         | WebWorker + MessageChannel                      |
 | [WMAdler32.js][]              | BWN--         | Adler32 function                                |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
-| [WMCacheTest.js][]            | B----         | Test asset for WMCache.js                       |
 | [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
 | [WMURL.js][]                  | BWN--         | URL parse and build                             |
@@ -114,7 +98,6 @@ WebModule は様々な環境で動作します。
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
 [WebModuleUtility.js]: https://github.com/uupaa/WebModuleUtility.js/wiki/WebModuleUtility
 [WebWorker.js]: https://github.com/uupaa/WebWorker.js/wiki/WebWorker
-[WorkerMessage.js]: https://github.com/uupaa/WorkerMessage.js/wiki/WorkerMessage
 [WMAdler32.js]: https://github.com/uupaa/WMAdler32.js/wiki/WMAdler32
 [WMAudioUtil.js]: https://github.com/uupaa/WMAudioUtil.js/wiki/WMAudioUtil
 [WMBaseTime.js]: https://github.com/uupaa/WMBaseTime.js/wiki/WMBaseTime
@@ -125,6 +108,7 @@ WebModule は様々な環境で動作します。
 [WMEvent.js]: https://github.com/uupaa/WMEvent.js/wiki/WMEvent
 [WMMimeType.js]: https://github.com/uupaa/WMMimeType.js/wiki/WMMimeType
 [WMURL.js]: https://github.com/uupaa/WMURL.js/wiki/WMURL
+[Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
 
 
