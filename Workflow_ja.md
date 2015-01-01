@@ -264,10 +264,10 @@ $ npm run score         # run coverage tools
 
 ## Build
 
-`npm run min` や `npm run build` コマンドを実行すると ./release/MyExample.min.*.js を生成します。  
-`*` には `b`, `w`, `n` が入ります。
+`npm run min` や `npm run build` コマンドを実行すると `release/MyExample.min.*.js` を生成します。  
+`*` の部分には Browser なら b が、Worker なら w が、Node なら n が入ります。
 
-- ビルドに失敗した場合は、中間ファイル(./release/.Minify.tmp.js) を確認してください
+- ビルドに失敗した場合は、中間ファイル(`release/.Minify.tmp.js`) を確認してください
 
 ```js
   "scripts": {
