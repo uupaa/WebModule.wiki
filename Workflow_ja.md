@@ -165,8 +165,10 @@ $ tree
     │  └── MyExample.js          <- モジュールのソースコードです
     ├── lint/
     │  └── plato/                <- npm run socre コマンドが生成するファイルを格納するディレクトリです
-    ├── release/                 <- npm run minify や npm run build コマンドで生成したファイルを格納するディレクトリです
-    │  └── MyExample.min.js      <- Minify した状態のソースコードです
+    ├── release/                 <- npm run min や npm run build コマンドで生成したファイルを格納するディレクトリです
+    │  ├── MyExample.b.min.js    <- browser用にMinify したコードです
+    │  ├── MyExample.w.min.js    <- worker用にMinify したコードです
+    │  └── MyExample.n.min.js    <- node用にMinify したコードです
     ├── test/                    <- npm test で実行するファイルを格納するディレクトリです
     │  ├── index.html            <- npm run page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
     │  ├── node.js               <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
@@ -264,7 +266,7 @@ $ npm run score         # run coverage tools
 
 ## Build
 
-`npm run min` や `npm run build` コマンドを実行すると `release/MyExample.min.*.js` を生成します。  
+`npm run min` や `npm run build` コマンドを実行すると `release/MyExample.*.min.js` を生成します。  
 `*` の部分には Browser なら b が、Worker なら w が、Node なら n が入ります。
 
 - ビルドに失敗した場合は、中間ファイル(`release/.Minify.tmp.js`) を確認してください
@@ -284,11 +286,11 @@ $ npm run score         # run coverage tools
 最初に `test/node.js` による Node.js のテストが走り、  
 次に `test/index.html` と `test/worker.js` によるブラウザのテストが始まります。
 
-- テストは `lib/MyExample.js` に対して node → browser → worker の順番で行い、`release/MyExample.min.*.js` に対しても同様にテストを行います
+- テストは `lib/MyExample.js` に対して node → browser → worker の順番で行い、`release/MyExample.*.min.js` に対しても同様にテストを行います
 - テスト成功でブラウザの画面が緑に、失敗で赤くなります
-- [Closure Compiler][] による `MyExample.min.*.js` のコンパイルに失敗している場合も赤くなります
+- [Closure Compiler][] による `MyExample.*.min.js` のコンパイルに失敗している場合も赤くなります
 - Closure Compiler の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性があります
-    - `MyExample.min.*.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
+    - `MyExample.*.min.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
     - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
 - リネームされたくない名前やプロパティは `global.MyExample.hoge = 1;` ではなく `global["MyExample"]["hoge"] = 1;` として保護してください。
 
