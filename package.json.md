@@ -55,15 +55,15 @@ $ node ../WebModule/run/setup
     "label":        ["@dev"],
     "browser": {
       "source":     ["lib/REPOSITORY_NAME.js"],
-      "output":     "release/REPOSITORY_NAME.min.b.js"
+      "output":     "release/REPOSITORY_NAME.b.min.js"
     },
     "worker": {
       "source":     ["lib/REPOSITORY_NAME.js"],
-      "output":     "release/REPOSITORY_NAME.min.w.js"
+      "output":     "release/REPOSITORY_NAME.w.min.js"
     },
     "node": {
       "source":     ["lib/REPOSITORY_NAME.js"],
-      "output":     "release/REPOSITORY_NAME.min.n.js"
+      "output":     "release/REPOSITORY_NAME.n.min.js"
     }
   },
   "dependencies": {},
@@ -111,15 +111,15 @@ webmodule.browser, worker, node はビルドターゲットの指定です。
     "labels":  ["@dev", "@xbrowser"],         // ビルド対象のファイル内で使用している @label を列挙します
     "browser": {                              // モジュールがブラウザ上で動作する場合はこのプロパティが必要です
       "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
-      "output": "release/MyExample.min.b.js", // ビルド結果の出力先を指定します
+      "output": "release/MyExample.b.min.js", // ビルド結果の出力先を指定します
     },
     "worker": {                               // モジュールがWebWorkers上で動作する場合はこのプロパティが必要です
       "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
-      "output": "release/MyExample.min.w.js", // ビルド結果の出力先を指定します
+      "output": "release/MyExample.w.min.js", // ビルド結果の出力先を指定します
     },
     "node": {                                 // モジュールがNode.js上で動作する場合はこのプロパティが必要です
       "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
-      "output": "release/MyExample.min.n.js", // ビルド結果の出力先を指定します
+      "output": "release/MyExample.n.min.js", // ビルド結果の出力先を指定します
     }
   },
   "dependencies": {                           // このモジュールが必要とする(依存している)外部モジュールを指定します
@@ -144,4 +144,5 @@ webmodule.browser, worker, node はビルドターゲットの指定です。
 ## 依存する外部モジュールを dependencies と devDependencies に追加する
 
 dependencies と devDependencies にモジュールを列挙しておくと、`npm run sync` コマンドや `npm update` コマンド実行時に、npm パッケージのダウンロードとインストールが行われます。
+
 
