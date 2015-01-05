@@ -30,7 +30,7 @@ CommonJS や AMD も含めて、3〜5年後には不要となっている状況�
 | [ES6::modules][]            | `module ...`<br />`export ...`<br />`import ...` |
 | [WebModule idiom][]         | `(function(global) {`<br />    ...<br />`})((this ││ 0).self ││ global)` |
 
-WebModule コードパターンは、既に [Task.js](https://github.com/uupaa/Task.js) や  [uupaa が公開しているモジュール](https://github.com/uupaa?tab=repositories)で採用されています。
+WebModule コードパターンは、既に [Codec.js](https://github.com/uupaa/Codec.js) や  [uupaa が公開しているモジュール](https://github.com/uupaa?tab=repositories)で採用されています。
 
 
 ## 様々なプラットフォームで動作するようにモジュール化する
@@ -243,12 +243,16 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     - _runOnNode が true なら Node.js 上で動作しています
     - _runOnWorker が true なら WebWorkers 上で動作しています
     - _runOnBrowser が true なら Browser の Main Thread( UI Thread )上で動作しています
+    - _runOnNodeWebKit が true なら node-webkit 上で動作しています
+    - `console.log({ nw: _runOnNodeWebKit, node: _runOnNode, thread: _runOnWorker, browser: _runOnBrowser })` で動作環境を確認できます。
 
     ```js
     // --- define / local variables ----------------------------
-    //var _runOnNode = "process" in global;
-    //var _runOnWorker = "WorkerLocation" in global;
-    //var _runOnBrowser = "document" in global;
+    // var _isNodeOrNodeWebKit = !!global.global;
+    // var _runOnNodeWebKit =  _isNodeOrNodeWebKit && /native/.test(setTimeout);
+    // var _runOnNode       =  _isNodeOrNodeWebKit && !/native/.test(setTimeout);
+    // var _runOnWorker     = !_isNodeOrNodeWebKit && "WorkerLocation" in global;
+    // var _runOnBrowser    = !_isNodeOrNodeWebKit && "document" in global;
     ```
 
 1. プラットフォームごとの処理を必要に応じて追加します
@@ -268,6 +272,8 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
             console.log("Hello " + name + " in WebWorkers");
         } else if (_runOnBrowser) {
             console.log("Hello " + name + " in Browser");
+        } else if (_runOnNodeWebKit) {
+            console.log("Hello " + name + " in node-webkit");
         }
     }
     ```
@@ -288,7 +294,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     MyClass["prototype"]["method"] = MyClass_method;
     ```
 
-1. Node.js 用のエクスポート処理を export ブロックに追加します
+1. Node.js, node-webkit 用の Common.JS 式のエクスポート処理を export ブロックに追加します
 
     ```js
     // --- exports ---------------------------------------------
@@ -318,9 +324,11 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
-//var _runOnNode = "process" in global;
-//var _runOnWorker = "WorkerLocation" in global;
-//var _runOnBrowser = "document" in global;
+// var _isNodeOrNodeWebKit = !!global.global;
+// var _runOnNodeWebKit =  _isNodeOrNodeWebKit && /native/.test(setTimeout);
+// var _runOnNode       =  _isNodeOrNodeWebKit && !/native/.test(setTimeout);
+// var _runOnWorker     = !_isNodeOrNodeWebKit && "WorkerLocation" in global;
+// var _runOnBrowser    = !_isNodeOrNodeWebKit && "document" in global;
 
 // --- class / interfaces ----------------------------------
 function MyClass() {
@@ -346,6 +354,8 @@ function MyClass_method(name) { // @arg String
         console.log("Hello " + name + " in WebWorkers");
     } else if (_runOnBrowser) {
         console.log("Hello " + name + " in Browser");
+    } else if (_runOnNodeWebKit) {
+        console.log("Hello " + name + " in node-webkit");
     }
 }
 
@@ -375,4 +385,3 @@ global["MyClass" in global ? "MyClass_" : "MyClass"] = MyClass;
 [Closure Compiler]: https://code.google.com/p/closure-compiler/
 [Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
 [Help.js]: https://github.com/uupaa/Help.js/wiki/Help
-
