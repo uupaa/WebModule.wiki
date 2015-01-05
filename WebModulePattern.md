@@ -244,7 +244,6 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     - _runOnWorker が true なら WebWorkers 上で動作しています
     - _runOnBrowser が true なら Browser の Main Thread( UI Thread )上で動作しています
     - _runOnNodeWebKit が true なら node-webkit 上で動作しています
-    - `console.log({ nw: _runOnNodeWebKit, node: _runOnNode, thread: _runOnWorker, browser: _runOnBrowser })` で動作環境を確認できます。
 
     ```js
     // --- define / local variables ----------------------------
@@ -253,6 +252,9 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     // var _runOnNode       =  _isNodeOrNodeWebKit && !/native/.test(setTimeout);
     // var _runOnWorker     = !_isNodeOrNodeWebKit && "WorkerLocation" in global;
     // var _runOnBrowser    = !_isNodeOrNodeWebKit && "document" in global;
+
+    // 動作環境確認用
+    // console.log({ nw: _runOnNodeWebKit, node: _runOnNode, worker: _runOnWorker, browser: _runOnBrowser });
     ```
 
 1. プラットフォームごとの処理を必要に応じて追加します
