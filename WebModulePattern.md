@@ -35,7 +35,7 @@ WebModule コードパターンは、既に [Codec.js](https://github.com/uupaa/
 
 ## 様々なプラットフォームで動作するようにモジュール化する
 
-Browser でしか動作しない JavaScript ソースコードを Node.js や WebWorkers でも動作するように WebModulePattern で記述しなおしてみましょう。
+Browser でしか動作しない JavaScript ソースコードを Node.js や WebWorkers, そして node-webkit でも動作するように WebModulePattern で記述しなおしてみましょう。
 
 ### ES3スタイルで書かれたレガシーなコード
 
