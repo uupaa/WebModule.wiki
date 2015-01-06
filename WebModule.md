@@ -10,7 +10,7 @@ WebModule は、
 - 品質が数値化され
 - 良質のドキュメントがある
 
-そんな部品群を量産するための開発フローと関連ツールを提供します。
+そんな部品群を量産するための、新しいフォーマット(開発フロー, 関連ツール)を提供します。
 
 まずは、WebModule の[スライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、[概要](./Overview) をご覧ください。
 
