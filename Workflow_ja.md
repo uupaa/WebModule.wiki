@@ -11,6 +11,7 @@
     - Java runtime (Closure compiler の動作に必要です)
     - Google Chrome Browser
     - iOS Simulator (Xcode にバンドルされています)
+    - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
 
 1. インストール手順:
     - [Homebrew](http://brew.sh/) と [Node.js](http://nodejs.org/) をインストールします
