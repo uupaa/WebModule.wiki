@@ -80,7 +80,7 @@ return new Test("Foo", {
         node:       true,
         nw:         true, // この行が存在しないか、false になっていませんか?
         button:     true,
-        both:       true, // test the primary module and secondary module
+        both:       true,
     }).add([
         testFoo_value,
         testFoo_isNumber,
