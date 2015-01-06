@@ -19,7 +19,8 @@ $ nw test
 
 ## Migration
 
-node-webkit のテストが実行されない場合は、以下を順番に試してみてください。
+node-webkit のテストが実行されない場合や、WebModule Version 0.1.x, 0.2.x をベースに作成したモジュールは Version 0.3.0 のフォーマットに合わせてところどころを修正する必要があります。  
+以下を順番に試してみてください。
 
 1. ~/workspace/WebModule が存在するか確認してください
 1. `npm run sync` コマンドを実行してください
