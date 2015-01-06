@@ -39,7 +39,7 @@ Browser でしか動作しない JavaScript ソースコードを Node.js や We
 
 ### ES3スタイルで書かれたレガシーなコード
 
-以下は、ES3当時の古いスタイルで書かれた MyClass.js です。  
+以下は ES3当時の古いスタイルで書かれた MyClass.js です。  
 MyClass をグローバル空間にエクスポートします。
 
 ```js
@@ -67,7 +67,7 @@ new MyClass().method("JavaScriptModule"); // "Hello JavaScriptModule"
 
 ## ES3スタイルな古いコードを最新のスタイルにリライト
 
-残念ながら、このような古いスタイルのコードはブラウザ以外の環境では動作しません。  
+残念ながらこのような古いスタイルのコードは、ブラウザ以外の環境では動作しません。  
 頑張って全ての行を書き直す必要があります。
 
 ES3スタイルなコードを、以下のように Node.js や WebWorkers でも使えるようにモジュール化していきましょう。
@@ -84,7 +84,7 @@ var MyClass = require("./MyClass.js");
 new MyClass().method("JavaScriptModule"); // "Hello JavaScriptModule"
 ```
 
-ES3スタイルな MyClass.js に施す変更は、以下の通りです。
+ES3スタイルな MyClass.js に施す変更は以下の通りです。
 
 1. 先頭部分に `"use strict"` を追加します
 
@@ -94,8 +94,8 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     ```
 
 1. undefined を除去します
-    - strict mode では undefined が上書きされる心配はすでにありません
-    - 引数を少なく渡す事で undefined を作成するアドホックなコードは既に不要です。strict mode と併用すると「この人の書いたコード大丈夫なのか...?」と疑われる可能性が高まります。全力で回避しましょう
+    - ES5 strict mode では undefined は上書きできません
+    - 引数を1つ少なく渡す事で undefined を作成するアドホックなコードはカビが生えた古いやり方です。strict mode と併用すると「この人の書いたコードは大丈夫なのか...?」と疑われる可能性が高まります。全力で削りましょう
 
     ```js
     (function(win) {
@@ -128,7 +128,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     ```
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
-    - コードの末尾を [WebModule idiom][] ( (this || 0).self || global )の形に書き換えると、モジュールの内側から global オブジェクトにアクセス可能になりモジュールのエクスポートが簡単になります。
+    - コードの末尾を [WebModule idiom][] ( (this || 0).self || global )の形に書き換えると、モジュールの内側から global オブジェクトにアクセス可能になり、モジュールのエクスポートが簡単になります。
 
     ```js
     // before
@@ -252,9 +252,6 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
     // var _runOnNode       =  _isNodeOrNodeWebKit && !/native/.test(setTimeout);
     // var _runOnWorker     = !_isNodeOrNodeWebKit && "WorkerLocation" in global;
     // var _runOnBrowser    = !_isNodeOrNodeWebKit && "document" in global;
-
-    // 動作環境確認用
-    // console.log({ nw: _runOnNodeWebKit, node: _runOnNode, worker: _runOnWorker, browser: _runOnBrowser });
     ```
 
 1. プラットフォームごとの処理を必要に応じて追加します
@@ -267,21 +264,13 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
         $valid($type(name, "String"), MyClass_method, "name");
     //}@dev
 
-        // ここは必要に応じて
-        if (_runOnNode) {
-            console.log("Hello " + name + " in Node.js");
-        } else if (_runOnWorker) {
-            console.log("Hello " + name + " in WebWorkers");
-        } else if (_runOnBrowser) {
-            console.log("Hello " + name + " in Browser");
-        } else if (_runOnNodeWebKit) {
-            console.log("Hello " + name + " in node-webkit");
-        }
+        // 動作環境確認用(ここはお好みで)
+        console.log({ nw: _runOnNodeWebKit, node: _runOnNode, worker: _runOnWorker, browser: _runOnBrowser });
     }
     ```
 
-1. Minifier にリネームされたくない識別子やプロパティを、`object.method` のドットシンタックスから `object["method"]` 形式でアクセスするように書き換えます
-    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するために、この作業が必要です
+1. Minifier にリネームされたくない識別子やプロパティを `object.method` のドットシンタックスから `object["method"]` 形式でアクセスするように書き換えます
+    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するためには、この作業が必要です
     - モジュールの外部から参照する名前はガードする必要があります
 
     ```js
@@ -349,16 +338,8 @@ function MyClass_method(name) { // @arg String
     $valid($type(name, "String"), MyClass_method, "name");
 //}@dev
 
-    // ここは必要に応じて
-    if (_runOnNode) {
-        console.log("Hello " + name + " in Node.js");
-    } else if (_runOnWorker) {
-        console.log("Hello " + name + " in WebWorkers");
-    } else if (_runOnBrowser) {
-        console.log("Hello " + name + " in Browser");
-    } else if (_runOnNodeWebKit) {
-        console.log("Hello " + name + " in node-webkit");
-    }
+    // 動作環境確認用(ここはお好みで)
+    console.log({ nw: _runOnNodeWebKit, node: _runOnNode, worker: _runOnWorker, browser: _runOnBrowser });
 }
 
 // --- validate / assertions -------------------------------
