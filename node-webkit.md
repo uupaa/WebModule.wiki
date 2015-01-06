@@ -17,5 +17,73 @@ $ cd ~/workspace/MyExample.js
 $ nw test
 ```
 
+## テストが実行されない場合は
 
+以下を順番に試してみてください
 
+1. ~/workspace/WebModule が存在するか確認してください
+1. `npm run sync` コマンドを実行してください
+    - 何も起きない場合は、`node ../WebModule/run/sync.js` を実行し、再度 `npm run sync` コマンドを実行してください。sync コマンドにより package.json の内容が最新のフォーマットに更新されます
+2. `npm run setup` コマンドを実行してください(上書きしますか? の選択肢には全て n を選んでください)。不足しているファイルが補完されます
+3. package.json をエディタで開き、webmodule.nw の項目が無ければ追加してください。
+    - package.json を更新した場合は、`npm run sync` を実行してください
+
+    ```json
+  "webmodule": {
+    "develop": false,
+    "label": ["@dev"],
+    "browser": {
+      "source": ["lib/Foo.js"],
+      "output": "release/Foo.b.min.js"
+    },
+    "worker": {
+      "source": ["lib/Foo.js"],
+      "output": "release/Foo.w.min.js"
+    },
+    "node": {
+      "source": ["lib/Foo.js"],
+      "output": "release/Foo.n.min.js"
+    },
+    "nw": {
+      "source": ["lib/Foo.js"],
+      "output": "release/Foo.nw.min.js"
+    }
+  },
+    ```
+
+4. lib/{{モジュール名}}.js をエディタで開き、exports ブロックが以下のようになっているか確認してください(ここでは Foo.js を例に説明しています)
+
+    ```js
+    // --- exports ---------------------------------------------
+    if (typeof module !== "undefined") { // ここが違っていませんか?
+        module["exports"] = Foo;
+    }
+    global["Foo" in global ? "Foo_" : "Foo"] = Foo;
+    ```
+
+5. test/testcase.js をエディタで開き、先頭部分が以下のようになっているか確認してください(ここでは Foo.js を例に説明しています)
+
+    ```js
+var ModuleTestFoo = (function(global) {
+
+// このコードブロックが違っていませんか?
+var _isNodeOrNodeWebKit = !!global.global;
+var _runOnNodeWebKit =  _isNodeOrNodeWebKit && /native/.test(setTimeout);
+var _runOnNode       =  _isNodeOrNodeWebKit && !/native/.test(setTimeout);
+var _runOnWorker     = !_isNodeOrNodeWebKit && "WorkerLocation" in global;
+var _runOnBrowser    = !_isNodeOrNodeWebKit && "document" in global;
+
+return new Test("Foo", {
+        disable:    false,
+        browser:    true,
+        worker:     true,
+        node:       true,
+        nw:         true, // この行が存在しないか、false になっていませんか?
+        button:     true,
+        both:       true, // test the primary module and secondary module
+    }).add([
+        testFoo_value,
+        testFoo_isNumber,
+        testFoo_isInteger,
+    ]).run().clone();
+    ```
