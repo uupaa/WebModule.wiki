@@ -10,7 +10,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
     - Mac OS X 10.9.5 以上
     - [Homebrew](http://brew.sh/)
     - [Node.js](http://nodejs.org/) の最新版
-    - Java runtime (Closure compiler の動作に必要です)
+    - [Java runtime](https://java.com/ja/download/mac_download.jsp?locale=ja) (Closure compiler の動作に必要です)
     - Google Chrome Browser
     - iOS Simulator (Xcode にバンドルされています)
     - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
@@ -39,7 +39,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
 
     - 必要な npm パッケージをインストールします。  
       `npm run build` でエラーが出る場合は https://github.com/uupaa/Compile.js/wiki/CompileError を参照してください。
-    - Exception in thread "main" java.lang.UnsupportedClassVersionError: com/google/javascript/jscomp/CommandLineRunner : Unsupported major.minor version 51.0 といったバージョンの不一致によるビルドの内部エラーが発生した場合は Java runtime が古いのが原因です。最新にしてください。
+    - Exception in thread "main" java.lang.UnsupportedClassVersionError: com/google/javascript/jscomp/CommandLineRunner : Unsupported major.minor version 51.0 といったバージョンの不一致によるビルドの内部エラーが発生した場合は Java runtime が古いのが原因です。[ランタイムを更新しJAVA_HOMEを設定して](http://qiita.com/ringo/items/db58b34dc02a941b297f)ください。
 
     ```sh
     $ npm install -g plato
