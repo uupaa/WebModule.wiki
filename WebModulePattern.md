@@ -300,7 +300,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
     ```js
     // --- exports ---------------------------------------------
-    if ("process" in global) {
+    if (global["module"]) {
         module["exports"] = MyClass;
     }
     ```
@@ -310,7 +310,7 @@ ES3スタイルな MyClass.js に施す変更は、以下の通りです。
 
     ```js
     // --- exports ---------------------------------------------
-    if ("process" in global) {
+    if (global["module"]) {
         module["exports"] = MyClass;
     }
     global["MyClass" in global ? "MyClass_" : "MyClass"] = MyClass;
@@ -371,7 +371,7 @@ function $type(obj, type) { return global["Valid"] ? global["Valid"].type(obj, t
 //}@dev
 
 // --- exports ---------------------------------------------
-if ("process" in global) {
+if (global["module"]) {
     module["exports"] = MyClass;
 }
 global["MyClass" in global ? "MyClass_" : "MyClass"] = MyClass;
