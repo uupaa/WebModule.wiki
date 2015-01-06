@@ -1,5 +1,7 @@
 このエントリでは、[WebModule][] を使ったモジュール開発のワークフローについて説明します。 ( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )
 
+WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成してしまっている場合は、Version 0.3.0 以降のフォーマットに合わせる必要があります。[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
+
 ## WebModule を使ったモジュール開発のワークフローについて
 
 例として ~/workflow ディレクトリに GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを作成する流れを説明します。
