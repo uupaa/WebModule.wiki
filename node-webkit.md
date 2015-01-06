@@ -89,4 +89,4 @@ return new Test("Foo", {
     ]).run().clone();
     ```
 
-以上を確認し、それでもよくわからない場合は twitter で @uupaa まで相談してください。
+上記を試してもだめな場合は twitter で @uupaa まで相談してください。
