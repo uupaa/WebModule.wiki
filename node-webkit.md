@@ -1,6 +1,6 @@
 WebModule は version 0.3.0 から node-webkit もサポートしています。
 
-## インストール   
+## install node-webkit   
 
 [node-webkit](https://github.com/rogerwang/node-webkit#downloads) の Mac OS 64bit版をダウンロードし適当なディレクトリに展開します(ここでは例として ~/workspace 以下に node-webkit という名前で展開します)。
 
@@ -17,9 +17,9 @@ $ cd ~/workspace/MyExample.js
 $ nw test
 ```
 
-## テストが実行されない場合は
+## Migration
 
-以下を順番に試してみてください
+node-webkit のテストが実行されない場合は、以下を順番に試してみてください。
 
 1. ~/workspace/WebModule が存在するか確認してください
 1. `npm run sync` コマンドを実行してください
@@ -87,3 +87,5 @@ return new Test("Foo", {
         testFoo_isInteger,
     ]).run().clone();
     ```
+
+以上を確認し、それでもよくわからない場合は twitter で @uupaa まで相談してください。
