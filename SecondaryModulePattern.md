@@ -26,8 +26,8 @@ global["MyWebModule"] が定義済みの場合に global["MyWebModule_"] を定�
     ```
 
 2. Minifyしていないコードと、Minify後のコードの名前空間を意図的に分けることで、一度のテストで両方のモジュールをテストできます
-    - `[C]` 名前空間 global["MyWebModule"] にモジュールがロードされます
-    - `[D]` 名前空間 global["MyWebModule_"] にモジュールがロードされます
+    - `[C]` 名前空間 global["MyWebModule"] に Minify前のモジュールがロードされます
+    - `[D]` 名前空間 global["MyWebModule_"] に Minify後のモジュールがロードされます
     ```
     <script src="lib/MyWebModule.js">  // [C]
     <script src="release/MyWebModule.min.js">  // [D]
