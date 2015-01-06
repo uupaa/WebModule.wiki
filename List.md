@@ -4,39 +4,38 @@
 
 | WebModule                     | [Target][]    | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
-| [Base64.js][]                 | BWN--         | Base64 function                                 |
+| [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
+| [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
+| [Easing.js][]                 | BWNK          | Easing functions                                |
+| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
+| [PageVisibilityEvent.js][]    | B---          | Page Visibility Event                           |
+| [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
+| [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
+| [Thread.js][]                 | BW--          | Thread, ThreadPool, WebWorker, MessageChannel   |
+
+
+<!--
+| WebModule                     | [Target][]    | Function                                        |
+|-------------------------------|---------------|-------------------------------------------------|
 | [ChromeTrigger.js][]          | B----         | Chrome for Android でページを開き直す           |
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
-| [Clock.js][]                  | BWN--         | Master Clock / Base Clock                       |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
-| [Doubler.js][]                | BWN--         | バイナリデータを2倍圧縮(SQLite用)               |
-| [Easing.js][]                 | BWN--         | Easing functions                                |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
-| [HMAC.js][]                   | BWN--         | HMAC_MD5, HMAC_SHA1                             |
 | [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
-| [MessagePack.js][]            | BWN--         | MessagePack TypedArray version                  |
-| [MD5.js][]                    | BWN--         | MD5                                             |
-| [PageVisibilityEvent.js][]    | B----         | Page Visibility Event                           |
 | [ParticleBench.js][]          | B----         | FPSの測定と、負荷試験用                         |
 | [Random.js][]                 | BWN--         | 再現性のある乱数生成器                          |
 | [Ruby.js][]                   | BWN--         | Array, String, Number のユティリティ機能        |
-| [SHA1.js][]                   | BWN--         | SHA1                                            |
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
 | [Sort.js][]                   | BWN--         | Natソート, ランダムソート                       |
-| [Spec.js][]                   | BWN--         | スペック                                        |
-| [Task.js][]                   | BWN--         | 同期/非同期,並列/直列,待ち合わせ                |
-| [Thread.js][]                 | BW---         | Thread, ThreadPool, WebWorker, MessageChannel   |
-| [UTF8.js][]                   | BWN--         | UTF16とUTF8の相互変換                           |
-| [WebModule][]                 | BWN--         | WebModule のひな形を生成                        |
-| [WMAdler32.js][]              | BWN--         | Adler32 function                                |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
 | [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
 | [WMURL.js][]                  | BWN--         | URL parse and build                             |
+ -->
 
 ## Target
 
@@ -44,17 +43,22 @@ WebModule は様々な環境で動作します。
 
 | Target  |                                             |
 |---------|---------------------------------------------|
-| B----   | `lib/Module.js` を持ち、<br /> Browser (UI Thread) から利用可能です          |
-| -W---   | `lib/Module.js` を持ち、<br /> WebWorkers (Worker Thread) から利用可能です   |
-| --N--   | `lib/Module.js` を持ち、<br /> Node.js から利用可能です                      |
-| ---C-   | `index.js` や `bin/Module.js` を持ち、<br />コマンドラインから利用可能です |
-| ----T   | ツールチェーンとしての機能を持ちます              |
+| B---    | Browser (UI Thread) で動作します             |
+| -W--    | WebWorkers (Worker Thread) で動作します      |
+| --N-    | Node.js で動作します                         |
+| ---K    | node-webkit で動作します                     |
 
-## User made WebModules
+[Clock.js]: https://github.com/uupaa/Clock.js/wiki/
+[Codec.js]: https://github.com/uupaa/Codec.js/wiki/
+[Easgin.js]: https://github.com/uupaa/Easgin.js/wiki/
+[Hash.js]: https://github.com/uupaa/Hash.js/wiki/
+[PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+[Spec.js]: https://github.com/uupaa/Spec.js/wiki/
+[Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
-有志が作成した WebModule 一覧ページへのリンクです
 
-- まだありません
+
+
 
 
 [Target]: #Target
@@ -108,7 +112,8 @@ WebModule は様々な環境で動作します。
 [WMEvent.js]: https://github.com/uupaa/WMEvent.js/wiki/WMEvent
 [WMMimeType.js]: https://github.com/uupaa/WMMimeType.js/wiki/WMMimeType
 [WMURL.js]: https://github.com/uupaa/WMURL.js/wiki/WMURL
-[Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+
+
 
 
 
