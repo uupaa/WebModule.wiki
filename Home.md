@@ -1,2 +1,1 @@
-- [WebModule](./WebModule)
-- [WebModule list](./List)
+WebModule は品質が保証された部品を組み合わせ、チーム開発を有利に進めるためのフォーマットです。
