@@ -2,7 +2,7 @@
 
 WebModule は、
 
-- JavaScript で書かれており
+- JavaScript や AltJS で書かれており
 - Mobile Web Application 向けに最適化された
 - シンプルで
 - テストがあり
