@@ -39,6 +39,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
 
     - 必要な npm パッケージをインストールします。  
       `npm run build` でエラーが出る場合は https://github.com/uupaa/Compile.js/wiki/CompileError を参照してください。
+    - Exception in thread "main" java.lang.UnsupportedClassVersionError: com/google/javascript/jscomp/CommandLineRunner : Unsupported major.minor version 51.0 といったバージョンの不一致によるビルドの内部エラーが発生した場合は Java runtime が古いのが原因です。最新にしてください。
 
     ```sh
     $ npm install -g plato
