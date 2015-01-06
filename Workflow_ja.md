@@ -26,7 +26,7 @@
     > 2.0.2
     ```
 
-    - npm の検索パス(NODE_PATH)を シェルのリソースファイル(.zshrcなど)に追加します
+    - npm の検索パス(NODE_PATH)を シェルの設定ファイル(.zshrcなど)に追加します
 
     ```sh
     $ echo 'export NODE_PATH="/usr/local/lib/node_modules"' >> ${HOME}/.zshrc
