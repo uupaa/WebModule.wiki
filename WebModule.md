@@ -12,7 +12,7 @@ WebModule は、
 
 そんな部品群を量産するための、新しいフォーマット(開発フロー, 関連ツール)を提供します。
 
-まずは、WebModule の[スライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と、[概要](./Overview) をご覧ください。
+まずは、WebModule の [スライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と [概要](./Overview) をご覧ください。
 
 WebModule をベースとしたモジュールを開発する具体的な流れについては [Workflow](./Workflow)([日本語](./Workflow_ja)) を、
 考え方については [Zen](./Zen) を、
