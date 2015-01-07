@@ -51,10 +51,11 @@ WebModule は様々な環境で動作します。
 [Target]: #Target
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
 [Codec.js]: https://github.com/uupaa/Codec.js/wiki/
-[Easgin.js]: https://github.com/uupaa/Easgin.js/wiki/
+[Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
+[Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
 
