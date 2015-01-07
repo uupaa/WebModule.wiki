@@ -85,13 +85,13 @@ WebModule を git pull などで更新した後に npm run setup コマンドを
 
 ## npm run min
 
-`npm run min` コマンドは、デバッグ用のビルドを行います。 `lib/*.js` をビルドし、`release/*.min.js` を生成します。
+`npm run min` コマンドはデバッグ用のビルドを行います。 `lib/*.js` をビルドし、`release/*.min.js` を生成します。
 
-このコマンドが生成する `*.min.js` には依存関係にあるモジュールのソースは同梱されていません。
+生成する `*.min.js` には node_modules 以下の依存モジュールのコードは同梱されていません。
 
 ## npm run build
 
-`npm run build` コマンドは、リリース用のビルドを行います。 `lib/*.js` と依存関係にある node_modules 以下の `lib/*.js` を取り込んだ形でリリースビルドを行います。
+`npm run build` コマンドはリリース用のビルドを行います。 `lib/*.js` と依存関係にある node_modules 以下の `lib/*.js` を取り込んだ形でビルドを行います。
 
 
 ## npm run watch
