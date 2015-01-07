@@ -121,7 +121,7 @@
 1. MyExample.js リポジトリを GitHub に作成します:
     - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/) を参考にしてください
         - (1) ユーザアカウントを選択します
-        - (2) WebModule 名を入力します。 [命名規則](./ModuleNaming)を参考にしてください
+        - (2) WebModule 名を入力します。 [命名規則](./ModuleName)を参考にしてください
         - (3) Description を入力します(省略可能です)
         - (4) Initialize this repository with a README をチェックし、ライセンスを選択します。お勧めは MIT ライセンスです
         - (5) ボタンをクリックしてリポジトリを作成します
