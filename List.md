@@ -1,8 +1,24 @@
-現在提供している WebModule の一覧です。
+## サポートしている動作環境について
 
-この表にない WebModule は、 `$ npm search webmodule` で検索することができます。
+WebModule は様々な環境で動作する事になっていますが、Browser や Node.js に特化した実装されている場合や、環境特有の機能を使っている場合はその限りではありません。
 
-| WebModule                     | [Target][]    | Function                                        |
+以下は、各モジュールがサポートしている動作環境についての説明です。
+
+| Support |                                             |
+|---------|---------------------------------------------|
+| B---    | Browser (UI Thread) で動作します            |
+| -W--    | WebWorkers (Worker Thread) で動作します     |
+| --N-    | Node.js で動作します                        |
+| ---K    | node-webkit で動作します                    |
+
+
+## 利用可能な Module について
+
+以下は、現在提供している WebModule フォーマットで作成した モジュールの一覧です。
+
+この表にない WebModule は `$ npm search webmodule` で検索することができます。
+
+| WebModule based modules       | Support       | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
@@ -37,18 +53,6 @@
 | [WMURL.js][]                  | BWN--         | URL parse and build                             |
  -->
 
-## Target
-
-WebModule は様々な環境で動作します。
-
-| Target  |                                             |
-|---------|---------------------------------------------|
-| B---    | Browser (UI Thread) で動作します             |
-| -W--    | WebWorkers (Worker Thread) で動作します      |
-| --N-    | Node.js で動作します                         |
-| ---K    | node-webkit で動作します                     |
-
-[Target]: #Target
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
 [Codec.js]: https://github.com/uupaa/Codec.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
@@ -57,6 +61,7 @@ WebModule は様々な環境で動作します。
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+
 
 
 
