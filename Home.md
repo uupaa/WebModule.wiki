@@ -1,5 +1,7 @@
-WebModule は巨大建造物を安全に建築する方法を示すフォーマット(工法)です。  
-WebModule を使えば[九龍城](https://www.google.co.jp/search?q=%E4%B9%9D%E9%BE%8D%E5%9F%8E&safe=off&es_sm=91&source=lnms&tbm=isch&sa=X&ei=XMerVKfYG4ezmwX73YDICQ&ved=0CAgQ_AUoAQ&biw=1136&bih=737)のような事にはなりません。JavaScript を使ってバベルの塔だって建てられるかもしれませんよ!
+[WebModule](./WebModule) はメガストラクチャーを安全に建築する方法を示唆するフォーマット・工法です。  
+WebModule を取り入れれば[九龍城](https://www.google.co.jp/search?q=%E4%B9%9D%E9%BE%8D%E5%9F%8E&safe=off&es_sm=91&source=lnms&tbm=isch&sa=X&ei=XMerVKfYG4ezmwX73YDICQ&ved=0CAgQ_AUoAQ&biw=1136&bih=737)のような事にはなりません。
 
-興味が湧いてきた方は、ぜひ [WebModule が提供するもの](./WebModule) をご覧ください。
+WebModule のフォーマットで書かれた部品は、コードの品質が評価され、何重にもテストが行われ、
+ドキュメントを記述する事を義務付けられています。
 
+ぜひ貴方のプロジェクトにも取り入れてみてください!
