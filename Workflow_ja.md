@@ -1,51 +1,39 @@
-このエントリでは、[WebModule][] を使ったモジュール開発のワークフローについて説明します。 ( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )
+このエントリでは、[WebModule][] version 0.3.x 以上におけるモジュール開発のワークフローについて説明します。 ( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )
 
-WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成してしまっている場合は、Version 0.3.0 以降のフォーマットに合わせる必要があります。[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
+WebModule version 0.3.x 未満のフォーマットでモジュールを作成している場合は更新が必要です。[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
 
 ## WebModule を使ったモジュール開発のワークフローについて
 
-例として ~/workflow ディレクトリに GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを作成する流れを説明します。
+ここでは、例として ~/workflow ディレクトリ以下に GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを肉付けし、テストし、公開(npm publish)するまでの流れについて説明します。
+
+~/workflow のディレクトリ構成は最終的に以下のようになります。
+
+```
+~/workflow
+    ├── MyExample.js
+    ├── node-webkit
+    └── WebModule
+```
+
+問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) を参考にしてください。
+
 
 1. WebModule が必要とするソフトウェアについて:
     - Mac OS X 10.9.5 以上
     - [Homebrew](http://brew.sh/)
     - [Node.js](http://nodejs.org/) の最新版
-    - [Java runtime](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) (Closure compiler の動作に必要です)
-    - Google Chrome Browser
-    - iOS Simulator (Xcode にバンドルされています)
+    - [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
+    - [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
+    - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
     - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
+    - 外部npmモジュール([Plato][], [JSHint][], uupaa.compile.js) の最新版
 
-1. インストール手順:
-    - [Homebrew](http://brew.sh/) と [Node.js](http://nodejs.org/) をインストールします
-
-    ```sh
-    $ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
-    $ brew -v
-    > Homebrew 0.9.5
-
-    $ brew install node
-    $ npm -v
-    > 2.0.2
-    ```
-
-    - npm の検索パス(NODE_PATH)を シェルの設定ファイル(.zshrcなど)に追加します
-
-    ```sh
-    $ echo 'export NODE_PATH="/usr/local/lib/node_modules"' >> ${HOME}/.zshrc
-    $ source ${HOME}/.zshrc
-    $ env | grep NODE_PATH
-    > NODE_PATH=/usr/local/lib/node_modules
-    ```
-
-    - 必要な npm パッケージをインストールします。  
-      `npm run build` でエラーが出る場合は https://github.com/uupaa/Compile.js/wiki/CompileError を参照してください。
-    - Exception in thread "main" java.lang.UnsupportedClassVersionError: com/google/javascript/jscomp/CommandLineRunner : Unsupported major.minor version 51.0 といったバージョンの不一致によるビルドの内部エラーが発生した場合は Java runtime が古いのが原因です。[ランタイムを更新しJAVA_HOMEを設定して](https://gist.github.com/uupaa/3ed43446272fa524fb0b)ください。
-
-    ```sh
-    $ npm install -g plato
-    $ npm install -g jshint
-    $ npm install -g uupaa.compile.js
-    ```
+1. インストールと設定:
+    - JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
+    - Homebrew を[インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)してください
+    - Node.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
+    - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
+    - 必要に応じて node-webkit を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
 
 1. WebModule を ~/workspace にクローンします:
 
@@ -58,7 +46,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
 1. MyExample.js リポジトリを GitHub に作成します:
     - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/) を参考にしてください
         - (1) ユーザアカウントを選択します
-        - (2) WebModule 名を入力します
+        - (2) WebModule 名を入力します。 [命名規則](./ModuleNaming)を参考にしてください
         - (3) Description を入力します(省略可能です)
         - (4) Initialize this repository with a README をチェックし、ライセンスを選択します。お勧めは MIT ライセンスです
         - (5) ボタンをクリックしてリポジトリを作成します
@@ -90,7 +78,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
     - クローン後に、MyExample.js ディレクトリに移動してください
 
     ```sh
-    > ~/workspace
+    > cd ~/workspace
 
     $ git clone git@github.com:YOUR-ACCOUNT/MyExample.js.git
     $ cd MyExample.js
@@ -99,8 +87,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
 1. WebModule をセットアップします:
 
     ```sh
-    $ pwd
-    > ~/workspace/MyExample.js
+    $ cd ~/workspace/MyExample.js
 
     $ node ../WebModule/run/setup
     >   - repositoryFullName: MyExample.js
@@ -117,6 +104,9 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
     >   clone:     ~/workspace/MyExample.js/index.js
     >   clone:     ~/workspace/MyExample.js/lib/MyExample.js
     >   clone:     ~/workspace/MyExample.js/test/testcase.js
+    >   clone:     ~/workspace/MyExample.js/test/template/
+    >                                       :
+    >                                       :
     >   clone:     ~/workspace/MyExample.js/package.json
     >   exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
     >   overwrite: ~/workspace/MyExample.js/README.md
@@ -129,16 +119,22 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
     >   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
     ```
 
-1. WebModule/MODULE_package.json と MyExample.js/package.json を同期させます:
+1. num run sync コマンドを実行します
+    - package.json のフォーマットのチェックとアップグレードが行われます
+    - npm update が行われます
+    - WebModule/MODULE_package.json と MyExample.js/package.json の同期が行われます
+    - DEPRECATED なコードのチェックが行われます
+    - package.json を手動で更新した場合は、その都度 `$ npm run sync` を実行してください
 
     ```sh
     $ npm run sync
     ```
 
-1. 必要な外部モジュールがある場合は、[package.json](./package.json) に追加します:
-    - `$npm run build` のコンパイル対象とする WebModule は dependencies 追加します
-    - テストで必要となるモジュールは devDependencies に追加します
-    - package.json を変更した場合は、`$ npm update; npm run page` コマンドを実行し、変更内容を適用してください
+
+1. MyExample.js が必要とする外部モジュールがある場合は、[package.json](./package.json) の dependencies や devDependencies に追加します:
+    - `$npm run build` のコンパイル対象とする WebModule は dependencies に追加します
+    - 動作テストで利用するが、コンパイルする必要がないモジュールは devDependencies に追加します
+    - package.json 変更後は `$ npm run sync` コマンドを実行し、変更内容を適用してください
 
 1. Edit tags
     - package.json の keywords に検索用のタグを追加できます
@@ -158,7 +154,7 @@ WebModule Version 0.1.x や 0.2.x をベースにモジュールを既に作成�
 ~/workspace/MyExample.js 以下のディレクトリ構成です
 
 ```sh
-$ pwd
+$ cd
 > ~/workspace/MyExample.js
 
 $ tree
@@ -172,14 +168,25 @@ $ tree
     ├── release/                 <- npm run min や npm run build コマンドで生成したファイルを格納するディレクトリです
     │  ├── MyExample.b.min.js    <- browser用にMinify したコードです
     │  ├── MyExample.w.min.js    <- worker用にMinify したコードです
-    │  └── MyExample.n.min.js    <- node用にMinify したコードです
+    │  ├── MyExample.n.min.js    <- node用にMinify したコードです
+    │  └── MyExample.nw.min.js   <- node-webkit用にMinify したコードです
     ├── test/                    <- npm test で実行するファイルを格納するディレクトリです
+    │  ├── template/            <- test/*.js や test/*.html を生成する元となるテンプレートを格納するディレクトリです
+    │  │   ├── browser.html     <- test/index.html の元となるテンプレートファイルです
+    │  │   ├── node.js          <- test/node.js の元となるテンプレートファイルです
+    │  │   ├── nw.html          <- test/nw.html の元となるテンプレートファイルです
+    │  │   ├── nw.package.json  <- test/package.json の元となるテンプレートファイルです
+    │  │   └── worker.js        <- test/worker.js を生成する元となるテンプレートを格納するディレクトリです
     │  ├── index.html            <- npm run page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
     │  ├── node.js               <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
     │  ├── worker.js             <- npm run page コマンドが生成するテスト用のJavaScriptです。WebWorkers のテストで使用します
-    │  └── testcase.js           <- テストロジックを記述するファイルです
-    ├── .gitignore               <- git add, git push コマンドが参照する設定ファイルです
-    ├── .npmignore               <- npm publish コマンドが参照する設定ファイルです
+    │  ├── nw.html               <- npm run page コマンドが生成するテストページです。nw test による node-webkit のテストで使用します
+    │  ├── package.json          <- npm run page コマンドが生成するテストページです。node-webkit がこのファイルを参照します
+    │  ├── wmtools.js            <- テストで必要となる機能を集約したファイルです。
+    │  │                              Reflection.js, Console.js, Valid.js, Help.js, Task.js, Test.js が同梱されています。
+    │  └── testcase.js           <- テストケースを記述するファイルです
+    ├── .gitignore               <- gitコマンド用の設定ファイルです
+    ├── .npmignore               <- npmコマンド用の設定ファイルです
     ├── .jshintrc                <- npm run hint コマンドが参照する設定ファイルです
     ├── .travis.yml              <- Travis-Cl の設定ファイルです
     ├── index.js                 <- Node.js 用のエントリポイントです。require("MyExample.js") で読み込まれるファイルになります
@@ -192,22 +199,23 @@ $ tree
 
 # Implement module
 
-以下はモジュール設計の目安です
+WebModule では、以下のようなモジュールの設計と実装の目安があります。  
+必ずしもこれらを守る必要はありませんが、善処してください。
 
 - テストが可能なように実装してください。テストがされていないモジュールは使用しないでください
-- 1 モジュールに 1 クラスが基本ですが、 lib/Aaa.js, lib/Bbb.js のように複数のクラスを実装し Export することも可能です
-- 1 クラスは 200〜400行程度の適切なボリュームで実装してください
-- 1 クラスにメソッドを10個以上持たせないでください。複雑すぎます
-- [repositories][] を参考にしてください
+- 1 つのモジュールに 1 つのクラスが基本です。
+    - [Codec.js](https://github.com/uupaa/Codec.js/tree/master/lib)が行っているように lib/Class1.js, lib/Class2.js のように複数のクラスを実装し Export することもできます
+- 1 つのクラスは 200〜400行程度の適切なボリュームで実装してください
+- 1 つのクラスにメソッドを10個以上持たせないでください。恐らく複雑すぎます、分割してください
+- [repositories][] にあるモジュールも参考にしてください
 
 
 # Add test code
 
-テストコードは ~/workspace/MyExample.js/test/testcase.js に記述します。
+テストケースは ~/workspace/MyExample.js/test/testcase.js に記述します。
 
-- テストは WebModule/lib/Test.js と WebModule/lib/Task.js 使用しています
 - テストコードの書き方は、 [repositories][] などを参考にしてください
-- テストの設定を変更するには、testcase.js の new Test("MyExample", param) を修正してください
+- テスト方法は testcase.js の冒頭部分に設定を記述できます、以下の部分を修正してください
 
     ```
     var test = new Test("MyExample", {
@@ -215,6 +223,7 @@ $ tree
             browser:    true,   // Browser でテストします
             worker:     true,   // WebWorkers でテストします
             node:       true,   // Node.js でテストします
+            nw:         true,   // node-webkit でテストします
             button:     true,   // Browser のページに再テスト用のボタンを追加します
             both:       true,   // MyExample と MyExample_ の両方をテストします
                                 // see https://github.com/uupaa/WebModule/wiki/SecondaryModulePattern
@@ -228,43 +237,36 @@ $ tree
     ```
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Change build target
 
-[package.json](./package.json) の webmodule 以下を修正することで、ビルド対象の変更や、一緒にビルドするモジュールを指定できます。
+[package.json](./package.json) の webmodule プロパティ以下を修正することで、ビルドするソースコードの追加や設定の変更が可能です。
 
 --------------------------------------------------------------------
 
 # Improve cycle
 
-コード修正後は、以下のコマンドによるビルドとテストを行ってください。
+コード( lib/MyExample.js )を修正したら、品質の確認とテストを行います。
+
+`$ npm start` で簡易httpサーバを起動し、その後に `npm run test` とタイプすることでビルドとテストが実行されます。  
+テスト用のページは http://localhost:8000/MyExample.js/test/index.html でアクセスできます
 
 ```sh
-$ vi lib/MyExample.js   # edit
+$ npm start             # 簡易httpサーバをポート8000で起動します
+$ npm stop              # 簡易httpサーバを終了します
+$ npm test              # node.js + browser + worker でテストを行います
+$ npm run browser       # ブラウザで lib/MyExample.js をテストします
+$ npm run node          # node.js で lib/MyExample.js をテストします
+$ npm run noded         # --debug-brk オプション付きで node.js で lib/MyExample.js をテストします
+$ npm run sim           # iOS Simulator を起動し Simulator 上で browser + worker のテストを行います
+$ npm run simx          # iOS Simulator を終了します
+$ nw test               # node-webkit で lib/MyExample.js をテストを行います
 
-$ npm test              # tests
-$ npm run sim           # test on iOS Simulator
+$ npm run test          # npm run min を実行後に npm run node, npm run browser を実行します
+$ npm run min           # lib/MyExample.js を minify し、release/MyExample.*.min.js を作成します。
+$ npm run build         # lib/MyExample.js と dependencies に記述された依存モジュールのソースコードを一緒にビルドし release/MyExample.*.min.js を作成します
 
-$ npm run min           # minify
-$ npm run build         # release build
-
-$ npm run hint          # run jshint
-$ npm run score         # run coverage tools
+$ npm run hint          # jshint lib/*.js を実行し、ソースコードを静的に検査します
+$ npm run score         # plato によるカバレッジを実施し、スコアをブラウザに表示します。
 ```
 
 
@@ -273,7 +275,10 @@ $ npm run score         # run coverage tools
 `npm run min` や `npm run build` コマンドを実行すると `release/MyExample.*.min.js` を生成します。  
 `*` の部分には Browser なら b が、Worker なら w が、Node なら n が入ります。
 
-- ビルドに失敗した場合は、中間ファイル(`release/.Minify.tmp.js`) を確認してください
+ビルドに失敗した場合は、中間ファイル(`release/.Minify.tmp.js`) を確認してください
+
+package.json に修正を加える事で、ビルドセッティングを変更できます。  
+デフォルトの設定は以下のようになっています。[minify.js に指定可能な引数](https://github.com/uupaa/WebModule/blob/master/run/minify.js)を参照してください。
 
 ```js
   "scripts": {
@@ -285,23 +290,25 @@ $ npm run score         # run coverage tools
 
 ## Do test
 
-`npm test` コマンドでテストが走ります。
+`npm test` コマンドでテストが走ります。テスト対象は lib/MyExample.js と release/MyExample.*.min.js です。
 
 最初に `test/node.js` による Node.js のテストが走り、  
-次に `test/index.html` と `test/worker.js` によるブラウザのテストが始まります。
+次に `test/index.html` と `test/worker.js` によるブラウザ上でのテストが始まります。
 
-- テストは `lib/MyExample.js` に対して node → browser → worker の順番で行い、`release/MyExample.*.min.js` に対しても同様にテストを行います
+- テストは最初 `lib/MyExample.js` に対して node → browser → worker の順番で行い、次に `release/MyExample.*.min.js` に対して行います
 - テスト成功でブラウザの画面が緑に、失敗で赤くなります
 - [Closure Compiler][] による `MyExample.*.min.js` のコンパイルに失敗している場合も赤くなります
-- Closure Compiler の ADVANCED_OPTIMIZATIONS MODE で、重要な識別子やプロパティがリネームされている可能性があります
-    - `MyExample.*.min.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
-    - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
-- リネームされたくない名前やプロパティは `global.MyExample.hoge = 1;` ではなく `global["MyExample"]["hoge"] = 1;` として保護してください。
+- Closure Compiler の ADVANCED_OPTIMIZATIONS MODE に対応したコードを記述していない場合もコンパイルに失敗します。
+    - `function SomeAPI() { return { foo: 123 }; }` のように記述している場合は、識別子 foo がコンパイラによりリネームされ解決できなくなっている可能性があります
+    - 解決するには、minify されているコードを展開し、コンパイル前のコードと照らし合わせを行います
+        - `MyExample.*.min.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
+        - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
+    - リネームされたくない名前やプロパティは `global.MyExample.hoge = 1;` ではなく `global["MyExample"]["hoge"] = 1;` のように保護してください。
 
 
 ## Coverage
 
-モジュールを作成後に、モジュールの静的解析を行い、コードの品質を明確にします。
+モジュールの作成がひと通り終わったら、モジュールの静的解析を行いコードの品質を明確にします。
 
 - `npm run lint` コマンドを実行すると、[JSHint][] によるテストが行われます。
 - `npm run score` コマンドを実行すると、[Plato][] による静的解析が行われ、スコアをブラウザに表示します。
@@ -309,9 +316,14 @@ $ npm run score         # run coverage tools
 ![](http://gyazo.com/cf9fa5f8746e9045edecd989d43669bf.png)
 
 - lint erros をゼロにし、Average Maintainability は65点以上を目指して下さい。60点以下は赤点です
-- JSHint のチェックを緩和するには、 .jshintrc を修正してください
-- 問題が発覚した場合は、コードを修正する → `npm run hint` → `npm run min` → `npm test` を繰り返し、動作をチェックしつつ修正します
+- JSHint のチェックを緩和するには、 MyExample.js/.jshintrc を修正してください
+- 問題が発覚した場合は、コードを修正 → `npm run hint` → `npm test` を繰り返し、動作をチェックしつつ修正していきます
 
+------------------------------------------------------
+
+# Update README.md
+
+モジュールの作成と品質向上作業が終わったら、MyExample.js の README.md を修正します。
 
 
 --------------------------------------------------------------------
@@ -320,20 +332,21 @@ $ npm run score         # run coverage tools
 
 コードが公開可能なクオリティに達した事を確認できたら、GitHub への push と npm publish で世界にモジュールを公開しましょう。
 
-- Update patch version.
-    - npm publish 後に ./lib/MyExample.js を修正した場合は、`npm run patch` コマンドで package.json のパッチバージョンをインクリメントしてください
-        - version は、major.minor.patch バージョン(Semver)で構成されています。
-        - API の動作変更など、下位互換性がなくなる修正の場合は、major を +1 します
-        - bugfix など軽微な修正の場合は、patch を +1 します。
-        - Semver については [The semantic versioner for npm](https://www.npmjs.org/doc/misc/semver.html) を参考にしてください
-        - package.json の version を修正せずに、再度 npm publish するとエラーになります。
+- `npm run patch` を行うと、package.json に記述されている version: "0.0.x" の x が 1 上がります。
+    - このような version x.y.z のような3桁のバージョン表記は [Semver](https://www.npmjs.org/doc/misc/semver.html) と呼ばれています。
+    - x がメジャーバージョン, y がマイナーバージョン, z がパッチバージョンです。
+    - 大幅で破壊的な変更を行い、互換性がなくなる修正をしてしまった場合は、x を +1 します。
+    - それほどインパクトがない機能の追加や修正を行った場合は場合は、y を +1 します。
+    - バグフィックスなど軽微な修正を行った場合は、z を +1 します。
+    - package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
 
     ```sh
     $ npm run patch         # update patch version
+
     > update patch version. 0.0.0 -> 0.0.1
     ```
 
-- Commit と publish は以下のようにします
+- git へのコミットと npm への publish は以下のようにします
 
 ```sh
 $ git add .
@@ -358,17 +371,14 @@ $ git status
 
 $ git commit -m "first commit"
 $ git push
-```
 
-```sh
 $ npm publish
+
 ```
 
-------------------------------------------------------
+# Write documents
 
-# Write Document
-
-モジュールの作成が終わったら、GitHub/Wiki に Markdown でドキュメントを記述します。
+npm publish が終わったら GitHub/Wiki に Markdown でドキュメントを記述します。
 
 `open https://github.com/uupaa/MyExample.js/wiki/MyExample` コマンドを実行するか、  
 `open test/index.html` でブラウザを開き DevTools のコンソールで `MyExample.help` ENTER とタイプします。
@@ -432,41 +442,14 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ドキュメントの記述が面倒だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311/edit)を御覧ください。
 
 
 
 
 
 [WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
-[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
-[Foo.js]: https://github.com/uupaa/Foo.js
-[Test.js]: https://github.com/uupaa/Test.js
-[Task.js/wiki]: https://github.com/uupaa/Task.js/wiki/Task
-[Task.js]: https://github.com/uupaa/Task.js
 [repositories]: https://github.com/uupaa?tab=repositories
-[Help.js]: https://github.com/uupaa/Help.js
-[Minify.js]: https://github.com/uupaa/Minify.js
-[Compile.js]: https://github.com/uupaa/Compile.js
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
-[CommonJS]: https://www.google.co.jp/search?q=CommonJS
-[AMD]: https://www.google.co.jp/search?q=AMD+module
-[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
-[JSDoc]: http://usejsdoc.org/
