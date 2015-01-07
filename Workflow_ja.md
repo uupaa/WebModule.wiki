@@ -22,6 +22,9 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
     $ brew -v
     > Homebrew 0.9.5
 
+    # Install node-inspector
+    $ brew install node-inspector
+
     # Install ndoe.js and npm
     $ brew install node
     $ npm -v
@@ -102,6 +105,7 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
     - インストールと設定:
         - JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
         - Homebrew を[インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)してください
+        - `$ brew node-inspector` で node-inspector インストール してください
         - Node.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
         - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
         - 必要に応じて node-webkit を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
@@ -525,4 +529,3 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
-
