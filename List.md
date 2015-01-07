@@ -18,7 +18,7 @@ WebModule は様々な環境で動作する事になっていますが、Browser
 
 この表にない WebModule は `$ npm search webmodule` で検索することができます。
 
-| WebModule based modules       | Support       | Function                                        |
+| Modules                       | Support       | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
