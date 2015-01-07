@@ -94,7 +94,7 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
         - Mac OS X 10.9.5 以上
         - [Homebrew](http://brew.sh/)
         - [Node.js](http://nodejs.org/) の最新版
-        - [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
+        - [JDK ver 1.7以上](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
         - [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
         - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
         - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
