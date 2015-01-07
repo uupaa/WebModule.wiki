@@ -1,16 +1,14 @@
-node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作する WebModule のコードをデバッグする方法について説明します。  
+`npm run noded` コマンドと、node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作する WebModule のコードをデバッグする方法について説明します。  
 使い慣れた DevTools でステップ実行を行ったり、ブレークポイントの設定や 変数の watch が可能になります。
-
-例として `$ npm run test-page` で動作する NodeModule.js をデバッグします。
 
 [こちらも参照してください](https://gist.github.com/uupaa/7075897) 
 
 ## 停止してほしい箇所に debugger ステートメントを追加
 
-lib/NodeModule.js のデバッグを行いたい箇所に debugger; を追加します。必要に応じて console.log なども追加します。
+lib/*.js のデバッグを行いたい箇所に debugger; を追加します。必要に応じて console.log なども追加します。
 
 ```js
-function NodeModule_files(param) {
+function foo(param) {
     param = param || {};
 
     var data  = NodeModule_collectPackageData(param); // { json, tree, list }
@@ -28,23 +26,10 @@ console.log("\u001b[32m" + "files: " + JSON.stringify(files, null, 2) + "\u001b[
 }
 ```
 
-## --debug-brk を追加
-
-package.json を修正し、 npm run test-page で走るコマンドに --debug-brk を追加します。
-
---debug-brk を伴って node.js を起動すると、DevTools が最初の行で自動的に一時停止するようになります。  
-(DevTools 起動時に停止させる必要がない場合は、この修正は不要です) 
-
-```js
-"scripts": {
-- "test-page":    "node node_modules/uupaa.test.js/bin/TestPage.js --verbose",
-+ "test-page":    "node --debug-brk node_modules/uupaa.test.js/bin/TestPage.js --verbose",
-}
-```
-
 ## node-inspector を起動する
 
-ターミナルを一つ開き、`$ node-inspector` を実行します(このターミナルは実行中のままになります)
+ターミナルを一つ開き、`$ node-inspector` を実行します(このターミナルは実行中のままになります)。
+
 
 ```sh
 $ node-inspector
@@ -52,13 +37,13 @@ $ node-inspector
 > Visit http://127.0.0.1:8080/debug?port=5858 to start debugging.
 ```
 
-## npm run test-page を実行し、デバッグを開始する
+## npm run noded でデバッグを開始する
 
 1. node-inspector を起動したまま、
-2. npm run test-page を実行し、
+2. npm run noded を実行します
 
    ```sh
-   $ npm run test-page 
+   $ npm run noded
    ```
 
 3. Chrome のタブを一つ開き、 http://127.0.0.1:8080/debug?port=5858 にアクセスします
