@@ -64,6 +64,10 @@ $ node ../WebModule/run/setup
     "node": {
       "source":     ["lib/REPOSITORY_NAME.js"],
       "output":     "release/REPOSITORY_NAME.n.min.js"
+    },
+    "nw": {
+      "source":     ["lib/REPOSITORY_NAME.js"],
+      "output":     "release/REPOSITORY_NAME.nw.min.js"
     }
   },
   "dependencies": {},
@@ -120,6 +124,10 @@ webmodule.browser, worker, node はビルドターゲットの指定です。
     "node": {                                 // モジュールがNode.js上で動作する場合はこのプロパティが必要です
       "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
       "output": "release/MyExample.n.min.js", // ビルド結果の出力先を指定します
+    },
+    "nw": {                                 // モジュールがnode-webkit上で動作する場合はこのプロパティが必要です
+      "source": ["lib/MyExample.js"],         // ビルド対象のファイルを指定します
+      "output": "release/MyExample.nw.min.js", // ビルド結果の出力先を指定します
     }
   },
   "dependencies": {                           // このモジュールが必要とする(依存している)外部モジュールを指定します
@@ -138,11 +146,12 @@ webmodule.browser, worker, node はビルドターゲットの指定です。
 
 - dependencies や devDependencies を編集した場合は忘れずに、`npm update` と `npm run page` コマンドを実行してください
     - `npm update` コマンド実行中にネットワークが切断した場合など、よくわからない状態に陥った場合は、一度 `rm -rf node_modules` を実行し、再度 `npm update` を行ってください。
-    - `npm run page` コマンドを実行すると、`test/index.html`, `test/node.js`, `test/worker.js` ファイルの再生成が行われます。
+    - `npm run page` コマンドを実行すると、`test/index.html`, `test/node.js`, `test/worker.js`, `test/nw.js`, `test/package.json` ファイルの再生成が行われます。
 
 
 ## 依存する外部モジュールを dependencies と devDependencies に追加する
 
 dependencies と devDependencies にモジュールを列挙しておくと、`npm run sync` コマンドや `npm update` コマンド実行時に、npm パッケージのダウンロードとインストールが行われます。
+
 
 
