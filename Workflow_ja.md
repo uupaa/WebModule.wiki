@@ -6,34 +6,106 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
 
 ここでは、例として ~/workflow ディレクトリ以下に GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを肉付けし、テストし、公開(npm publish)するまでの流れについて説明します。
 
-~/workflow のディレクトリ構成は最終的に以下のようになります。
-
-```
-~/workflow
-    ├── MyExample.js
-    ├── node-webkit
-    └── WebModule
-```
-
-問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) を参考にしてください。
+作業の途中で問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) を参考にしてください。
 
 
-1. WebModule が必要とするソフトウェアについて:
-    - Mac OS X 10.9.5 以上
-    - [Homebrew](http://brew.sh/)
-    - [Node.js](http://nodejs.org/) の最新版
-    - [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
-    - [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
-    - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
-    - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
-    - 外部npmモジュール([Plato][], [JSHint][], uupaa.compile.js) の最新版
+## 概要
 
-1. インストールと設定:
-    - JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
-    - Homebrew を[インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)してください
-    - Node.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
-    - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
-    - 必要に応じて node-webkit を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
+1. 必要なソフトウェアをインストールし設定を行う
+
+    ```sh
+    # Install JDK and add JAVA_HOME to .zshrc
+    export JAVA_HOME=`/usr/libexec/java_home -v 1.x.y_zz`
+
+    # Install Homebrew
+    $ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
+    $ brew -v
+    > Homebrew 0.9.5
+
+    # Install ndoe.js and npm
+    $ brew install node
+    $ npm -v
+    > 2.0.2
+
+    # add NODE_PATH to .zshrc
+    export NODE_PATH="/usr/local/lib/node_modules"
+
+    # Install dependency modules
+    $ npm install -g plato
+    $ npm install -g jshint
+    $ npm install -g uupaa.compile.js
+    ```
+
+2. GitHubで MyExample.js を作成し、~/workspace 以下に WebModule, MyExample.js, node-webkit を設置する
+
+    ```
+    ~/workflow
+        ├── MyExample.js
+        ├── node-webkit
+        └── WebModule
+    ```
+
+3. npm run setup で必要なファイルをコピーし npm run sync でセットアップを行う
+
+    ```sh
+    $ npm run setup
+    $ npm run sync
+    ```
+
+4. lib/MyExample.js を修正し, test/testcase.js にテストを記述し、npm run test でテストを行う
+
+    ```sh
+    $ npm start
+    $ npm run test
+    $ npm stop
+    ```
+
+5. README.md を修正し、package.json に検索用のキーワードを埋める
+
+    ```json
+    {
+      "keywords": ["Example", "WebModule", "Unstable"],
+    }
+    ```
+
+6. npm run lint, npm run score で品質を高めた後に git push, npm publish で公開する
+
+    ```sh
+    $ npm run lint
+    $ npm run score
+    $ git add .
+    $ git commit -m "first commit"
+    $ git push
+    $ npm publish
+    ```
+
+7. `https://github.com/ユーザ名/MyExample.js/wiki` にドキュメントを記述する
+
+8. お疲れ様でした! :satisfied: :beers:
+
+
+## 詳細
+
+以下詳細です。
+
+
+1. WebModule が必要とするソフトウェアとインストールについて:
+    - 必要なソフトウェア
+        - Mac OS X 10.9.5 以上
+        - [Homebrew](http://brew.sh/)
+        - [Node.js](http://nodejs.org/) の最新版
+        - [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
+        - [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
+        - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
+        - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
+        - 外部npmモジュール([Plato][], [JSHint][], uupaa.compile.js) の最新版
+    - インストールと設定:
+        - JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
+        - Homebrew を[インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)してください
+        - Node.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
+        - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
+        - 必要に応じて node-webkit を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
+
 
 1. WebModule を ~/workspace にクローンします:
 
@@ -84,7 +156,7 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
     $ cd MyExample.js
     ```
 
-1. WebModule をセットアップします:
+1. npm run setup コマンドで MyExample.js に必要なファイルをコピーします
 
     ```sh
     $ cd ~/workspace/MyExample.js
@@ -140,9 +212,9 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
     - package.json の keywords に検索用のタグを追加できます
     - ユーザ名 と `WebModule` は検索で使います。消さないでください
 
-    ```js
+    ```json
     {
-      "keywords": ["GITHUB_USER_NAME", "WebModule", "Unstable"],
+      "keywords": ["Example", "WebModule", "Unstable"],
     }
     ```
 
@@ -453,3 +525,4 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
+
