@@ -3,7 +3,7 @@
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
     - [Workflow](./Workflow) [(日本語)](./Workflow_ja)
-        - [num run ... commands](./run-scripts)
+        - [num run ...](./run-scripts)
         - [Migration](./node-webkit#migration)
     - [WebModulePattern](./WebModulePattern)
         - [Idiom](./WebModuleIdiom)
