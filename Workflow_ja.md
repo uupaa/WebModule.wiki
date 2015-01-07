@@ -1,6 +1,4 @@
-このエントリでは、[WebModule][] version 0.3.x 以上におけるモジュール開発のワークフローについて説明します。 ( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )
-
-WebModule version 0.3.x 未満のフォーマットでモジュールを作成している場合は更新が必要です。[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
+このエントリでは、[WebModule][] version 0.3.x 以上におけるモジュール開発のワークフローについて説明します。 ( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )。0.3.0 以前の古いフォーマットでモジュールを作成している場合は更新が必要です。[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
 
 ## WebModule を使ったモジュール開発のワークフローについて
 
@@ -8,6 +6,7 @@ WebModule version 0.3.x 未満のフォーマットでモジュールを作成�
 
 作業の途中で問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) を参考にしてください。
 
+[npm run xxx コマンドの使い方](./run-scripts) も参考にしてください。
 
 ## 概要
 
