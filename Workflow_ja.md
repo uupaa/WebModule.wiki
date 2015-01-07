@@ -514,7 +514,7 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 
 ```
 
-ドキュメントの記述が面倒だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311/edit)を御覧ください。
+ドキュメントの記述が面倒だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
 
 
 
