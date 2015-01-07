@@ -4,9 +4,11 @@ This entry contains guidelines on WebModule developing workflow. ( [Japanese ver
     - Mac OS X 10.9.5 and later.
     - [Homebrew](http://brew.sh/).
     - [Node.js](http://nodejs.org/) latest version.
-    - Java runtime. (request from Closure compiler)
+    - JDK version 1.7 and later. (request from Closure compiler)
     - Google Chrome Browser.
-    - iOS Simulator. (bundled on Xcode) (optional)
+    - Xcode and iOS Simulator. (bundled on Xcode) (optional)
+    - [node-webkit](./node-webkit) Mac OS 64bit (optional)
+    - npm modules([Plato][], [JSHint][], uupaa.compile.js)
 
 2. Installation steps:
     - Install [Homebrew](http://brew.sh/) and [Node.js](http://nodejs.org/).
@@ -91,8 +93,7 @@ This entry contains guidelines on WebModule developing workflow. ( [Japanese ver
 5. Setup WebModule:
 
     ```sh
-    $ pwd
-    > ~/workspace/MyExample.js
+    $ cd ~/workspace/MyExample.js
 
     $ node ../WebModule/run/setup
     >   - repositoryFullName: MyExample.js
@@ -109,6 +110,8 @@ This entry contains guidelines on WebModule developing workflow. ( [Japanese ver
     >   clone:     ~/workspace/MyExample.js/index.js
     >   clone:     ~/workspace/MyExample.js/lib/MyExample.js
     >   clone:     ~/workspace/MyExample.js/test/testcase.js
+    >                                       :
+    >                                       :
     >   clone:     ~/workspace/MyExample.js/package.json
     >   exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
     >   overwrite: ~/workspace/MyExample.js/README.md
@@ -134,10 +137,12 @@ This entry contains guidelines on WebModule developing workflow. ( [Japanese ver
 Edit and test.
 
 ```sh
-$ vi lib/MyExample.js   # edit
+$ npm start             # start local httpd server (port 8000)
 
+$ edit lib/MyExample.js
 $ npm run hint          # run jshint
 $ npm run test          # run tests
+
 $ npm run sim           # run test on iOS Simulator
 $ npm run score         # run coverage tools
 ```
