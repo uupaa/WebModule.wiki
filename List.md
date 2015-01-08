@@ -4,7 +4,7 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 
 以下は、各モジュールが機能を提供している動作環境についての説明です。
 
-| Function |                                                        |
+| Support |                                                        |
 |---------|---------------------------------------------------------|
 | B---    | Browser (UI Thread) 向けに機能を提供しています            |
 | -W--    | WebWorkers (Worker Thread) 向けに機能を提供しています     |
@@ -18,7 +18,7 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 
 この表にない WebModule は `$ npm search webmodule` で検索することができます。
 
-| Modules                       | Function      | Function                                        |
+| Modules                       | Support       | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
