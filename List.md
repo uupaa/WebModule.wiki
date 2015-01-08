@@ -25,6 +25,7 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
 | [PageVisibilityEvent.js][]    | B---          | Page Visibility Event                           |
+| [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
 | [Thread.js][]                 | BW--          | Thread, ThreadPool, WebWorker, MessageChannel   |
@@ -58,9 +59,11 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+[Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+
 
 
 
