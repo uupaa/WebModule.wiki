@@ -1,15 +1,15 @@
-## サポートしている動作環境について
+## サポートしている動作環境と、機能の提供について
 
-WebModule は様々な環境で動作する事になっていますが、Browser や Node.js に特化した実装がされている場合や、環境特有の機能を使っている場合は必ずしもその限りではありません。
+WebModule フォーマットで書かれたモジュールは、様々な環境における読み込みと動作の保証がされていますが、Browserに特化したモジュールや Node.jsに特化したモジュールなど、特定の環境でしか機能しないものもあります。
 
-以下は、各モジュールがサポートしている動作環境についての説明です。
+以下は、各モジュールが機能を提供している動作環境についての説明です。
 
-| Support |                                             |
-|---------|---------------------------------------------|
-| B---    | Browser (UI Thread) で動作します            |
-| -W--    | WebWorkers (Worker Thread) で動作します     |
-| --N-    | Node.js で動作します                        |
-| ---K    | node-webkit で動作します                    |
+| Function |                                                        |
+|---------|---------------------------------------------------------|
+| B---    | Browser (UI Thread) 向けに機能を提供しています            |
+| -W--    | WebWorkers (Worker Thread) 向けに機能を提供しています     |
+| --N-    | Node.js 向けに機能を提供しています                        |
+| ---K    | node-webkit 向けに機能を提供しています                    |
 
 
 ## 利用可能な Module について
@@ -18,7 +18,7 @@ WebModule は様々な環境で動作する事になっていますが、Browser
 
 この表にない WebModule は `$ npm search webmodule` で検索することができます。
 
-| Modules                       | Support       | Function                                        |
+| Modules                       | Function      | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
