@@ -28,7 +28,7 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
-| [Thread.js][]                 | BW--          | Thread, ThreadPool, WebWorker, MessageChannel   |
+| [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
 
 
 <!--
