@@ -12,11 +12,9 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 | ---K    | node-webkit 向けに機能を提供しています                    |
 
 
-## 利用可能な Module について
+## Module List
 
-以下は、現在提供している WebModule フォーマットで作成した モジュールの一覧です。
-
-この表にない WebModule は `$ npm search webmodule` で検索することができます。
+WebModule フォーマットで作成したモジュールの一覧です。
 
 | Modules                       | Support       | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
@@ -24,17 +22,27 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
-| [PageVisibilityEvent.js][]    | B---          | Page Visibility Event                           |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
 | [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
 
+### 特殊モジュール
+
+特定の環境に特化したモジュールの一覧です。
+
+| Modules                       | Support       | Function                                        |
+|-------------------------------|---------------|-------------------------------------------------|
+| [ChromeTrigger.js][]          | B---          | WebIntent, Reopen the web page in Chrome for Android |
+| [PageVisibilityEvent.js][]    | B---          | Page Visibility Event                           |
+
+
+上記の表にない WebModule は `$ npm search webmodule` で検索することができます。
+
 
 <!--
 | WebModule                     | [Target][]    | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
-| [ChromeTrigger.js][]          | B----         | Chrome for Android でページを開き直す           |
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
@@ -58,11 +66,13 @@ WebModule フォーマットで書かれたモジュールは、様々な環境�
 [Codec.js]: https://github.com/uupaa/Codec.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
-[PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+
+[ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
+[PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
 
 
 
