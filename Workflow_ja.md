@@ -194,7 +194,7 @@
     >   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
     ```
 
-1. num run sync コマンドを実行します
+1. npm run sync コマンドを実行します
     - package.json のフォーマットのチェックとアップグレードが行われます
     - npm update が行われます
     - WebModule/MODULE_package.json と MyExample.js/package.json の同期が行われます
