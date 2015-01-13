@@ -22,7 +22,7 @@
     > Homebrew 0.9.5
 
     # Install node-inspector
-    $ brew install node-inspector
+    $ npm install -g node-inspector
 
     # Install ndoe.js and npm
     $ brew install node
