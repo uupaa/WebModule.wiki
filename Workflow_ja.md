@@ -10,7 +10,7 @@
 
 ## 概要
 
-1. 必要なソフトウェアをインストールし設定を行う
+1. 必要なソフトウェアをインストールし、設定を行います
 
     ```sh
     # Install JDK and add JAVA_HOME to .zshrc
@@ -38,23 +38,23 @@
     $ npm install -g uupaa.compile.js
     ```
 
-2. GitHubで MyExample.js を作成し、~/workspace 以下に WebModule, MyExample.js, node-webkit を設置する
+2. GitHubで MyExample.js を作成し、~/workspace 以下に WebModule, MyExample.js, node-webkit(または nw) を設置します
 
     ```
     ~/workflow
         ├── MyExample.js
-        ├── node-webkit
+        ├── node-webkit (または nw)
         └── WebModule
     ```
 
-3. npm run setup で必要なファイルをコピーし npm run sync でセットアップを行う
+3. npm run setup で必要なファイルをコピーし npm run sync でセットアップを行います
 
     ```sh
     $ npm run setup
     $ npm run sync
     ```
 
-4. lib/MyExample.js を修正し, test/testcase.js にテストを記述し、npm run test でテストを行う
+4. lib/MyExample.js を修正し, test/testcase.js にテストを記述し、npm run test でテストを行います
 
     ```sh
     $ npm start
@@ -62,7 +62,7 @@
     $ npm stop
     ```
 
-5. README.md を修正し、package.json に検索用のキーワードを埋める
+5. README.md を修正し、package.json に検索用のキーワードを埋めます
 
     ```json
     {
@@ -70,7 +70,7 @@
     }
     ```
 
-6. npm run lint, npm run score で品質を高めた後に git push, npm publish で公開する
+6. npm run lint, npm run score で品質を高めた後に git push, npm publish で公開します
 
     ```sh
     $ npm run lint
@@ -81,7 +81,7 @@
     $ npm publish
     ```
 
-7. `https://github.com/ユーザ名/MyExample.js/wiki` にドキュメントを記述する
+7. `https://github.com/ユーザ名/MyExample.js/wiki` にドキュメントを記述します
 
 8. お疲れ様でした! :satisfied: :beers:
 
@@ -96,10 +96,12 @@
         - Mac OS X 10.9.5 以上
         - [Homebrew](http://brew.sh/)
         - [Node.js](http://nodejs.org/) の最新版
+            - または io.js の最新版
         - [JDK ver 1.7以上](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) の最新版または Closure compiler の動作に必要な最小バージョン
         - [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
         - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
         - [node-webkit](./node-webkit) Mac OS 64bit版 (必須ではありません)
+            - または [nw.js](http://nwjs.io/) の最新版
         - 外部npmモジュール([Plato][], [JSHint][], uupaa.compile.js) の最新版
     - インストールと設定:
         - JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
