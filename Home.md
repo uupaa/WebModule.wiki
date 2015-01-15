@@ -19,7 +19,7 @@ WebModule は、
 
 WebModule をベースとしたモジュールを開発する具体的な流れについては [Workflow](./Workflow)([日本語](./Workflow_ja)) を、
 考え方については [Zen](./Zen) を、
-WebModuleで書かれたモジュールの一覧は [List](./List) を参照してください。
+WebModuleで書かれたモジュールの一覧は [Module list](./List) を参照してください。
 
 ## WebModule の目的
 
