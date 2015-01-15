@@ -1,4 +1,4 @@
-- [WebModule](./WebModule)
+- [Home](./WebModule)
     - [Overview](./Overview)
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
@@ -8,4 +8,4 @@
     - [WebModulePattern](./WebModulePattern)
         - [Idiom](./WebModuleIdiom)
         - [Secondary module](./SecondaryModulePattern)
-- [Module List](./List)
+- [Module list](./List)
