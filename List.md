@@ -23,6 +23,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
+| [MultiSprite.js][]            | B--K          | Multiple Sprite(Texture) handler                |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
 | [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
@@ -68,6 +69,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
+[MultiSprite.js]: https://github.com/uupaa/MultiSprite.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
