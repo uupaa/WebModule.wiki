@@ -18,12 +18,12 @@ WebModule フォーマットで作成したモジュールの一覧です。
 
 | Modules                       | Support       | Function                                        |
 |-------------------------------|---------------|-------------------------------------------------|
+| [Atlas.js][]                  | B--K          | Create texture atlas                            |
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
-| [MultiSprite.js][]            | B--K          | Multiple Sprite(Texture) handler                |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
 | [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
@@ -63,13 +63,13 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [WMURL.js][]                  | BWN--         | URL parse and build                             |
  -->
 
+[Atlas.js]: https://github.com/uupaa/Atlas.js/wiki/
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
 [Codec.js]: https://github.com/uupaa/Codec.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
-[MultiSprite.js]: https://github.com/uupaa/MultiSprite.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
