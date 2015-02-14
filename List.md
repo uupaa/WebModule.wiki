@@ -20,7 +20,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 |-------------------------------|---------------|-------------------------------------------------|
 | [Atlas.js][]                  | B--K          | Create texture atlas                            |
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
-| [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
+| [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />APNG Decoder, Endian, TypedArray ⇔ String |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
