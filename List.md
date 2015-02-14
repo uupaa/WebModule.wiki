@@ -23,6 +23,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />Endian, TypedArray ⇔ String |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
+| [Perf.js][]                   | B--K          | Performance monitor                             |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
@@ -69,13 +70,13 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
+[Perf.js]: https://github.com/uupaa/Perf.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
-
 
 
 
