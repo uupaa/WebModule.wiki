@@ -22,7 +22,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />APNG Decoder, Endian, TypedArray ⇔ String |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
-| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC-MD5, HMAC-SHA1, Adler32, xxHash |
+| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), Adler32, xxHash, Murmur, CRC32 |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
