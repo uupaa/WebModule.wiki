@@ -24,6 +24,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Doubler.js][]                | BWNK          | UTF16 and SQLite Safe packer                    |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), Adler32, xxHash, Murmur, CRC32 |
+| [MessagePack.js][]            | BWNK          | MessagePack                                     |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
@@ -71,6 +72,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
+[MessagePack.js]: https://github.com/uupaa/MessagePack.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Perf.js]: https://github.com/uupaa/Perf.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
@@ -79,6 +81,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
