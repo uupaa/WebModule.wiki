@@ -48,6 +48,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
+| [Doubler.js][]                | BWN--         | UTF16 and SQLite Safe packer                    |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
@@ -67,6 +68,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [Atlas.js]: https://github.com/uupaa/Atlas.js/wiki/
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
 [Codec.js]: https://github.com/uupaa/Codec.js/wiki/
+[Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
@@ -77,6 +79,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
