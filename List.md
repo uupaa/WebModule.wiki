@@ -21,6 +21,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Atlas.js][]                  | B--K          | Create texture atlas                            |
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
 | [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />APNG Decoder, Endian, TypedArray ⇔ String |
+| [Doubler.js][]                | BWNK          | UTF16 and SQLite Safe packer                    |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), Adler32, xxHash, Murmur, CRC32 |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
@@ -48,7 +49,6 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [ClassExtend.js][]            | BWN--         | クラスベースOOP                                 |
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
-| [Doubler.js][]                | BWN--         | UTF16 and SQLite Safe packer                    |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
 | [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
