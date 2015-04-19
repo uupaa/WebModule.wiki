@@ -26,10 +26,12 @@ WebModule フォーマットで作成したモジュールの一覧です。
 | [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            | BWNK          | MessagePack                                     |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
+| [PNG.js][]                    | BWNK          | PNG/APNG decode                                 |
 | [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
 | [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
 | [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
 | [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
+| [ZLib.js][]                   | BWNK          | ZLib                                            |
 
 ### 特殊モジュール
 
@@ -75,9 +77,11 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
 [Perf.js]: https://github.com/uupaa/Perf.js/wiki/
+[PNG.js]: https://github.com/uupaa/PNG.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+[ZLib.js]: https://github.com/uupaa/ZLib.js/wiki/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
