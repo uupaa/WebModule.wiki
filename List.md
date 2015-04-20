@@ -20,10 +20,10 @@ WebModule フォーマットで作成したモジュールの一覧です。
 |-------------------------------|---------------|-------------------------------------------------|
 | [Atlas.js][]                  | B--K          | Create texture atlas                            |
 | [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
-| [Codec.js][]                  | BWNK          | UTF8, Base64, Doubler, MessagePack, Zlib(inflate) <br />APNG Decoder, Endian, TypedArray ⇔ String |
+| [Codec.js][]                  | BWNK          | UTF8, Base64, Endian, TypedArray ⇔ String      |
 | [Doubler.js][]                | BWNK          | UTF16 and SQLite Safe packer                    |
 | [Easing.js][]                 | BWNK          | Easing functions                                |
-| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), Adler32, xxHash, Murmur, CRC32 |
+| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), <br />Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            | BWNK          | MessagePack                                     |
 | [Perf.js][]                   | B--K          | Performance monitor                             |
 | [PNG.js][]                    | BWNK          | PNG/APNG decode                                 |
@@ -85,6 +85,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
