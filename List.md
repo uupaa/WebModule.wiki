@@ -22,6 +22,7 @@ There is also a Browser and io.js dedicated module.
 | [Hash.js][]                   | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            | BWIN     | MessagePack                                    |
 | [PageVisibilityEvent.js][]    | B__N     | Page Visibility Event                          |
+| [Perf.js][]                   | B__N     | Performance monitor                            |
 | [PNG.js][]                    | BWIN     | PNG/APNG decode                                |
 | [Random.js][]                 | BWIN     | Random with seed. possible to reproduce        |
 | [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
@@ -29,7 +30,6 @@ There is also a Browser and io.js dedicated module.
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
 | [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
 | [ZLib.js][]                   | BWIN     | ZLib                                           |
-| [Perf.js][]                   | B__N     | Performance monitor                            |
 
 ## find other WebModules
 
@@ -76,6 +76,7 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
