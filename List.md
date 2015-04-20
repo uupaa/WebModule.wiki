@@ -1,36 +1,36 @@
-## サポートしている動作環境と、機能の提供について
+# Module List
 
 WebModule フォーマットで書かれたモジュールは様々な環境における読み込みと動作の保証がされていますが、Browser や Node.js(io.js) に特化したモジュールなど、特定の環境でしか機能しないものもあります。
 
-## Module List
+- Supports
+    - B is Browser
+    - W is WebWorkers
+    - I is io.js (node.js)
+    - N is nw.js (node-webkit)
 
-| Modules                       | Browser | Worker | io.js | nw  | Function                                       |
-|-------------------------------|---------|--------|-------|-----|------------------------------------------------|
-| [Atlas.js][]                  | YES     |        |       | YES | Create texture atlas                           |
-| [Clock.js][]                  | YES     | YES    | YES   | YES | Master/Base Clock, Virtual timer               |
-| [Codec.js][]                  | YES     | YES    | YES   | YES | UTF8, Base64, Endian, TypedArray/String        |
-| [Doubler.js][]                | YES     | YES    | YES   | YES | UTF16 and SQLite Safe packer                   |
-| [Easing.js][]                 | YES     | YES    | YES   | YES | Easing functions                               |
-| [Hash.js][]                   | YES     | YES    | YES   | YES | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
-| [MessagePack.js][]            | YES     | YES    | YES   | YES | MessagePack                                    |
-| [Perf.js][]                   | YES     |        |       | YES | Performance monitor                            |
-| [PNG.js][]                    | YES     | YES    | YES   | YES | PNG/APNG decode                                |
-| [Random.js][]                 | YES     | YES    | YES   | YES | Random with seed. possible to reproduce        |
-| [Spec.js][]                   | YES     | YES    | YES   | YES | Browser Detection, Mobile Device Spec          |
-| [Task.js][]                   | YES     | YES    | YES   | YES | Sync/Async/Sirial/Pallalel task, Junction      |
-| [Thread.js][]                 | YES     | YES    |       | YES | Thread, ThreadPool, WebWorker, MessageChannel  |
-| [UTF8.js][]                   | YES     | YES    | YES   | YES | UTF16/UTF8                                     |
-| [ZLib.js][]                   | YES     | YES    | YES   | YES | ZLib                                           |
+| WebModule                     | Supports | Function                                       |
+|-------------------------------|----------|------------------------------------------------|
+| [Atlas.js][]                  | B__N     | Create texture atlas                           |
+| [ChromeTrigger.js][]          | B___     | WebIntent, Reopen the web page in Chrome for Android |
+| [Clock.js][]                  | BWIN     | Master/Base Clock, Virtual timer               |
+| [Codec.js][]                  | BWIN     | UTF8, Base64, Endian, TypedArray/String        |
+| [Doubler.js][]                | BWIN     | UTF16 and SQLite Safe packer                   |
+| [Easing.js][]                 | BWIN     | Easing functions                               |
+| [Hash.js][]                   | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
+| [MessagePack.js][]            | BWIN     | MessagePack                                    |
+| [PageVisibilityEvent.js][]    | B__N     | Page Visibility Event                          |
+| [PNG.js][]                    | BWIN     | PNG/APNG decode                                |
+| [Random.js][]                 | BWIN     | Random with seed. possible to reproduce        |
+| [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
+| [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
+| [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
+| [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
+| [ZLib.js][]                   | BWIN     | ZLib                                           |
+| [Perf.js][]                   | B__N     | Performance monitor                            |
 
-以下は、ブラウザ および node-webkit での動作に特化したモジュールです。
+## find other WebModules
 
-| Modules                       | browser | worker | io.js | nw  | Function                                        |
-|-------------------------------|---------|--------|-------|-----|-------------------------------------------------|
-| [ChromeTrigger.js][]          | YES     |        |       |     | WebIntent, Reopen the web page in Chrome for Android |
-| [PageVisibilityEvent.js][]    | YES     |        |       | YES | Page Visibility Event                           |
-
-
-ここに記載のない WebModule は `$ npm search webmodule` で検索できます。
+`$ npm search webmodule`
 
 
 <!--
