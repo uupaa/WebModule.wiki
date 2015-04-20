@@ -1,4 +1,4 @@
-# Module List
+# Module list
 
 WebModule フォーマットで書かれたモジュールは様々な環境における読み込みと動作の保証がされていますが、Browser や Node.js(io.js) に特化したモジュールなど、特定の環境でしか機能しないものもあります。
 
