@@ -1,12 +1,15 @@
 # Module list
 
-WebModule フォーマットで書かれたモジュールは様々な環境における読み込みと動作の保証がされていますが、Browser や Node.js(io.js) に特化したモジュールなど、特定の環境でしか機能しないものもあります。
+Modules written in WebModule format will work in a variety of environments,
+There is also a Browser and Node.js (io.js) dedicated module.  
+> WebModule フォーマットで書かれたモジュールは様々な環境で動作しますが、
+> Browser や Node.js(io.js) 専用のモジュールも存在します。
 
 - Supports
-    - B is Browser
-    - W is WebWorkers
-    - I is io.js (node.js)
-    - N is nw.js (node-webkit)
+    - **B**: Browser
+    - **W**: WebWorkers
+    - **I**: io.js (node.js)
+    - **N**: nw.js (node-webkit)
 
 | WebModule                     | Supports | Function                                       |
 |-------------------------------|----------|------------------------------------------------|
@@ -73,6 +76,7 @@ WebModule フォーマットで書かれたモジュールは様々な環境に�
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
