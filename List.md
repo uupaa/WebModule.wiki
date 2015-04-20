@@ -3,12 +3,12 @@
 Modules written in WebModule format will work in a variety of environments,
 There is also a Browser and Node.js (io.js) dedicated module.  
 > WebModule フォーマットで書かれたモジュールは様々な環境で動作しますが、
-> Browser や Node.js(io.js) 専用のモジュールも存在します。
+> Browser や io.js 専用のモジュールも存在します。
 
 - Supports
     - **B**: Browser
     - **W**: WebWorkers
-    - **I**: io.js (node.js)
+    - **I**: io.js and node.js
     - **N**: nw.js (node-webkit)
 
 | WebModule                     | Supports | Function                                       |
