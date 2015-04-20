@@ -1,49 +1,36 @@
 ## サポートしている動作環境と、機能の提供について
 
-WebModule フォーマットで書かれたモジュールは、様々な環境における読み込みと動作の保証がされていますが、Browserに特化したモジュールや Node.jsに特化したモジュールなど、特定の環境でしか機能しないものもあります。
-
-以下は、各モジュールが機能を提供している動作環境についての説明です。
-
-| Support |                                                        |
-|---------|---------------------------------------------------------|
-| B---    | Browser (UI Thread) 向けに機能を提供しています            |
-| -W--    | WebWorkers (Worker Thread) 向けに機能を提供しています     |
-| --N-    | Node.js 向けに機能を提供しています                        |
-| ---K    | node-webkit 向けに機能を提供しています                    |
-
+WebModule フォーマットで書かれたモジュールは様々な環境における読み込みと動作の保証がされていますが、Browser や Node.js(io.js) に特化したモジュールなど、特定の環境でしか機能しないものもあります。
 
 ## Module List
 
-WebModule フォーマットで作成したモジュールの一覧です。
+| Modules                       | Browser | Worker | io.js | nw  | Function                                       |
+|-------------------------------|---------|--------|-------|-----|------------------------------------------------|
+| [Atlas.js][]                  | YES     |        |       | YES | Create texture atlas                           |
+| [Clock.js][]                  | YES     | YES    | YES   | YES | Master/Base Clock, Virtual timer               |
+| [Codec.js][]                  | YES     | YES    | YES   | YES | UTF8, Base64, Endian, TypedArray/String        |
+| [Doubler.js][]                | YES     | YES    | YES   | YES | UTF16 and SQLite Safe packer                   |
+| [Easing.js][]                 | YES     | YES    | YES   | YES | Easing functions                               |
+| [Hash.js][]                   | YES     | YES    | YES   | YES | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
+| [MessagePack.js][]            | YES     | YES    | YES   | YES | MessagePack                                    |
+| [Perf.js][]                   | YES     |        |       | YES | Performance monitor                            |
+| [PNG.js][]                    | YES     | YES    | YES   | YES | PNG/APNG decode                                |
+| [Random.js][]                 | YES     | YES    | YES   | YES | Random with seed. possible to reproduce        |
+| [Spec.js][]                   | YES     | YES    | YES   | YES | Browser Detection, Mobile Device Spec          |
+| [Task.js][]                   | YES     | YES    | YES   | YES | Sync/Async/Sirial/Pallalel task, Junction      |
+| [Thread.js][]                 | YES     | YES    |       | YES | Thread, ThreadPool, WebWorker, MessageChannel  |
+| [UTF8.js][]                   | YES     | YES    | YES   | YES | UTF16/UTF8                                     |
+| [ZLib.js][]                   | YES     | YES    | YES   | YES | ZLib                                           |
 
-| Modules                       | Support       | Function                                        |
-|-------------------------------|---------------|-------------------------------------------------|
-| [Atlas.js][]                  | B--K          | Create texture atlas                            |
-| [Clock.js][]                  | BWNK          | Master/Base Clock, Virtual timer                |
-| [Codec.js][]                  | BWNK          | UTF8, Base64, Endian, TypedArray ⇔ String      |
-| [Doubler.js][]                | BWNK          | UTF16 and SQLite Safe packer                    |
-| [Easing.js][]                 | BWNK          | Easing functions                                |
-| [Hash.js][]                   | BWNK          | MD5, SHA1, HMAC(MD5, SHA1), <br />Adler32, xxHash, Murmur, CRC32 |
-| [MessagePack.js][]            | BWNK          | MessagePack                                     |
-| [Perf.js][]                   | B--K          | Performance monitor                             |
-| [PNG.js][]                    | BWNK          | PNG/APNG decode                                 |
-| [Random.js][]                 | BWNK          | Random with seed. possible to reproduce         |
-| [Spec.js][]                   | BWNK          | Browser Detection, Mobile Device Spec           |
-| [Task.js][]                   | BWNK          | Sync/Async/Sirial/Pallalel task, Junction       |
-| [Thread.js][]                 | BW-K          | Thread, ThreadPool, WebWorker, MessageChannel   |
-| [ZLib.js][]                   | BWNK          | ZLib                                            |
+以下は、ブラウザ および node-webkit での動作に特化したモジュールです。
 
-### 特殊モジュール
-
-特定の環境に特化したモジュールの一覧です。
-
-| Modules                       | Support       | Function                                        |
-|-------------------------------|---------------|-------------------------------------------------|
-| [ChromeTrigger.js][]          | B---          | WebIntent, Reopen the web page in Chrome for Android |
-| [PageVisibilityEvent.js][]    | B---          | Page Visibility Event                           |
+| Modules                       | browser | worker | io.js | nw  | Function                                        |
+|-------------------------------|---------|--------|-------|-----|-------------------------------------------------|
+| [ChromeTrigger.js][]          | YES     |        |       |     | WebIntent, Reopen the web page in Chrome for Android |
+| [PageVisibilityEvent.js][]    | YES     |        |       | YES | Page Visibility Event                           |
 
 
-上記の表にない WebModule は `$ npm search webmodule` で検索することができます。
+ここに記載のない WebModule は `$ npm search webmodule` で検索できます。
 
 
 <!--
@@ -81,6 +68,7 @@ WebModule フォーマットで作成したモジュールの一覧です。
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+[UTF8.js]: https://github.com/uupaa/UTF8.js/wiki/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/wiki/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
