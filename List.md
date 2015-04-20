@@ -1,7 +1,7 @@
 # Module list
 
 Modules written in WebModule format will work in a variety of environments,
-There is also a Browser and Node.js (io.js) dedicated module.  
+There is also a Browser and io.js dedicated module.  
 > WebModule フォーマットで書かれたモジュールは様々な環境で動作しますが、
 > Browser や io.js 専用のモジュールも存在します。
 
