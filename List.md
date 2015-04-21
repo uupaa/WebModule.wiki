@@ -14,9 +14,9 @@ There is also a Browser and io.js dedicated module.
 | WebModule                     | Supports | Function                                       |
 |-------------------------------|----------|------------------------------------------------|
 | [Atlas.js][]                  | B__N     | Create texture atlas                           |
+| [Base64.js][]                 | BWIN     | Base64                                         |
 | [ChromeTrigger.js][]          | B___     | WebIntent, Reopen the web page in Chrome for Android |
 | [Clock.js][]                  | BWIN     | Master/Base Clock, Virtual timer               |
-| [Codec.js][]                  | BWIN     | UTF8, Base64, Endian, TypedArray/String        |
 | [Doubler.js][]                | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 | BWIN     | Easing functions                               |
 | [Hash.js][]                   | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
@@ -28,7 +28,7 @@ There is also a Browser and io.js dedicated module.
 | [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
 | [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
-| [TypedArray.js][]             | BWIN     | TypedArray utility                             |
+| [TypedArray.js][]             | BWIN     | TypedArray and Endian utility                  |
 | [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
 | [ZLib.js][]                   | BWIN     | ZLib                                           |
 
@@ -60,8 +60,8 @@ There is also a Browser and io.js dedicated module.
  -->
 
 [Atlas.js]: https://github.com/uupaa/Atlas.js/wiki/
+[Base64.js]: https://github.com/uupaa/Base64.js/wiki/
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
-[Codec.js]: https://github.com/uupaa/Codec.js/wiki/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
@@ -78,6 +78,7 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
