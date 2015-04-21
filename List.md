@@ -28,6 +28,7 @@ There is also a Browser and io.js dedicated module.
 | [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
 | [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
+| [TypedArray.js][]             | BWIN     | TypedArray utility                             |
 | [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
 | [ZLib.js][]                   | BWIN     | ZLib                                           |
 
@@ -71,11 +72,13 @@ There is also a Browser and io.js dedicated module.
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
+[TypedArray.js]: https://github.com/uupaa/TypedArray.js/wiki/
 [UTF8.js]: https://github.com/uupaa/UTF8.js/wiki/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/wiki/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
