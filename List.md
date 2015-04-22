@@ -29,6 +29,7 @@ There is also a Browser and io.js dedicated module.
 | [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
 | [TypedArray.js][]             | BWIN     | TypedArray and Endian utility                  |
+| [URI.js][]                    | BWIN     | URL parse and build                             |
 | [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
 | [ZLib.js][]                   | BWIN     | ZLib                                           |
 
@@ -56,7 +57,6 @@ There is also a Browser and io.js dedicated module.
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
 | [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
-| [WMURL.js][]                  | BWN--         | URL parse and build                             |
  -->
 
 [Atlas.js]: https://github.com/uupaa/Atlas.js/wiki/
@@ -73,11 +73,13 @@ There is also a Browser and io.js dedicated module.
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 [TypedArray.js]: https://github.com/uupaa/TypedArray.js/wiki/
+[URI.js]: https://github.com/uupaa/URI.js/wiki/
 [UTF8.js]: https://github.com/uupaa/UTF8.js/wiki/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/wiki/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+
 
 
 
