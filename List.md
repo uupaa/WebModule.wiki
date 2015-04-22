@@ -26,10 +26,11 @@ There is also a Browser and io.js dedicated module.
 | [PNG.js][]                    | BWIN     | PNG/APNG decode                                |
 | [Random.js][]                 | BWIN     | Random with seed. possible to reproduce        |
 | [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
+| [Sort.js][]                   | BWIN     | Sort functions                                 |
 | [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
 | [TypedArray.js][]             | BWIN     | TypedArray and Endian utility                  |
-| [URI.js][]                    | BWIN     | URL parse and build                             |
+| [URI.js][]                    | BWIN     | URL parse and build                            |
 | [UTF8.js][]                   | BWIN     | UTF16/UTF8                                     |
 | [ZLib.js][]                   | BWIN     | ZLib                                           |
 
@@ -52,7 +53,6 @@ There is also a Browser and io.js dedicated module.
 | [Random.js][]                 | BWN--         | 再現性のある乱数生成器                          |
 | [Ruby.js][]                   | BWN--         | Array, String, Number のユティリティ機能        |
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
-| [Sort.js][]                   | BWN--         | Natソート, ランダムソート                       |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
 | [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
@@ -70,6 +70,7 @@ There is also a Browser and io.js dedicated module.
 [Perf.js]: https://github.com/uupaa/Perf.js/wiki/
 [PNG.js]: https://github.com/uupaa/PNG.js/wiki/
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
+[Sort.js]: https://github.com/uupaa/Sort.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 [TypedArray.js]: https://github.com/uupaa/TypedArray.js/wiki/
@@ -79,17 +80,4 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
-
-
-
-
-
-
-
-
-
-
-
-
-
 
