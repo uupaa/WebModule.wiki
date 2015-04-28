@@ -39,7 +39,7 @@ WebModule idiom version 2 は各プラットフォームにおいて以下のよ
 
 ## ES6 and modules
 ES6 Module スコープ内はデフォルトで strict モードになります。  
-また strict モードにおいて this は undefined になるため、WebModule idiom version 2 の `((this ││ 0).self ││ global)` がエラーになる環境([BABELのインタプリタモード](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B))も存在します。
+また strict モードにおいて this は undefined になるため、WebModule idiom version 2 の `((this ││ 0).self ││ global)` が[エラーになる環境](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B)も存在します。
 
 ```js
 (function(global) {
