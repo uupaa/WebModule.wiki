@@ -1,4 +1,4 @@
-WebModule idiom は、どこでも動くJavaScriptコードを記述するためのイディオム(トリックの一種)です。
+WebModule idiom は、どこでも動くJavaScriptコードを記述するためのイディオム(トリックの一種)です。  
 WebModule idiom を使うと、各プラットフォームにおけるルートオブジェクト(global object)を獲得する事ができます。 
 
 ## WebModule idiom version 2
