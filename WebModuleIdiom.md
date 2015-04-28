@@ -39,28 +39,26 @@ WebModule idiom version 2 は各プラットフォームにおいて以下のよ
 
 ## ES6 and modules
 ES6 Module スコープ内はデフォルトで strict モードになります。  
-また strict モードにおいて this は undefined になるため、Version 2 の書き方が利用できないケースもあります。
+また strict モードにおいて this は undefined になるため、WebModule idiom version 2 の `((this ││ 0).self ││ global)` がエラーになる環境([BABELのインタプリタモード](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B))も存在します。
 
 ```js
-// ここは strict mode です
+(function(global) {
+"use strict";
 
-export default class MyModule {
-    constructor() {
-    }
-    say(msg) {
-        console.log(msg); // ここも strict mode です
-    }
-};
+
+})((this || 0).self || global); // -> Error "global" is not defined.
 ```
 
-`var global = global || self;` を使うと、適当な場所で global オブジェクトを獲得する事ができます。
+そのような場合は `var global = global || self;` を使うと[問題の解決が可能](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=var%20global%20%3D%20global%20%7C%7C%20self%3B%0A%0A(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)(global)%3B%0A)な場合があります。
 
 ```js
 var global = global || self;
 
 (function(global) {
+"use strict";
 
 
 })(global);
 ```
+
 
