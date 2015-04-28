@@ -39,7 +39,7 @@ WebModule idiom version 2 は各プラットフォームにおいて以下のよ
 
 ## ES6 and modules
 ES6 Module スコープ内はデフォルトで strict モードになります。  
-また strict モードにおいては this は undefined になります。
+また strict モードにおいて this は undefined になるため、Version 2 の書き方が利用できないケースもあります。
 
 ```js
 // ここは strict mode です
