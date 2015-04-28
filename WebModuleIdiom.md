@@ -8,7 +8,7 @@ version 1 は以前の書き方です、現在は version 2 のスタイルが�
 (function(global) {
 "use strict";
 
-global["Foo"].say("hello");
+// global["MyModule"].say("hello");
 
 })(this.self || global);
 ```
@@ -18,7 +18,7 @@ global["Foo"].say("hello");
 (function(global) {
 "use strict";
 
-global["Foo"].say("hello");
+// global["MyModule"].say("hello");
 
 })((this || 0).self || global);
 ```
@@ -42,8 +42,8 @@ ES6 Module スコープ内はデフォルトで strict モードになります�
 export default class MyModule {
     constructor() {
     }
-    say() {
-        // ここも strict mode です
+    say(msg) {
+        console.log(msg); // ここも strict mode です
     }
 };
 ```
@@ -54,7 +54,8 @@ export default class MyModule {
 var global = global || self;
 
 (function(global) {
-    ;
+
+
 })(global);
 ```
 
