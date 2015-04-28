@@ -1,7 +1,19 @@
-WebModule idiom はどこでも動くJavaScriptコードを記述するためのイディオムです。  
-以下のように記述することで、各プラットフォームにおけるルートオブジェクト(global object)を獲得する事ができます。
+WebModule idiom はどこでも動くJavaScriptコードを記述するためのイディオム(トリックの一種)です。
 
-version 1 は以前の書き方です、現在は version 2 のスタイルが使われています。
+以下のように記述することで、各プラットフォームにおけるルートオブジェクト(global object)を獲得する事ができます。  
+2014〜2015年は version 2 のスタイルが使われています。
+
+```js
+// WebModule idiom version 2
+(function(global) {
+"use strict";
+
+// global["MyModule"].say("hello");
+
+})((this || 0).self || global);
+```
+
+以下は、2013年に使用されていた古い書き方(version 1)です。
 
 ```js
 // WebModule idiom version 1
@@ -13,15 +25,7 @@ version 1 は以前の書き方です、現在は version 2 のスタイルが�
 })(this.self || global);
 ```
 
-```js
-// WebModule idiom version 2
-(function(global) {
-"use strict";
 
-// global["MyModule"].say("hello");
-
-})((this || 0).self || global);
-```
 
 WebModule idiom version 2 は各プラットフォームにおいて以下のように評価されます。
 
