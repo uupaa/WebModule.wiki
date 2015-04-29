@@ -1,4 +1,5 @@
-[WebModule](./WebModule) は巨大な建造物を安全に建築する方法を示した工法(フォーマット)です。  
+[WebModule](./WebModule) は巨大な建造物を安全に建築する方法を示した工法(フォーマット)です。
+
 あなたは、そびえ立つ[九龍城](https://www.google.co.jp/search?q=%E4%B9%9D%E9%BE%8D%E5%9F%8E&safe=off&es_sm=91&source=lnms&tbm=isch&sa=X&ei=XMerVKfYG4ezmwX73YDICQ&ved=0CAgQ_AUoAQ&biw=1136&bih=737)のように、継ぎ足し継ぎ足しが繰り返され、「もう一体どこから手を付けたら…」「なぜ動いているのかが不思議」なコードの山と対峙し、途方に暮れた事はありませんか?  
 
 ## WebModule が提供するもの
