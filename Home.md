@@ -17,15 +17,18 @@ WebModule は、
 
 まずは、WebModule の [スライド](http://uupaa.github.io/Slide/slide/WebModule/index.html) と [概要](./Overview) をご覧ください。
 
-WebModule をベースとしたモジュールを開発する具体的な流れについては [Workflow](./Workflow)([日本語](./Workflow_ja)) を、
-考え方については [Zen](./Zen) を、
+WebModule をベースとしたモジュールを開発する具体的な流れについては [Workflow](./Workflow)([日本語](./Workflow_ja)) と
+[考え方](./Zen) を、
 WebModuleで書かれたモジュールの一覧は [Module list](./List) を参照してください。
 
 ## WebModule の目的
 
-WebModule の目的は、[AMD や CommonJS](./CodePattern) のようにモジュールローダーが読み込めるようにソースコードをラップする方法を提供したり、モジュールローダーライブラリを提供することではありません。  
+WebModule は、モジュール作成後のライフサイクルも含めた保守と品質管理、コンテンツ作成のためのワークフローを大きく前進させる確かなソリューション、JavaScript の開発に有用と思われる[パターン](./WebModulePattern)や[イディオム](./WebModuleIdiom)を提供することです。
 
-モジュールのメンテナンスビリティや、作成後のライフサイクルも含めた品質管理、コンテンツ作成のためのワークフローを大きく前進させる確かなソリューションと、[JavaScript の開発に有用と思われるアイデアやイディオム](./CodePattern)を提供することです。
+WebModule はモジュールローダー機能を提供したり、モジュールローダーが読み込めるようなコードの書き方をレクチャーするといったものではありません。  
+
+
+
 
 ## ぜひ取り入れてみてください
 
