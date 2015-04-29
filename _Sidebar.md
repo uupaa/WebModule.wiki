@@ -8,4 +8,4 @@
     - [WebModulePattern](./WebModulePattern)
         - [Idiom](./WebModuleIdiom)
         - [Secondary module](./SecondaryModulePattern)
-- [Module list](./List)
+- [ModuleList](./List)
