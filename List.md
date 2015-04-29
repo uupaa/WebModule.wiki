@@ -1,5 +1,3 @@
-# Module list
-
 Modules written in WebModule format will work in a variety of environments,
 There is also a Browser and io.js dedicated module.  
 > WebModule フォーマットで書かれたモジュールは様々な環境で動作しますが、
