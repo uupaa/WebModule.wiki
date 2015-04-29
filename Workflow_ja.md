@@ -24,7 +24,7 @@
     # Install node-inspector
     $ npm install -g node-inspector
 
-    # Install ndoe.js and npm
+    # Install node.js and npm
     $ brew install node
     $ npm -v
     > 2.0.2
