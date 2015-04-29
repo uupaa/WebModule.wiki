@@ -2,7 +2,7 @@
 
 ## WebModule を使ったモジュール開発のワークフローについて
 
-ここでは、例として ~/workflow ディレクトリ以下に GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを肉付けし、テストし、公開(npm publish)するまでの流れについて説明します。
+ここでは、例として ~/workspace ディレクトリ以下に GitHub 上で作成した MyExample.js リポジトリをクローンし、MyExample.js モジュールを肉付けし、テストし、公開(npm publish)するまでの流れについて説明します。
 
 作業の途中で問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) を参考にしてください。
 
@@ -41,7 +41,7 @@
 2. GitHubで MyExample.js を作成し、~/workspace 以下に WebModule, MyExample.js, node-webkit(または nw) を設置します
 
     ```
-    ~/workflow
+    ~/workspace
         ├── MyExample.js
         ├── node-webkit (または nw)
         └── WebModule
