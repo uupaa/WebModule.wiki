@@ -11,12 +11,12 @@ There is also a Browser and io.js dedicated module.
 
 | WebModule                     | Supports | Function                                       |
 |-------------------------------|----------|------------------------------------------------|
-| [Atlas.js][]                  | B__N     | Create texture atlas                           |
 | [Base64.js][]                 | BWIN     | Base64                                         |
 | [ChromeTrigger.js][]          | B___     | WebIntent, Reopen the web page in Chrome for Android |
 | [Clock.js][]                  | BWIN     | Master/Base Clock, Virtual timer               |
 | [Doubler.js][]                | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 | BWIN     | Easing functions                               |
+| [ES.js][]                     | BWIN     | ES5, ES6, ES7 polyfill, fallback, shims and documents | 
 | [Hash.js][]                   | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            | BWIN     | MessagePack                                    |
 | [PageVisibilityEvent.js][]    | B__N     | Page Visibility Event                          |
@@ -26,6 +26,7 @@ There is also a Browser and io.js dedicated module.
 | [Spec.js][]                   | BWIN     | Browser Detection, Mobile Device Spec          |
 | [Sort.js][]                   | BWIN     | Sort functions                                 |
 | [Task.js][]                   | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
+| [TextureAtlas.js][]           | B__N     | Create texture atlas                           |
 | [Thread.js][]                 | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
 | [TypedArray.js][]             | BWIN     | TypedArray and Endian utility                  |
 | [URI.js][]                    | BWIN     | URL parse and build                            |
@@ -57,11 +58,11 @@ There is also a Browser and io.js dedicated module.
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
  -->
 
-[Atlas.js]: https://github.com/uupaa/Atlas.js/wiki/
 [Base64.js]: https://github.com/uupaa/Base64.js/wiki/
 [Clock.js]: https://github.com/uupaa/Clock.js/wiki/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/
 [Easing.js]: https://github.com/uupaa/Easing.js/wiki/
+[ES.js]: https://github.com/uupaa/ES.js/wiki/
 [Hash.js]: https://github.com/uupaa/Hash.js/wiki/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/wiki/
 [Random.js]: https://github.com/uupaa/Random.js/wiki/
@@ -70,6 +71,7 @@ There is also a Browser and io.js dedicated module.
 [Spec.js]: https://github.com/uupaa/Spec.js/wiki/
 [Sort.js]: https://github.com/uupaa/Sort.js/wiki/
 [Task.js]: https://github.com/uupaa/Task.js/wiki/
+[TextureAtlas.js]: https://github.com/uupaa/TextureAtlas.js/wiki/
 [Thread.js]: https://github.com/uupaa/Thread.js/wiki/
 [TypedArray.js]: https://github.com/uupaa/TypedArray.js/wiki/
 [URI.js]: https://github.com/uupaa/URI.js/wiki/
@@ -78,4 +80,3 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
-
