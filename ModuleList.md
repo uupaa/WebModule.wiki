@@ -12,11 +12,11 @@ There is also a Browser and io.js dedicated module.
 | WebModule                     | Supports | Function                                       |
 |-------------------------------|----------|------------------------------------------------|
 | [Base64.js][]                 | BWIN     | Base64                                         |
-| [ChromeTrigger.js][]          | B___     | WebIntent, Reopen the web page in Chrome for Android |
+| [ChromeTrigger.js][]          | B___     | WebIntent. Reopen the page in Chrome for Android |
 | [Clock.js][]                  | BWIN     | Master/Base Clock, Virtual timer               |
 | [Doubler.js][]                | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 | BWIN     | Easing functions                               |
-| [ES.js][]                     | BWIN     | ES5, ES6, ES7 polyfill, fallback, shims and documents | 
+| [ES.js][]                     | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims | 
 | [Hash.js][]                   | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            | BWIN     | MessagePack                                    |
 | [PageVisibilityEvent.js][]    | B__N     | Page Visibility Event                          |
