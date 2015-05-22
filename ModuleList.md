@@ -9,29 +9,29 @@ There is also a Browser and io.js dedicated module.
     - **I**: io.js and node.js
     - **N**: nw.js (node-webkit)
 
-| GitHub name                   | npm name                      | Supports | Function                                       |
-|-------------------------------|-------------------------------|----------|------------------------------------------------|
-| [Base64.js][]                 | uupaa.base64.js               | BWIN     | Base64                                         |
-| [ChromeTrigger.js][]          | uupaa.chrometrigger.js        | B___     | WebIntent. Reopen the page in Chrome for Android |
-| [Clock.js][]                  | uupaa.clock.js                | BWIN     | Master/Base Clock, Virtual timer               |
-| [Doubler.js][]                | uupaa.doubler.js              | BWIN     | UTF16 and SQLite Safe packer                   |
-| [Easing.js][]                 | uupaa.easing.js               | BWIN     | Easing functions                               |
-| [ES.js][]                     | uupaa.es.js                   | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims | 
-| [Hash.js][]                   | uupaa.hash.js                 | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
-| [MessagePack.js][]            | uupaa.messagepack.js          | BWIN     | MessagePack                                    |
-| [PageVisibilityEvent.js][]    | uupaa.pagevisibilityevent.js  | B__N     | Page Visibility Event                          |
-| [Perf.js][]                   | uupaa.perf.js                 | B__N     | Performance monitor                            |
-| [PNG.js][]                    | uupaa.png.js                  | BWIN     | PNG/APNG decode                                |
-| [Random.js][]                 | uupaa.random.js               | BWIN     | Random with seed. possible to reproduce        |
-| [Spec.js][]                   | uupaa.spec.js                 | BWIN     | Browser Detection, Mobile Device Spec          |
-| [Sort.js][]                   | uupaa.sort.js                 | BWIN     | Sort functions                                 |
-| [Task.js][]                   | uupaa.task.js                 | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
-| [TextureAtlas.js][]           | uupaa.textureatlas.js         | B__N     | Create texture atlas                           |
-| [Thread.js][]                 | uupaa.thread.js               | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
-| [TypedArray.js][]             | uupaa.typedarray.js           | BWIN     | TypedArray and Endian utility                  |
-| [URI.js][]                    | uupaa.uri.js                  | BWIN     | URL parse and build                            |
-| [UTF8.js][]                   | uupaa.utf8.js                 | BWIN     | UTF16/UTF8                                     |
-| [ZLib.js][]                   | uupaa.zlib.js                 | BWIN     | ZLib                                           |
+| GitHub name<br />(npm name)                                          | Supports | Function                                       |
+|----------------------------------------------------------------------|----------|------------------------------------------------|
+| [Base64.js][]                 <br />( uupaa.base64.js )              | BWIN     | Base64                                         |
+| [ChromeTrigger.js][]          <br />( uupaa.chrometrigger.js )       | B___     | WebIntent. Reopen the page in Chrome for Android |
+| [Clock.js][]                  <br />( uupaa.clock.js )               | BWIN     | Master/Base Clock, Virtual timer               |
+| [Doubler.js][]                <br />( uupaa.doubler.js )             | BWIN     | UTF16 and SQLite Safe packer                   |
+| [Easing.js][]                 <br />( uupaa.easing.js )              | BWIN     | Easing functions                               |
+| [ES.js][]                     <br />( uupaa.es.js )                  | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims | 
+| [Hash.js][]                   <br />( uupaa.hash.js )                | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
+| [MessagePack.js][]            <br />( uupaa.messagepack.js )         | BWIN     | MessagePack                                    |
+| [PageVisibilityEvent.js][]    <br />( uupaa.pagevisibilityevent.js ) | B__N     | Page Visibility Event                          |
+| [Perf.js][]                   <br />( uupaa.perf.js )                | B__N     | Performance monitor                            |
+| [PNG.js][]                    <br />( uupaa.png.js )                 | BWIN     | PNG/APNG decode                                |
+| [Random.js][]                 <br />( uupaa.random.js )              | BWIN     | Random with seed. possible to reproduce        |
+| [Spec.js][]                   <br />( uupaa.spec.js )                | BWIN     | Browser Detection, Mobile Device Spec          |
+| [Sort.js][]                   <br />( uupaa.sort.js )                | BWIN     | Sort functions                                 |
+| [Task.js][]                   <br />( uupaa.task.js )                | BWIN     | Sync/Async/Sirial/Pallalel task, Junction      |
+| [TextureAtlas.js][]           <br />( uupaa.textureatlas.js )        | B__N     | Create texture atlas                           |
+| [Thread.js][]                 <br />( uupaa.thread.js )              | BW_N     | Thread, ThreadPool, WebWorker, MessageChannel  |
+| [TypedArray.js][]             <br />( uupaa.typedarray.js )          | BWIN     | TypedArray and Endian utility                  |
+| [URI.js][]                    <br />( uupaa.uri.js )                 | BWIN     | URL parse and build                            |
+| [UTF8.js][]                   <br />( uupaa.utf8.js )                | BWIN     | UTF16/UTF8                                     |
+| [ZLib.js][]                   <br />( uupaa.zlib.js )                | BWIN     | ZLib                                           |
 
 ## find other WebModules
 
