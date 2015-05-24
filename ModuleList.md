@@ -6,7 +6,7 @@ There is also a Browser and io.js dedicated module.
 - Supports
     - **B**: Browser
     - **W**: WebWorkers
-    - **I**: io.js and node.js
+    - **I**: io.js (Node.js)
     - **N**: nw.js (node-webkit)
 
 | GitHub name<br />npm name                                          | Supports | Function                                       |
