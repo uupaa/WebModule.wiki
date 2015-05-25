@@ -1,5 +1,5 @@
 
-`npm run setup` コマンドを実行し、MyExample.js に必要なファイルをコピーします
+`npm run setup` コマンドを実行し MyExample.js ティレクトリに必要なファイルをコピーします
 
 ```sh
 $ cd ~/workspace/MyExample.js
