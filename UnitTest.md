@@ -4,8 +4,27 @@ WebModule にはテストランナーが付属しており、Browser, WebWorkers
 コード( lib/MyExample.js )を修正したら、品質の確認とテストを行います。
 
 [`npm start`](./npm-run-scripts#npm-start) で簡易httpサーバを起動し、その後に [`npm t`](./npm-run-scripts#npm-t) とタイプすることでビルドとテストが行われます。
+テスト対象は `lib/MyExample.js` と `release/MyExample.*.min.js` です。
 
 テスト用のページには http://localhost:8000/MyExample.js/test/index.html からアクセスできます。
+
+## テストが行われる順番について
+最初に `test/node.js` による Node.js のテストが走り、  
+次に `test/index.html` と `test/worker.js` を使ったブラウザのテストが始まります。
+
+- テストは最初 `lib/MyExample.js` に対して node → browser → worker の順番で行い、次に `release/MyExample.*.min.js` に対して行います
+
+- テスト成功でブラウザの画面が緑に、失敗で赤くなります
+
+- [Closure Compiler][] による `MyExample.*.min.js` のコンパイルに失敗している場合も赤くなります
+
+- Closure Compiler の ADVANCED_OPTIMIZATIONS MODE に対応したコードを記述していない場合もコンパイルに失敗します。
+    - これについては以下の原因が考えられます
+        1. `function SomeAPI() { return { foo: 123 }; }` のように記述している場合は、識別子 foo がコンパイラによりリネームされ解決できなくなっている可能性があります。
+            解決するには、minify されているコードを展開し、コンパイル前のコードと照らし合わせを行います
+            - `MyExample.*.min.js` を DevTools 上で開き、Minify されているコードを展開(`{ }`をクリック)します
+            - ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
+        2. リネームされたくない名前やプロパティは `global.MyExample.hoge = 1;` ではなく `global["MyExample"]["hoge"] = 1;` のように保護してください。
 
 
 
@@ -102,6 +121,5 @@ function testMyExample_async(test, pass, miss) {
     }, 1000);
 }
 ```
-
 
 
