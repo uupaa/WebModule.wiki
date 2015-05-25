@@ -1,5 +1,6 @@
+GitHub でつくりたての MyExample.js は素の状態です。色々と不足しています。
 
-`npm run setup` コマンドを実行し MyExample.js ティレクトリに必要なファイルをコピーします
+`npm run setup` コマンドを実行し MyExample.js ティレクトリ以下に必要なファイルを設置します。
 
 ```sh
 $ cd ~/workspace/MyExample.js
