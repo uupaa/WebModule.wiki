@@ -163,15 +163,26 @@ package.json の dependencies や devDependencies に様々な変更を加える
 
 ## npm start
 
-`npm start` コマンドは 簡易httpサーバを起動します。ポートは 8000 です。
-
+`npm start` コマンドは簡易httpサーバを起動します。ポートは 8000 です。  
 `http://localhost:8000/{モジュール名}.js/test/index.html` でモジュールのテストページにアクセスできます。
+
+サーバを起動した状態で `npm t` コマンドを実行すると、node.js やブラウザ上でテストが走ります。
+
+```sh
+$ npm start
+
+> Python -m SimpleHTTPServer 8000
+```
 
 
 
 ## npm stop
 
 `npm stop` コマンドは簡易httpサーバを終了します。
+
+```sh
+$ npm stop
+```
 
 
 
@@ -292,6 +303,4 @@ __TEST_CASE__   <-- test/testcase.js
 
 update patch version. 0.0.10 -> 0.0.11
 ```
-
-
 
