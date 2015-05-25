@@ -1,7 +1,10 @@
 [package.json](./package.json) の webmodule プロパティ以下を修正することで、ビルドするソースコードの追加や設定の変更が可能です。
 
 追加するソースコードがある場合は `source` に列挙します。配列の順番はそのままソースコードの読み込み順位(優先順位)になります。
- 
+
+
+
+
 
 ```json
   "webmodule": {
@@ -45,6 +48,27 @@
   },
 ```
 
+`npm run min` や `npm run build` コマンドを実行すると `release/MyExample.*.min.js` を生成します。  
+`*` の部分には Browser なら b が、Worker なら w が、Node なら n が入ります。
+
+
+## ビルドに失敗したら
+
+ビルドに失敗した場合は、中間ファイル(`release/.Minify.tmp.js`) を確認してください
+
+package.json に修正を加える事で、ビルドセッティングを変更できます。
+
+デフォルトの設定は以下のようになっています。[minify.js に指定可能な引数](https://github.com/uupaa/WebModule/blob/master/run/minify.js)を参照してください。
+
+```js
+  "scripts": {
+    "min":          "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
+    "build":        "node ../WebModule/run/minify.js --verbose --strict --module"
+  }
+```
+
+
+
 ## 上級者向け設定
 
 以下の設定は、上級者向けです。最初のうちは読み飛ばしてください。
@@ -68,3 +92,4 @@ for (...) {
 //}@mix
 ```
   
+
