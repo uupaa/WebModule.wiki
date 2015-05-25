@@ -37,5 +37,11 @@ $ cd workspace
 $ git clone git@github.com:uupaa/WebModule.git
 ```
 
+```
+$ tree .. -d
 
-
+~/workspace
+    └── WebModule
+           ├...
+           └...
+```
