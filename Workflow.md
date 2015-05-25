@@ -1,73 +1,80 @@
 このエントリでは、開発環境の構築と、お試しモジュール(MyExample.js)を作成し、モジュールを npm に公開する方法について説明します。
 
-1. [開発環境を ~/workspace 以下に構築します](./init)
+## 環境構築
 
-2. [MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./git-clone)
+[開発環境を ~/workspace 以下に構築します](./init)
 
-3. [MyExample.js に必要なファイルを WebModule からコピーします](./npm-run-scripts#npm-run-setup)
+## モジュールを格納するリポジトリを作成する
 
-4. [開発環境の検査と状態を整えます](./Sync)
+[MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./git-clone)
 
-5. package.json を編集します
-    - 他のモジュールを使いたい場合は[依存関係を追記します](./AddDependenciesToPackageJSON)
+## 必要なファイルをコピーする
 
-6. 実装とテストを行います
-    - [lib/MyExample.js](./Implement) を実装します
-    - `npm run lint` で MyExample.js/lib 以下の js ファイルの Syntax を検査できます
-    - test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を行います
+[MyExample.js に必要なファイルを WebModule からコピーします](./npm-run-scripts#npm-run-setup)
 
-7. 十分にテストができたらコードの品質を測定しましょう
-    - `npm run score` でコードの複雑度や品質をチェックするツールが起動し結果がブラウザに表示されます
+## 開発環境を整える
 
+[開発環境の検査と状態を整えます](./npm-run-scripts#npm-run-sync)
 
+## package.json を編集
 
-7. [README.md](./README.md) を更新します
-8. [検索用のキーワード](./AddSearchKeyword) を package.json に埋め込みます。
+package.json を編集します
 
-9. 作成したモジュールを GitHub と npm に登録します
+- [必要なモジュールを追加](./AddDependenciesToPackageJSON)します
+- [ビルドターゲットの設定とモジュールを構成するソースコードを指定](./BuildTarget)します
 
+## 実装とテスト
 
+モジュールの実体は [lib/MyExample.js](./Implement) にあります。
 
-0. 以下のエントリも参照してください
-    1. [npm run script](./npm-run-scripts)
-    2. [トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b)
-
+- 実装を始める前に[実装ポリシー](./Policy) を一読ください
+- `npm run lint` で MyExample.js/lib 以下の js ファイルの Syntax を検査できます
+- 関数を1つ追加するごとに、test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を実施してください
 
 
 
+## カバレッジ
 
+十分にテストができたらコードの品質を測定しましょう。
 
+- `npm run score` でコードの複雑度や品質をチェックするツールが起動し結果がブラウザに表示されます
 
+## README の記述
 
+[README.md](./README.md) を更新します。  
+サンプルコードや API spec などより詳細なドキュメントを書きたい場合は README.md ではなく wiki に記述し README からリンクします。
 
+## 検索キーワードの追加
 
+[検索用のキーワード](./AddSearchKeyword) を package.json に埋め込みます。
 
-
-
-
-### Publish
+## 公開
 
 `npm t`, `npm run lint` や `npm run score` で十分に品質を確保できたら、いよいよ世界に向けて公開です。
 
-公開は簡単です、いつもの git コマンドと `npm publish` を実行するだけです。
+公開は簡単です、いつもの `git push` コマンドと `npm publish` を実行するだけです。
 
 ```sh
+$ npm run patch        <-- 初めての場合はこのコマンドは省略可能
 $ git add .
-$ git commit -m "first commit"
+$ git commit -m "my first WebModule"
 $ git push
 
 $ npm publish
 ```
 
+2回目以降は忘れずに `npm run patch` コマンドを実行し、package.json の patch version を +1 するようにしてください。  
+(これを忘れると npm publish でエラーになります)
 
-### Wiki
+
+## Wiki
 
 公開が終わったらドキュメントを書きましょう。  
 (むしろ最初にドキュメントを書いてからコードを書いても良いでしょう)
 
-ブラウザで `https://github.com/ユーザ名/MyExample.js/wiki` を開き、markdown で Spec や API spec, 動作例を記述してください。
+ブラウザで `https://github.com/{ユーザ名}/MyExample.js/wiki` を開き、Spec や API spec, 動作例を記述してください。書式は Markdown です。
 
-### Congratulations
+## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
 
@@ -123,57 +130,9 @@ $ tree
 ```
 
 
-## Implement module
-
-WebModule では、以下のようなモジュールの設計と実装の目安があります。  
-必ずしもこれらを守る必要はありませんが、善処してください。
-
-- テストが可能なように実装してください。テストがされていないモジュールは使用しないでください
-- 1 つのモジュールに 1 つのクラスが基本です。
-    - [Codec.js](https://github.com/uupaa/Codec.js/tree/master/lib)が行っているように lib/Class1.js, lib/Class2.js のように複数のクラスを実装し Export することもできます
-- 1 つのクラスは 200〜400行程度の適切なボリュームで実装してください
-- 1 つのクラスにメソッドを10個以上持たせないでください。恐らく複雑すぎます、分割してください
-- [WebModuleList][] にあるモジュールも参考にしてください
 
 
 
-//// 時間切れここから続行
-
-
-
-
-
-# Change build target
-
-[package.json](./package.json) の webmodule プロパティ以下を修正することで、ビルドするソースコードの追加や設定の変更が可能です。
-
---------------------------------------------------------------------
-
-# Improve cycle
-
-コード( lib/MyExample.js )を修正したら、品質の確認とテストを行います。
-
-`$ npm start` で簡易httpサーバを起動し、その後に `npm run test` とタイプすることでビルドとテストが実行されます。  
-テスト用のページは http://localhost:8000/MyExample.js/test/index.html でアクセスできます
-
-```sh
-$ npm start             # 簡易httpサーバをポート8000で起動します
-$ npm stop              # 簡易httpサーバを終了します
-$ npm test              # node.js + browser + worker でテストを行います
-$ npm run browser       # ブラウザで lib/MyExample.js をテストします
-$ npm run node          # node.js で lib/MyExample.js をテストします
-$ npm run noded         # --debug-brk オプション付きで node.js で lib/MyExample.js をテストします
-$ npm run sim           # iOS Simulator を起動し Simulator 上で browser + worker のテストを行います
-$ npm run simx          # iOS Simulator を終了します
-$ nw test               # node-webkit で lib/MyExample.js をテストを行います
-
-$ npm run test          # npm run min を実行後に npm run node, npm run browser を実行します
-$ npm run min           # lib/MyExample.js を minify し、release/MyExample.*.min.js を作成します。
-$ npm run build         # lib/MyExample.js と dependencies に記述された依存モジュールのソースコードを一緒にビルドし release/MyExample.*.min.js を作成します
-
-$ npm run hint          # jshint lib/*.js を実行し、ソースコードを静的に検査します
-$ npm run score         # plato によるカバレッジを実施し、スコアをブラウザに表示します。
-```
 
 
 ## Build
