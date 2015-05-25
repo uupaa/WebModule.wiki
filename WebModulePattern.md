@@ -1,3 +1,6 @@
+このページは旧バージョンの内容に基づいています。近日中にリライトを行います。2015-05-26 uupaa
+
+
 このエントリでは、Node.js, WebWorkers, Browser のいずれの環境でも動作し、外部ライブラリに依存せず、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターン WebModulePattern を紹介します。
 
 WebModulePattern 及び [WebModule idiom][] は、[WebModule](./WebModule) の一部です。
