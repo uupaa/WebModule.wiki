@@ -1,77 +1,31 @@
-このエントリでは、
-[WebModule][] version 0.3.x 以上におけるモジュールの開発と利用する際のワークフローについて説明します。
-( [English Version](https://github.com/uupaa/WebModule/wiki/Workflow) )。
+WebModule を使ったモジュールの開発と利用する際のワークフローについて説明します。
+WebModule を部品として利用したい方は、[using WebModule](./UsingWebModule) を参照してください。
 
-0.3.0 以前の古いフォーマットでモジュールを作成している場合は更新が必要です。
-[マイグレーション](https://github.com/uupaa/WebModule/wiki/node-webkit#migration)を参照してください。
+WebModule を使ったモジュールの作成手順は、次のようになります。
 
+1. [モジュールの開発に必要なソフトウェアをインストールします](#setup-a-webmodule)
+2. [GitHub でリポジトリを作成しローカルに clone します](#create-a-new-repository-on-githubcom)
+3. package.json にモジュールの情報を追記します
+4. 実装とテストを行います
+5. 作成したモジュールを GitHub と npm に登録します
 
-WebModule を作成する方は以下のエントリを参照してください。
-WebModule を作成せず、部品として利用したい方は、[using WebModule](./UsingWebModule) を参照してください。
+このエントリでは例として、~/workspace 以下にモジュール開発環境を構築し、npm に公開するまでの流れを説明します。
 
-
-## WebModule で書かれたモジュールの作成手順の概要
-
-1. WebModule とツール一式をローカルにインストールし、[セットアップ](./Setup)を行います。
-2. GitHub 上でモジュールのリポジトリを作成しローカルにリポジトリをクローンします
-3. 実装とテストを行います
-4. 作成したモジュールを GitHub と npm に登録します。依存関係などの情報は設定ファイル(package.json)に記述します
-5. WebModule は package.json に書かれた情報を元にモジュールの依存関係などを自動的に解決します
+作成するモジュール名は MyExample.js です。
 
 
-GitHub/MyExample.js リポジトリを ~/workspace 以下にクローンし、
-肉付けとテストを行い、npm に公開するまでの流れを例に説明していきます。
-
-途中で問題が発生したり手が止まってしまった場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) や
+途中で問題が発生したり、手が止まってしまった場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) や
 [npm run xxx コマンドの使い方](./run-scripts) を参考にしてください。
-
 
 ### Setup a WebModule
 
-最初に [セットアップ](./Setup) を行ってください。
-
-また、uupaa/WebModule を ~/workspace にクローンしてください。
-
-```sh
-$ mkdir ~/workspace
-$ cd workspace
-$ git clone git@github.com:uupaa/WebModule.git
-```
+最初に [セットアップ](./Setup) を行い、WebModule の開発環境を ~/workspace 以下に構築してください。
 
 ### Create a new repository on GitHub.com
 
-GitHub で MyExample.js を作成し、~/workspace 以下に WebModule, MyExample.js を設置します。
+GitHub で MyExample.js を作成し、~/workspace/MyExample.js として clone します。
 
-1. MyExample.js リポジトリを GitHub に作成します
-    - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/) を参考にしてください
-        - (1) ユーザアカウントを選択します
-        - (2) WebModule 名を入力します。 [命名規則](./ModuleName)を参考にしてください
-        - (3) Description を適当に入力します
-        - (4) Initialize this repository with a README をチェックし、ライセンスを選択します。お勧めは MIT ライセンスです
-        - (5) ボタンをクリックしてリポジトリを作成します
-
-        ```
-        Owner                    Repository name
-        +-------------------+   +-------------------+
-        | your account  (1) | / | MyExample.js  (2) |
-        +-------------------+   +-------------------+
-
-        Description (optional)
-        +------------------------------------------------+
-        | my first webmodule  (3)                        |
-        +------------------------------------------------+
-
-        [x] Public
-
-        [x] Initialize this repository with a README  (4)
-        +----------------------+  |  +---------------------------------+
-        |                      |  |  | Add a license: MIT License  (4) |
-        +----------------------+  |  +---------------------------------+
-
-        +------------------------+
-        | Create repository  (5) |
-        +------------------------+
-        ```
+1. [MyExample.js リポジトリを GitHub に作成します](./CreateNewRepositoryOnGitHub)
 
 2.  GitHub 上で作成した MyExample.js リポジトリを ~/workspace 以下にクローンします。
 
@@ -750,3 +704,4 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
+
