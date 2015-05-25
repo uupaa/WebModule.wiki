@@ -45,11 +45,9 @@ There is also a Browser and io.js dedicated module.
 | [Clone.js][]                  | BWN--         | オブジェクトのクローン                          |
 | [DataType.js][]               | BWN--         | DataType conversion                             |
 | [DevtoolsDetector.js][]       | B----         | Detect devtools                                 |
-| [ES.js][]                     | BWN--         | ES5, ES6 の Polyfill                            |
 | [FPSpec.js][]                 | BWN--         | Spec.js の ガラケー版                           |
 | [Matrix2D.js][]               | BWN--         | SVG, Canvas 用の2D Matrix                       |
 | [ParticleBench.js][]          | B----         | FPSの測定と、負荷試験用                         |
-| [Random.js][]                 | BWN--         | 再現性のある乱数生成器                          |
 | [Ruby.js][]                   | BWN--         | Array, String, Number のユティリティ機能        |
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
@@ -58,26 +56,27 @@ There is also a Browser and io.js dedicated module.
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
  -->
 
-[Base64.js]: https://github.com/uupaa/Base64.js/wiki/
-[Clock.js]: https://github.com/uupaa/Clock.js/wiki/
-[Doubler.js]: https://github.com/uupaa/Doubler.js/wiki/
-[Easing.js]: https://github.com/uupaa/Easing.js/wiki/
-[ES.js]: https://github.com/uupaa/ES.js/wiki/
-[Hash.js]: https://github.com/uupaa/Hash.js/wiki/
-[MessagePack.js]: https://github.com/uupaa/MessagePack.js/wiki/
-[Random.js]: https://github.com/uupaa/Random.js/wiki/
-[Perf.js]: https://github.com/uupaa/Perf.js/wiki/
-[PNG.js]: https://github.com/uupaa/PNG.js/wiki/
-[Spec.js]: https://github.com/uupaa/Spec.js/wiki/
-[Sort.js]: https://github.com/uupaa/Sort.js/wiki/
-[Task.js]: https://github.com/uupaa/Task.js/wiki/
-[TextureAtlas.js]: https://github.com/uupaa/TextureAtlas.js/wiki/
-[Thread.js]: https://github.com/uupaa/Thread.js/wiki/
-[TypedArray.js]: https://github.com/uupaa/TypedArray.js/wiki/
-[URI.js]: https://github.com/uupaa/URI.js/wiki/
-[UTF8.js]: https://github.com/uupaa/UTF8.js/wiki/
-[ZLib.js]: https://github.com/uupaa/ZLib.js/wiki/
+[Base64.js]: https://github.com/uupaa/Base64.js/
+[Clock.js]: https://github.com/uupaa/Clock.js/
+[Doubler.js]: https://github.com/uupaa/Doubler.js/
+[Easing.js]: https://github.com/uupaa/Easing.js/
+[ES.js]: https://github.com/uupaa/ES.js/
+[Hash.js]: https://github.com/uupaa/Hash.js/
+[MessagePack.js]: https://github.com/uupaa/MessagePack.js/
+[Random.js]: https://github.com/uupaa/Random.js/
+[Perf.js]: https://github.com/uupaa/Perf.js/
+[PNG.js]: https://github.com/uupaa/PNG.js/
+[Spec.js]: https://github.com/uupaa/Spec.js/
+[Sort.js]: https://github.com/uupaa/Sort.js/
+[Task.js]: https://github.com/uupaa/Task.js/
+[TextureAtlas.js]: https://github.com/uupaa/TextureAtlas.js/
+[Thread.js]: https://github.com/uupaa/Thread.js/
+[TypedArray.js]: https://github.com/uupaa/TypedArray.js/
+[URI.js]: https://github.com/uupaa/URI.js/
+[UTF8.js]: https://github.com/uupaa/UTF8.js/
+[ZLib.js]: https://github.com/uupaa/ZLib.js/
 
-[ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/wiki/
-[PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/wiki/
+[ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
+[PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
