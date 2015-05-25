@@ -1,15 +1,10 @@
-WebModule を使ったモジュール開発のワークフローについて手順を説明します。
+このエントリでは、開発環境の構築と、お試しモジュール(MyExample.js)を作成し、モジュールを npm に公開する方法について説明します。
 
-このエントリでは、MyExample.js モジュールを作成し npm に公開するまでの流れを説明します。また、~/workspace 以下に WebModule の開発環境を構築します。
+1. [開発環境を ~/workspace 以下に構築します](./init)
 
-問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) や [npm run xxx コマンドの使い方](./run-scripts) を参照してください。
+2. [MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./git-clone)
 
-
-1. [開発環境を ~/workspace 以下に構築します](./SetupWebModuleDevelopmentEnvironment)
-
-2. [MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./CreateNewRepositoryOnGitHub)
-
-3. [MyExample.js に必要なファイルを WebModule からコピーします](./CopyFilesFromWebModuleDirectory)
+3. [MyExample.js に必要なファイルを WebModule からコピーします](./npm-run-scripts#npm-run-setup)
 
 4. [開発環境の検査と状態を整えます](./Sync)
 
@@ -17,17 +12,25 @@ WebModule を使ったモジュール開発のワークフローについて手�
     - 他のモジュールを使いたい場合は[依存関係を追記します](./AddDependenciesToPackageJSON)
 
 6. 実装とテストを行います
-    - [lib/MyExample.js に必要なコードを実装します](./ImplMyExample)
+    - [lib/MyExample.js](./Implement) を実装します
+    - `npm run lint` で MyExample.js/lib 以下の js ファイルの Syntax を検査できます
+    - test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を行います
 
-7. 作成したモジュールを GitHub と npm に登録します
-
-
-
-
-
+7. 十分にテストができたらコードの品質を測定しましょう
+    - `npm run score` でコードの複雑度や品質をチェックするツールが起動し結果がブラウザに表示されます
 
 
 
+7. [README.md](./README.md) を更新します
+8. [検索用のキーワード](./AddSearchKeyword) を package.json に埋め込みます。
+
+9. 作成したモジュールを GitHub と npm に登録します
+
+
+
+0. 以下のエントリも参照してください
+    1. [npm run script](./npm-run-scripts)
+    2. [トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b)
 
 
 
@@ -36,124 +39,10 @@ WebModule を使ったモジュール開発のワークフローについて手�
 
 
 
-### Tests
-
-WebModule におけるユニットテストは、test/testcase.js に記述します。  
-WebModule には Browser, WebWorkers, Node.js, node-webkit, iPhone Simurator, Travic CI といった様々な環境で動作するテストランナーが付属しています。
-
-```js
-var ModuleTestMyExample = (function(global) {
-
-var test = new Test("MyExample", {
-        disable:    false,  // テストを無効化します
-        browser:    true,   // Browser でテストします
-        worker:     true,   // WebWorkers でテストします
-        node:       true,   // Node.js でテストします
-        nw:         true,   // node-webkit でテストします
-        button:     true,   // 再テスト用のボタンを HTML 上に追加します
-        both:       true,   // MyExample と MyExample_ の両方をテストします
-        ignoreError:false, // ignore error.
-    }).add([
-        testMyExample_concat,
-    ]);
-
-if (IN_BROWSER || IN_NW) {
-    //test.add([]);
-} else if (IN_WORKER) {
-    //test.add([]);
-} else if (IN_NODE) {
-    //test.add([]);
-}
-
-// --- test cases ------------------------------------------
-function testMyExample_concat(test, pass, miss) {
-
-    var result = {
-            0: new MyExample(   ).concat("a") === "a", // true
-            1: new MyExample("b").concat("b") === "bb" // true
-        };
-
-    if ( /false/.test(JSON.stringify(result, null, 2)) ) {
-        test.done(miss());
-    } else {
-        test.done(pass());
-    }
-}
-
-return test.run().clone();
-
-})((this || 0).self || global);
-```
 
 
-テスト項目を限定したい場合は、 new Test(..., options) の該当する項目を false に指定します。 options.both = true を指定すると、ビルド前のコードとビルド後のコード(minified js)の両方を一度にテストします。
-
-options.ignoreError = true を指定すると、エラーがあってもテストを最後まで実行します。
-
-特定の環境用に追加するには、以下のようにテストコードを追加してください。
-
-```js
-if (IN_BROWSER) {
-    test.add([
-        testMyExample_newTest
-    ]);
-}
-
-function testMyExample_newTest(test, pass, miss) {
-
-    if (テスト成功) {
-        test.done(pass());
-    } else {
-        test.done(miss());
-    }
-}
-```
-
-同期テストだけではなく、非同期テストも行えます。
-
-### Start and Stop server
-
-`npm start` は簡易サーバをポート8000で起動します。
-
-サーバを起動し、`npm t` コマンドを実行すると、ブラウザが立ち上がり、テストが自動的に行われます。
-
-```sh
-$ npm start
-
-> Python -m SimpleHTTPServer 8000
-```
-
-`npm stop` で起動したサーバを停止できます。
 
 
-```sh
-$ npm stop
-```
-
-
-### Update README.md
-
-MyExample.js/README.md を修正します。また、 package.json にモジュールを検索用のキーワードを埋めこみます。  
-
-```json
-{
-  "name": "uupaa.myexample.js",
-  "version": "0.0.0",
-  "description": "My first WebModule.",
-  "url": "https://github.com/uupaa/MyExample.js",
-  "keywords": ["WebModule"],
-    :
-}
-```
-
-`WebModule` キーワードは削らないようにしてください。他の人が貴方のモジュールを検索できなくなります。
-
-
-### Coverage
-
-`npm run lint` で eslint が MyExample.js/lib 以下の js ファイルを検査します。
-
-また、`npm run score` でコードの複雑度や品質をチェックするツールが起動します。
 
 
 ### Publish
@@ -470,4 +359,5 @@ $ open https://github.com/uupaa/MyExample.js/wiki/MyExample
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
+
 
