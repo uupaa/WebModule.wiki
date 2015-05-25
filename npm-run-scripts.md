@@ -188,7 +188,7 @@ $ npm stop
 
 ## npm run min
 
-`npm run min` コマンドはデバッグ用に `lib/*.js` をビルドし、`release/*.min.js` を生成します。
+`npm run min` コマンドはデバッグ用に `lib/*.js` を minify し、`release/*.min.js` を生成します。
 
 `npm run min` コマンドが生成する `*.min.js` には、依存する外部モジュールのコードは同梱されていません。  
 外部モジュールも一緒にビルドするには `npm run build` を使います。
@@ -196,7 +196,15 @@ $ npm stop
 
 ## npm run build
 
-`npm run build` コマンドはリリース用のビルドを行います。 `lib/*.js` と依存関係にある node_modules 以下の `lib/*.js` を取り込んだ形でビルドを行います。
+`npm run build` コマンドはリリース用のビルドを行います。 `lib/*.js` と依存関係にあるモジュールのソースコードを取り込んだ形でビルドを行い、release/*.min.js を生成します。  
+依存関係にあるモジュールの情報は `dependencies` から取得します。
+
+`npm run build` で生成した release/*.min.js は、ほぼ単体で動作が可能なようにビルドされています。
+
+```html
+<script src="../lib/WebModuleGlobal.js"></script>
+<script src="../release/MyExample.b.min.js"></script>  
+```
 
 
 ## npm run watch
