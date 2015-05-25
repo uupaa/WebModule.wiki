@@ -6,7 +6,8 @@
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
-    - [WebModulePattern](./WebModulePattern)
+    - Pattern and Idiom
+        - [Pattern](./WebModulePattern)
         - [Idiom](./WebModuleIdiom)
-        - [Secondary module](./SecondaryModulePattern)
+        - [switch module](./SecondaryModulePattern)
 - [ModuleList](./ModuleList)
