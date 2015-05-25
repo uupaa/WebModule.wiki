@@ -30,3 +30,15 @@ MyExample.js リポジトリを GitHub に作成します
     +------------------------+
     ```
 
+
+作成した MyExample.js リポジトリを ~/workspace 以下に clone してください。
+
+
+```sh
+    > cd ~/workspace
+
+    $ git clone git@github.com:uupaa/MyExample.js.git
+                               ~~~~~
+                               ここにはご自分の GitHub ユーザ名を入力してください。
+```
+
