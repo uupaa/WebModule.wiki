@@ -1,17 +1,23 @@
 `npm publish` が終わったら GitHub/Wiki に Markdown でドキュメントを記述します。
 
-`open https://github.com/uupaa/MyExample.js/wiki/MyExample` コマンドを実行するか、  
-`open test/index.html` でブラウザを開き DevTools のコンソールで `MyExample.help` ENTER とタイプし表示されるリンクをクリックします。
+ブラウザで `https://github.com/uupaa/MyExample.js/wiki/` を開いてください。wiki のトップ(Home)を新しく書き始める事ができます。
 
-wikiページに、MyExample.js の Spec や API spec, 動作例を記述してください。書式は Markdown でお願いします。
+## Home (wiki top)
 
+Home には、MyExample.js の概要や Spec を記述します。MyExample.js で解決したかった事、どんな事に使えるか、何かをするか、そして何かをしないかを記述してください。
 
 ```markdown
-    # MyExample.js
+MyExample.js は、WebModule の機能を説明するためのダミーライブラリです。  
+WebModuleのユーザが初めて作成するモジュールになります。
+```
 
-    MyExample.js は、WebModule の機能を説明するためのダミーライブラリです。
+## MyExample (API Spec)
 
-    ## MyExample
+続いて https://github.com/uupaa/MyExample.js/wiki/MyExample ページを新規に作成します。このページには API Spec を記述していきます。
+
+```markdown
+
+    ## new MyExample
 
     new MyExample(value:Number) は、MyExample クラスのインスタンスを生成します。  
     value には数値を指定します。
@@ -25,36 +31,20 @@ wikiページに、MyExample.js の Spec や API spec, 動作例を記述して�
 
     ## MyExample.prototype.value
 
-    MyExample#value():Number は、[MyExample](#MyExample) で渡された value を返します。
+    MyExample#value:Any はアクセッサです。`this._value` の値を返します。
 
     ```js
-    function MyExample_value() { // @ret Number:
-        return this._value;
-    }
-    ```
+    var my = new MyExample(123);
 
-    ## MyExample.prototype.isNumber
+    console.log(my.value); // 123
 
-    MyExample#isNumber():Boolean は、[MyExample](#MyExample) で渡された value が Number 型なら true を返します。
+    my.value = 2929;
 
-    ```js
-    function MyExample_isNumber() { // @ret Boolean:
-        return typeof this._value === "number";
-    }
-    ```
-
-    ## MyExample.prototype.isInteger
-
-    MyExample#isInteger():Boolean は、[MyExample](#MyExample) で渡された value が Number 型で端数を持たない場合に true を返します。
-
-    ```js
-    function MyExample_isInteger() { // @ret Boolean:
-        return typeof this._value === "number" &&
-               Math.floor(this._value) === this._value;
-    }
+    console.log(my.value); // 2929
     ```
 
 ```
+
 
 ドキュメントの記述が面倒だな… 嫌だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
 
