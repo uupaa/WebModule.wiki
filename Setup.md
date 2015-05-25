@@ -26,3 +26,16 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
 - 必要に応じて nw.js (node-webkit) を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
 
+## ローカル開発環境の構築
+
+WebModule リポジトリをローカルにコピーします。  
+(ここでは ~/workspace 以下に環境を構築します。異なる場合は、随時読み替えてください)
+
+```sh
+$ mkdir ~/workspace
+$ cd workspace
+$ git clone git@github.com:uupaa/WebModule.git
+```
+
+
+
