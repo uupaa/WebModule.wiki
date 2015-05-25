@@ -304,11 +304,20 @@ __TEST_CASE__   <-- test/testcase.js
 
 ## npm run patch
 
-`npm run patch` コマンドは package.json の version プロパティの末尾の番号を +1 します。
+`npm run patch` コマンドは package.json の version プロパティの末尾の番号(パッチバージョン)を +1 します。
 
 ```sh
 > node ../WebModule/run/patch.js
 
 update patch version. 0.0.10 -> 0.0.11
 ```
+
+このような version x.y.z のような3桁のバージョン表記は [Semver](https://www.npmjs.org/doc/misc/semver.html) と呼ばれています。
+
+- x がメジャーバージョン, y がマイナーバージョン, z がパッチバージョンです。
+- 大幅で破壊的な変更を行い、互換性がなくなる修正をしてしまった場合は、x を +1 します。
+- それほどインパクトがない機能の追加や修正を行った場合は場合は、y を +1 します。
+- バグフィックスなど軽微な修正を行った場合は、z を +1 します。
+- package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
+
 
