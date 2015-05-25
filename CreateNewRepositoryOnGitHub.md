@@ -43,3 +43,13 @@ $ git clone git@github.com:uupaa/MyExample.js.git
 ```
 
 
+```
+$ tree -d
+
+~/workspace
+    ├── MyExample.js
+    └── WebModule
+           ├...
+           └...
+```
+
