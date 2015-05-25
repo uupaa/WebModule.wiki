@@ -2,42 +2,56 @@
 
 ## 環境構築
 
-[開発環境を ~/workspace 以下に構築します](./init)
+[開発環境を構築します](./init)。
+
+- 必要なソフトウェアをインストールします
+- ~/workspace 以下に開発環境を構築します
 
 ## モジュールを格納するリポジトリを作成する
 
-[MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./git-clone)
+[リポジトリを作成しクローンします](./git-clone)。
+
+- MyExample.js リポジトリを GitHub で作成します
+- 作成したリポジトリを ~/workspace 以下にクローンします
 
 ## 必要なファイルをコピーする
 
-[MyExample.js に必要なファイルを WebModule からコピーします](./npm-run-scripts#npm-run-setup)
+[必要なファイルをコピーします](./npm-run-scripts#npm-run-setup)
+
+- `npm run setup` コマンドを実行します
+- MyExample.js に必要なファイルを WebModule からコピーします
 
 ## 開発環境を整える
 
-[開発環境の検査と状態を整えます](./npm-run-scripts#npm-run-sync)。
+[開発環境を整えます](./npm-run-scripts#npm-run-sync)。
 
-[ディレクトリ構成](./DirectoryEntry) も参考にしてください。
+- `npm run sync` コマンドを実行します
+- 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行います
+
+開発環境を整えた後は、[このようなディレクトリ構成](./DirectoryEntry)になります。
 
 ## package.json を編集
 
 package.json を編集します
 
-- [必要なモジュールを追加](./AddDependenciesToPackageJSON)します
+- [必要なモジュールを追加](./AddDependencies)します
 - [ビルドターゲットの設定とモジュールを構成するソースコードを指定](./BuildTarget)します
 
 ## 実装とテスト
 
-モジュールの実体は [lib/MyExample.js](./Implement) にあります。
+[lib/MyExample.js](./Implement) をエディタで開き実装を開始します。
 
 - 実装を始める前に[実装ポリシー](./Policy) を一読ください
-- `npm run lint` で MyExample.js/lib 以下の js ファイルの Syntax を検査できます
-- 関数を1つ追加するごとに、test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を実施してください
+- `npm run lint` コマンドで lib/*.js の Syntax を検査できます
+- 関数を1〜2つ追加するごとに、test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を実施してください
 
 ## カバレッジ
 
-十分にテストができたらコードの品質を測定しましょう。[`npm run score`](./Coverage) コマンドで品質を検査するツールが起動します。
+十分にテストができたらコードの[品質を測定します](./Coverage)。
 
-## README の記述
+- `npm run score` コマンドを実行します
+
+## README の修正
 
 モジュールの作成と品質の確認が終わったら、MyExample.js の [README.md](./README.md) を修正します。  
 サンプルコードや API spec などより詳細なドキュメントを書きたい場合は README.md ではなく wiki に記述し README からリンクします。
@@ -85,11 +99,5 @@ $ npm publish
 
 
 
-
-[WebModule]: https://github.com/uupaa/WebModule/wiki/WebModule
-[repositories]: https://github.com/uupaa?tab=repositories
-[Closure Compiler]: https://developers.google.com/closure/compiler/
-[JSHint]: https://www.google.co.jp/search?q=JSHint
-[Plato]: https://github.com/es-analysis/plato
 
 
