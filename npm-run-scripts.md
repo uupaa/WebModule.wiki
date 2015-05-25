@@ -3,68 +3,76 @@ WebModule の package.json には、以下の run-scripts が登録されてい�
 
 ```json
   "scripts": {
-    "setup":    "node ../WebModule/run/setup.js",
-    "sync":     "node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js",
-    "start":    "cd ../; Python -m SimpleHTTPServer 8000 &",
-    "stop":     "killall -- Python -m SimpleHTTPServer 8000; exit 0",
-    "min":      "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
-    "build":    "node ../WebModule/run/minify.js --verbose --strict --keep --module",
-    "watch":    "node ../WebModule/run/watch.js --verbose --run hint",
-    "page":     "node ../WebModule/run/page.js --verbose",
-    "test":     "npm run min; npm run node; npm run browser",
-    "node":     "NODE_ENV=production NODE_PATH=lib node --harmony test/node.js",
-    "noded":    "NODE_ENV=production NODE_PATH=lib node --debug-brk --harmony test/node.js",
-    "browser":  "open http://localhost:8000/Thread.js/test/index.html",
-    "sim":      "node ../WebModule/run/sim.js http://localhost:8000/Thread.js/test/index.html",
-    "simx":     "node ../WebModule/run/sim.js stop",
-    "hint":     "jshint lib/*.js",
-    "score":    "node ../WebModule/run/score.js; open lint/plato/index.html",
-    "patch":    "node ../WebModule/run/patch.js"
+    "sync": "node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js",
+    "min": "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
+    "build": "node ../WebModule/run/minify.js --verbose --strict --keep --release",
+    "watch": "node ../WebModule/run/watch.js --verbose --run hint",
+    "page": "node ../WebModule/run/page.js --verbose",
+    "test": "npm run min; npm run node; npm run browser",
+    "node": "NODE_ENV=production NODE_PATH=lib node --harmony test/node.js",
+    "noded": "NODE_ENV=production NODE_PATH=lib node --debug-brk --harmony test/node.js",
+    "browser": "open http://localhost:8000/ZLib.js/test/index.html",
+    "sim": "node ../WebModule/run/sim.js http://localhost:8000/ZLib.js/test/index.html",
+    "simx": "node ../WebModule/run/sim.js stop",
+    "hint": "eslint lib/*.js",
+    "score": "node ../WebModule/run/score.js; open lint/plato/index.html",
+    "patch": "node ../WebModule/run/patch.js",
+    "setup": "node ../WebModule/run/setup.js",
+    "start": "cd ../; Python -m SimpleHTTPServer 8000 &",
+    "stop": "killall -- Python -m SimpleHTTPServer 8000; exit 0"
   }
 ```
 
 ## npm run setup
 
-`npm run setup` コマンドは必要なファイルをコピーするコマンドです。
+GitHub でつくりたての MyExample.js リポジトリはそのままでは空っぽの状態です。
 
-WebModule を git pull などで更新した後に npm run setup コマンドを実行すると、更新されたファイルを個別に取り込むことができます。
+`npm run setup` を実行すると ~/workspace/WebModue/* のファイルと MyExample.js/* のファイルを比較し、補完/上書きを行います。  
 
-ファイルが既に存在する場合は、 overwrite it? (y/n) が表示されます。 y をタイプすると上書きします。n や enter がタイプされた場合は上書きしません。
+- 不足しているファイルがあれば補完します
+- 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 y をタイプすると上書きします。
+
+このコマンドは何度でも実行が可能で、モジュールのセットアップをやり直す事もできます。
+
+GitHub/WebModule を git pull で更新した後に MyExample.js に移動し `npm run setup` コマンドを実行すると、WebModule 側で行われた更新を、 MyExample.js に反映することができます。
 
 ```sh
-  - repositoryFullName: Thread.js
-  - repositoryName:     Thread
-  - copy source dir:    /Users/obara.takao/oss/my/WebModule/
-  - copy target dir:    /Users/obara.takao/oss/my/Thread.js/
+$ cd ~/workspace/MyExample.js
 
-  overwrite: /Users/obara.takao/oss/my/Thread.js/lint/plato/README.md
-  overwrite: /Users/obara.takao/oss/my/Thread.js/release/README.md
-  overwrite: /Users/obara.takao/oss/my/Thread.js/test/template/browser.html
-  overwrite: /Users/obara.takao/oss/my/Thread.js/test/template/node.js
-  overwrite: /Users/obara.takao/oss/my/Thread.js/test/template/nw.html
-  overwrite: /Users/obara.takao/oss/my/Thread.js/test/template/nw.package.json
-  overwrite: /Users/obara.takao/oss/my/Thread.js/test/template/worker.js
-  overwrite: /Users/obara.takao/oss/my/Thread.js/.gitignore
-  overwrite: /Users/obara.takao/oss/my/Thread.js/.jshintrc
-  overwrite: /Users/obara.takao/oss/my/Thread.js/.npmignore
-  overwrite: /Users/obara.takao/oss/my/Thread.js/.travis.yml
-  overwrite: /Users/obara.takao/oss/my/Thread.js/index.js
-  exists:    /Users/obara.takao/oss/my/Thread.js/lib/Thread.js - overwrite it? (y/n):
-  skip:      /Users/obara.takao/oss/my/Thread.js/lib/Thread.js
-  exists:    /Users/obara.takao/oss/my/Thread.js/test/testcase.js - overwrite it? (y/n):
-  skip:      /Users/obara.takao/oss/my/Thread.js/test/testcase.js
-  exists:    /Users/obara.takao/oss/my/Thread.js/package.json - overwrite it? (y/n):
-  skip:      /Users/obara.takao/oss/my/Thread.js/package.json
-  exists:    /Users/obara.takao/oss/my/Thread.js/README.md - overwrite it? (y/n):
-  skip:      /Users/obara.takao/oss/my/Thread.js/README.md
+$ node ../WebModule/run/setup
 
-  done.
-
-  Available next actions,
-  `$ npm run`        # list up npm run-script
-  `$ npm start`      # start local httpd server
-  `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
+>   - repositoryFullName: MyExample.js
+>   - repositoryName:     MyExample
+>   - copy source dir:    ~/workspace/WebModule/
+>   - copy target dir:    ~/workspace/MyExample.js/
+>
+>   clone:     ~/workspace/MyExample.js/lint/plato/README.md
+>   clone:     ~/workspace/MyExample.js/release/README.md
+>   clone:     ~/workspace/MyExample.js/.gitignore
+>   clone:     ~/workspace/MyExample.js/.jshintrc
+>   clone:     ~/workspace/MyExample.js/.npmignore
+>   clone:     ~/workspace/MyExample.js/.travis.yml
+>   clone:     ~/workspace/MyExample.js/index.js
+>   clone:     ~/workspace/MyExample.js/lib/MyExample.js
+>   clone:     ~/workspace/MyExample.js/test/testcase.js
+>   clone:     ~/workspace/MyExample.js/test/template/
+>                                       :
+>                                       :
+>   clone:     ~/workspace/MyExample.js/package.json
+>   exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
+>   overwrite: ~/workspace/MyExample.js/README.md
+>
+>   done.
+>
+>   Available next actions,
+>   `$ npm run`        # dump WebModule commands
+>   `$ npm start`      # start local httpd server
+>   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
+>   `$ npm t`          # do test
 ```
+
+
+
 
 ## npm run sync
 
@@ -164,6 +172,5 @@ WebModule を git pull などで更新した後に npm run setup コマンドを
 
 update patch version. 0.0.10 -> 0.0.11
 ```
-
 
 
