@@ -1,5 +1,15 @@
 WebModule にはテストランナーが付属しており、Browser, WebWorkers, Node.js, nw.js, iPhone Simurator, Travic CI といった様々な環境で動作します。  
-テストコードは test/testcase.js に記述します。
+ユニットテスト用のコードは test/testcase.js に記述します。
+
+コード( lib/MyExample.js )を修正したら、品質の確認とテストを行います。
+
+[`npm start`](./npm-run-scripts#npm-start) で簡易httpサーバを起動し、その後に [`npm t`](./npm-run-scripts#npm-t) とタイプすることでビルドとテストが行われます。
+
+テスト用のページには http://localhost:8000/MyExample.js/test/index.html からアクセスできます。
+
+
+
+## testcase.js
 
 testcase.js のひな形は以下のようになっています。
 
@@ -92,5 +102,6 @@ function testMyExample_async(test, pass, miss) {
     }, 1000);
 }
 ```
+
 
 
