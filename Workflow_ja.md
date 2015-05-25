@@ -1,273 +1,39 @@
-WebModule を使ったモジュールの開発と利用する際のワークフローについて説明します。
-WebModule を部品として利用したい方は、[using WebModule](./UsingWebModule) を参照してください。
+WebModule を使ったモジュール開発のワークフローについて手順を説明します。
 
-WebModule を使ったモジュールの作成手順は、次のようになります。
+このエントリでは、MyExample.js モジュールを作成し npm に公開するまでの流れを説明します。また、~/workspace 以下に WebModule の開発環境を構築します。
 
-1. [モジュールの開発に必要なソフトウェアをインストールします](#setup-a-webmodule)
-2. [GitHub でリポジトリを作成しローカルに clone します](#create-a-new-repository-on-githubcom)
-3. package.json にモジュールの情報を追記します
-4. 実装とテストを行います
-5. 作成したモジュールを GitHub と npm に登録します
+問題が発生した場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) や [npm run xxx コマンドの使い方](./run-scripts) を参照してください。
 
-このエントリでは例として、~/workspace 以下にモジュール開発環境を構築し、npm に公開するまでの流れを説明します。
 
-作成するモジュール名は MyExample.js です。
+1. [開発環境を ~/workspace 以下に構築します](./SetupWebModuleDevelopmentEnvironment)
 
+2. [MyExample.js リポジトリを GitHub で作成し ~/workspace 以下にクローンします](./CreateNewRepositoryOnGitHub)
 
-途中で問題が発生したり、手が止まってしまった場合は、[トラブルシュート](https://gist.github.com/uupaa/25ea1270f7a37b7e4b2b) や
-[npm run xxx コマンドの使い方](./run-scripts) を参考にしてください。
+3. [MyExample.js に必要なファイルを WebModule からコピーします](./CopyFilesFromWebModuleDirectory)
 
-### Setup a WebModule
+4. [開発環境の検査と状態を整えます](./Sync)
 
-最初に [セットアップ](./Setup) を行い、WebModule の開発環境を ~/workspace 以下に構築してください。
+5. package.json を編集します
+    - 他のモジュールを使いたい場合は[依存関係を追記します](./AddDependenciesToPackageJSON)
 
-### Create a new repository on GitHub.com
+6. 実装とテストを行います
+    - [lib/MyExample.js に必要なコードを実装します](./ImplMyExample)
 
-GitHub で MyExample.js を作成し、~/workspace/MyExample.js として clone します。
+7. 作成したモジュールを GitHub と npm に登録します
 
-1. [MyExample.js リポジトリを GitHub に作成します](./CreateNewRepositoryOnGitHub)
 
-2.  GitHub 上で作成した MyExample.js リポジトリを ~/workspace 以下にクローンします。
-
-    ```sh
-    > cd ~/workspace
 
-    $ git clone git@github.com:uupaa/MyExample.js.git
-                               ~~~~~
-                               ここにはご自分の GitHub ユーザ名を入力してください。
-    ```
 
-3. クローンが終わったら MyExample.js ディレクトリに移動してください
 
-    ```sh
-    $ cd MyExample.js
-    ```
 
-4. ここまでの作業を行うとこのようなディレクトリ構造になっているはずです
 
-    ```
-    $ tree .. -d
 
-    ~/workspace
-        ├── MyExample.js
-        └── WebModule
-               ├...
-               └...
-    ```
 
-5. node-webkit (nw.js) を使う方は、node-webkit の設置も行ってください
 
-    ```
-    $ tree .. -d
 
-    ~/workspace
-        ├── MyExample.js
-        ├── WebModule
-        └── node-webkit (または nw)
-    ```
 
-### Copy WebModule tools and setting files.
 
-`npm run setup` コマンドを実行し、MyExample.js に必要なファイルをコピーします
 
-```sh
-$ cd ~/workspace/MyExample.js
-
-$ node ../WebModule/run/setup
-
->   - repositoryFullName: MyExample.js
->   - repositoryName:     MyExample
->   - copy source dir:    ~/workspace/WebModule/
->   - copy target dir:    ~/workspace/MyExample.js/
->
->   clone:     ~/workspace/MyExample.js/lint/plato/README.md
->   clone:     ~/workspace/MyExample.js/release/README.md
->   clone:     ~/workspace/MyExample.js/.gitignore
->   clone:     ~/workspace/MyExample.js/.jshintrc
->   clone:     ~/workspace/MyExample.js/.npmignore
->   clone:     ~/workspace/MyExample.js/.travis.yml
->   clone:     ~/workspace/MyExample.js/index.js
->   clone:     ~/workspace/MyExample.js/lib/MyExample.js
->   clone:     ~/workspace/MyExample.js/test/testcase.js
->   clone:     ~/workspace/MyExample.js/test/template/
->                                       :
->                                       :
->   clone:     ~/workspace/MyExample.js/package.json
->   exists:    ~/workspace/MyExample.js/README.md - overwrite it? (y/n): y
->   overwrite: ~/workspace/MyExample.js/README.md
->
->   done.
->
->   Available next actions,
->   `$ npm run`        # dump WebModule commands
->   `$ npm start`      # start local httpd server
->   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
->   `$ npm t`          # do test
-```
-
-`npm run setup` は ~/workspace/WebModue/* 以下に存在する雛形を必要に応じて MyExample.js/* にコピー/上書きを行うコマンドです。
-このコマンドは何度でも実行が可能で、モジュールのセットアップを最初からやり直す事も可能です。
-
-
-次に `npm run sync` コマンドを実行してください。
-
-```sh
-$ npm run sync
-
->   uupaa.myexample.js@0.0.0 sync /Users/obara.takao/workspace/MyExample.js
->   node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js
->
->   - repositoryFullName:  MyExample.js
->   - repositoryName:      MyExample
->   - copy source dir:     /Users/obara.takao/workspace/WebModule/
->   - copy target dir:     /Users/obara.takao/workspace/MyExample.js/
->   - source package.json: /Users/obara.takao/workspace/WebModule/MODULE_package.json
->   - target package.json: /Users/obara.takao/workspace/MyExample.js/package.json
->
->   done.
->
-> uupaa.hash.js@0.0.11 node_modules/uupaa.hash.js
-```
-
-`npm run sync` コマンドは package.json を参照し必要に応じて npm リポジトリとシンクロを行います。  
-
-また各ファイルのフォーマットチェックやマイグレーションもこのコマンドで行います。
-
-- package.json のフォーマットのチェックとアップグレードを行います
-    - package.json が古いフォーマットで書かれている場合は自動的にマイグレーションを行います
-
-- `npm update` を行います
-    - node_modules 以下に古いモジュールがあり更新に失敗する場合は `rm -rf node_modules` を実行後に
-      `npm run sync` を再実行してください
-
-- WebModule/MODULE_package.json と MyExample.js/package.json の内容の同期を行います
-    - run-scripts の内容についても各コマンド毎に個別にアップデートを行います
-
-- DEPRECATED なコードが存在しないかチェックを行い、改修のためのヒントを提示します。
-    - pakcage.json
-    - lib/{{モジュール名}}.js
-
-package.json を手動で更新した場合は、その都度 `npm run sync` を実行してください
-
-
-### Add dependencies
-
-MyExample.js の中で別の WebModule で書かれたモジュールを使いたい場合は、以下のようにします。
-
-[package.json](./package.json) の dependencies にモジュールを追加します。  
-どのようなモジュールが利用できるかは、[WebModuleList](https://github.com/uupaa/WebModule/wiki/ModuleList) を参照してください。  
-
-```sh
-//// 例として foo.bar.js を追加
-
-"dependencies": {
-    "uupaa.hash.js": "",
-    "foo.bar.js": ""
-}
-```
-
-dependencies に追加した外部モジュールは、`npm run build` コマンドにおけるコンパイル対象となります。  
-不要なモジュールを dependencies に記述したままにすると、ビルド後の JavaScript のサイズが肥大化します。  
-不要なモジュールを組み込んでいないか時々確認を行ってください。
-
-### Add devDependencies
-
-MyExample.js の開発中に(一時的に)必要となるモジュールは package.json の devDependencies に記述します。
-
-```sh
-//// 例として uupaa.es.js を追加
-
-"devDependencies": {
-    "uupaa.es.js": ""
-}
-```
-
-ユニットテストで必要となるモジュールは dependencies ではなく devDependencies に記述してください。
-
-package.json 変更後は `npm run sync` で変更内容を反映してください。
-
-
-### Implements
-
-MyExample.js モジュールのコードは、lib/MyExample.js にあります。このファイルに必要な機能を実装していきます。
-
-
-#### Module has two code blocks
-
-lib/MyExample.js は、`function moduleExporter() { ... }` と `function moduleBody() { ... }` の2つで構成されています。
-
-詳細な説明は [WebModuleIdiom](http://git.io/WebModule) を参照してください。
-
-lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを global 空間に export し、node で require("MyExample") を出来るようにするための定形的なコードです。  
-moduleExporter のコードに手をいれる必要は通常ありません。
-
-```js
-// --- WebModule idiom v2 - http://git.io/WebModule --------
-
-(function moduleExporter(moduleName, moduleBody) {
-   "use strict";
-
-    var alias  = moduleName in GLOBAL ? (moduleName + "_") : moduleName; // switch module. http://git.io/Minify
-    var entity = moduleBody();
-
-    if (typeof modules !== "undefined") {
-        GLOBAL["modules"]["register"](alias, moduleBody, entity["repository"]);
-    }
-    if (typeof exports !== "undefined") {
-        module["exports"] = entity;
-    }
-    GLOBAL[alias] = entity;
-
-})("MyExample", function moduleBody() {
-
-    :
-    :
-
-});
-```
-
-`function moduleBody() { ... }` がモジュールの実体部分です。
-
-`function MyExample() { ... }` が ES6 でいうところの `class MyExamle` に相当します。
-
-MyExample は MyExample.prototype.concat メソッドを持つシンプルなモジュールです。
-
-最後から2行目で `return MyExample;` を行い、モジュールの実体(ModuleEntity) を戻しています。
-
-
-```js
-// --- WebModule idiom v2 - http://git.io/WebModule --------
-(function moduleExporter(moduleName, moduleBody) {
-
-    :
-    :
-
-})("MyExample", function moduleBody() {
-
-"use strict";
-
-// --- dependency modules (optional) -----------------------
-// --- define / local variables (optional) -----------------
-// --- class / interfaces ----------------------------------
-function MyExample(value) { // @arg String = "" - comment
-    this._value = value || "";
-}
-
-MyExample["repository"] = "https://github.com/uupaa/MyExample.js"; // GitHub repository URL. http://git.io/Help
-MyExample["prototype"] = Object.create(MyExample, {
-    "constructor":  { "value": MyExample          },  // new MyExample(value:String = ""):MyExample
-    "concat":       { "value": MyExample_concat   },  // MyExample#concat(a:String):String
-});
-
-// --- implements ------------------------------------------
-function MyExample_concat(a) { // @arg String
-                                     // @ret String
-    return this._value + a;
-}
-
-return MyExample; // return ModuleEntity
-});
-```
 
 
 ### Tests
