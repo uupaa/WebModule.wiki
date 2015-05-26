@@ -1,5 +1,5 @@
 
-# Idiom
+このエントリでは、WebModule に使われている idiom について解説しています。
 
 ## WebModuleIdiom
 
@@ -40,6 +40,5 @@ var GLOBAL = GLOBAL || self;
 
 })(GLOBAL);
 ```
-
 
 
