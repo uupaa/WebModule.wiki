@@ -9,10 +9,10 @@
 
 ## モジュールを格納するリポジトリを作成する
 
-[リポジトリを作成しクローン](./git-clone)します。
+リポジトリを作成しクローンします。
 
-- MyExample.js リポジトリを GitHub で作成します
-- 作成したリポジトリを ~/workspace 以下にクローンします
+- MyExample.js [リポジトリを GitHub で作成](./git-clone#create-repository)します
+- 作成したリポジトリを ~/workspace に[クローン](./git-clone#clone-to-local)します
 
 ## 必要なファイルをコピーする
 
@@ -92,7 +92,6 @@ $ npm publish
 ## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
-
 
 
 
