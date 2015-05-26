@@ -116,7 +116,7 @@ $ node ../WebModule/run/setup
 
 ## npm run sync
 
-`npm run sync` コマンドは、モジュールの開発が進められるように様々なファイルの状態を検査し、必要に応じて環境を整えます。
+`npm run sync` コマンドは、 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行います。
 
 - WebModule/MODULE_package.json と MyExample.js/package.json の内容の同期を行います
     - package.json のフォーマットチェックを行い、更新と整形を行います
