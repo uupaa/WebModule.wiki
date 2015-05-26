@@ -15,7 +15,7 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 
 以下は必須ではありませんが、あると便利なソフトウェアの一覧です。
 
-- [nw.js](http://nwjs.io/) の最新版
+- [nw.js](http://nwjs.io/) (node-webkit)
 
 ## インストールと設定
 
