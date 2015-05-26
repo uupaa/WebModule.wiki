@@ -39,7 +39,7 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 [lib/MyExample.js](./Implement) をエディタで開き実装を開始します。
 
-- 実装を始める前に[実装ポリシー](./Policy) を一読ください
+- 実装を始める前に[実装ポリシー](./Zen#policy) を一読ください
 - `npm run lint` コマンドで lib/*.js の Syntax を検査できます
 - 関数を1〜2つ追加するごとに、test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を実施してください
 
