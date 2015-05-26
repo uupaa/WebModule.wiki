@@ -30,7 +30,7 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 ## package.json を編集
 
-package.json を編集します
+[package.json を編集](./package.json)します
 
 - [必要なモジュールを追加](./AddDependencies)します
 - [ビルドターゲットの設定](./BuildTarget)とモジュールを構成するソースコードを指定します
