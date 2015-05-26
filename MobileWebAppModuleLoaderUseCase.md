@@ -35,3 +35,11 @@ ES6 には `import` `export` 構文が追加され、ES6の構文を使うと見
 
 TBD
 
+[ES6::modules]: http://wiki.ecmascript.org/doku.php?id=harmony:modules
+[SecondaryModulePattern]: ./SecondaryModulePattern
+[WebModule idiom]: ./WebModuleIdiom
+[CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
+[AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
+[Closure Compiler]: https://code.google.com/p/closure-compiler/
+[Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
+[Help.js]: https://github.com/uupaa/Help.js/wiki/Help
