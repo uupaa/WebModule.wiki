@@ -9,7 +9,7 @@
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
     - Debug
-        - [node-inspector](./)
+        - [node-inspector](./ChromeDevToolsDebuggingWithNodeInspector)
     - Idiom and Pattern
         - [Idiom](./WebModuleIdiom)
         - [Pattern](./WebModulePattern)
