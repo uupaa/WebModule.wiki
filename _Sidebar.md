@@ -3,6 +3,7 @@
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
     - [Setup](./Setup)
+        - [Enviromnet](./TutorialEnviromnet)
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
