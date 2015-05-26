@@ -1,9 +1,11 @@
 モジュールを公開する前に、~/workspace/MyExample.js/README.md を更新し、概要や使い方を簡単に説明しましょう。
 
-なお、詳細な内容は README.md に書かず GitHub/wiki に記述してください。
+サンプルコードや API Spec など、より詳細なドキュメントは README.md に直接かかず GitHub/wiki に記述し README からリンクしてください。
 
-- 依存モジュールとして node_modules 以下に設置する際に、README.md が package.json の中に埋め込まれます
-- あまりに長いと、package.json をエディタで開いた際にエディタがフリーズしてしまいます
+README.md に色々書いてしまうと、エディタで開けなくなる時があります。
+
+> node_modules 以下に設置されるモジュールは README.md の内容が package.json に埋め込まれます。
+> そのため、あまりに長いと、package.json をエディタで開いた際にエディタがフリーズしてしまいます
 
 
 ## README.md
