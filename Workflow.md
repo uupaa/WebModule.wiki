@@ -16,16 +16,16 @@
 
 ## 必要なファイルをコピーする
 
-[必要なファイルをコピーします](./npm-run-scripts#npm-run-setup)
+必要なファイルをコピーします
 
-- `npm run setup` コマンドを実行します
+- [`npm run setup`](./npm-run-scripts#npm-run-setup) コマンドを実行します
 - MyExample.js に必要なファイルを WebModule からコピーします
 
 ## 開発環境を整える
 
-[開発環境を整えます](./npm-run-scripts#npm-run-sync)。
+開発環境を整えます
 
-- `npm run sync` コマンドを実行します
+- [`npm run sync`](./npm-run-scripts#npm-run-sync) コマンドを実行します
 - 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行います
 
 開発環境を整えた後は、[このようなディレクトリ構成](./DirectoryEntry)になります。
@@ -92,7 +92,6 @@ $ npm publish
 ## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
-
 
 
 
