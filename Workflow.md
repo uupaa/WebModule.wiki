@@ -59,12 +59,12 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 ## 公開
 
-`npm t`, `npm run lint` や `npm run score` で十分に品質を確保できたら、いよいよ世界に向けて公開です。
+`npm t`, `npm run lint` や `npm run score` で十分に品質を確保できたら、いよいよ公開です。
 
-公開は簡単です、いつもの `git push` コマンドと `npm publish` を実行するだけです。
+公開は簡単です。いつもの `git push` コマンドと、 `npm publish` を実行するだけです。
 
 ```sh
-$ npm run patch                     <-- 初めて publish する場合はこのコマンドは省略できます
+$ npm run patch                     <-- 初めて npm publish する場合はこのコマンドを省略できます
 
 $ git add .
 
@@ -74,15 +74,15 @@ $ git push
 $ npm publish
 ```
 
-2回目以降は忘れずに `npm run patch` コマンドを実行し、package.json の patch version を +1 するようにしてください。  
+2回目からは `npm run patch` コマンドを実行し、package.json の patch version を +1 してください。  
 (これを忘れると npm publish でエラーになります)
 
 
 
 
-## ドキュメントを書きましょう
+## ドキュメントを書きます
 
-公開が終わったら[ドキュメントを書きましょう](./WriteDocument)。  
+公開が終わったら[ドキュメントを書きます](./WriteDocument)。  
 (むしろ最初にドキュメントを書いてからコードを書いても良いでしょう)
 
 
