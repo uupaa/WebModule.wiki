@@ -21,7 +21,7 @@
 | [CommonJS][] Module pattern | `require(...)`               |
 | [AMD][]                     | `define(...)`                |
 | [ES6::modules][]            | `export ...`<br />`import ...` |
-| [WebModuleIdiom][]          | `var GLOBAL = GLOBAL || (this || 0).self || global;<br />(function(global) { ... })(GLOBAL)` |
+| [WebModuleIdiom][]          | `var GLOBAL = GLOBAL || (this || 0).self || global;` <br /> `(function(global) {` <br /> `　　...` <br /> `})(GLOBAL)` |
 
 
 ### ES6::Modules と Mobile Web Application
