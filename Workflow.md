@@ -26,7 +26,7 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 - [`npm run sync`](./npm-run-scripts#npm-run-sync) コマンドを実行します
 
-開発環境を整えた後は、[このようなディレクトリ構成](./DirectoryEntry)になります。
+開発環境を整えた後は、このような[ディレクトリ構成](./DirectoryEntry)になります。
 
 ## package.json を編集
 
@@ -90,7 +90,6 @@ $ npm publish
 ## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
-
 
 
 
