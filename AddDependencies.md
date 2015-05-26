@@ -1,12 +1,11 @@
 ### Add dependencies
 
-MyExample.js から、他のモジュールを使いたい場合は、以下のように依存関係を追加してあげる必要があります。  
+MyExample.js から、他のモジュールの API を呼び出すには、[package.json](./package.json) の dependencies にそのモジュールを追加し、依存関係があることを明記する必要があります。  
 
-[package.json](./package.json) の dependencies にモジュールを追加します。  
 どのようなモジュールが利用できるかは、[WebModuleList](https://github.com/uupaa/WebModule/wiki/ModuleList) を参照してください。  
 
 ```sh
-//// 例として foo.bar.js を追加
+//// 例として foo.bar.js を追加しています
 
 "dependencies": {
     "uupaa.hash.js": "",
