@@ -15,3 +15,4 @@
         - [Pattern](./WebModulePattern)
           - [SwitchModule](./SwitchModulePattern)
 - [ModuleList](./ModuleList)
+    - [Use](./UsingWebModule)
