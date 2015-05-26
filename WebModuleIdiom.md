@@ -1,9 +1,10 @@
-このエントリでは、WebModule に使われている idiom について解説しています。
+このエントリでは、WebModule に使われている Idiom(トリック) について解説しています。
 
 <hr />
 
-WebModule はどこでも動きます。  
-この「どこでも動く」JavaScriptを実現するためのイディオム(トリックの一種)が WebModuleIdiom です。
+WebModule はどこでも動きます。
+
+この「どこでも動く」JavaScriptを実現するためのイディオムが WebModuleIdiom です。
 この idiom を使うと、各プラットフォームにおけるルートオブジェクト(GLOBAL object)を獲得する事ができます。
 
 ```
