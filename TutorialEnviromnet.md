@@ -4,7 +4,7 @@
 実際のユーザ環境と異なる場合は、随時読み替えてください。
 
 - `~/workspace` 以下に作業環境が存在する
-- `~/workspace/WebModule` に https://github.com/uupaa/WebModule のクローンが設置されている
+- `~/workspace/WebModule` に https://github.com/uupaa/WebModule が設置されている
 - ユーザがチュートリアル中に作成した MyExample.js モジュールが `~/workspace/MyExample.js` に存在する 
 
 
