@@ -13,5 +13,5 @@
     - Idiom and Pattern
         - [Idiom](./WebModuleIdiom)
         - [Pattern](./WebModulePattern)
-        - [switch module](./SecondaryModulePattern)
+          - [SwitchModule](./SwitchModulePattern)
 - [ModuleList](./ModuleList)
