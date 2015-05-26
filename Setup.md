@@ -28,20 +28,4 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 
 ## ローカル開発環境の構築
 
-WebModule リポジトリをローカルにコピーします。  
-(ここでは ~/workspace 以下に環境を構築します。異なる場合は、随時読み替えてください)
-
-```sh
-$ mkdir ~/workspace
-$ cd workspace
-$ git clone git@github.com:uupaa/WebModule.git
-```
-
-```
-$ tree -d
-
-~/workspace
-    └── WebModule
-           ├...
-           └...
-```
+[Tutorial 環境について](./TutorialEnviromnet) を参照してください。
