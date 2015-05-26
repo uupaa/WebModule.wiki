@@ -13,15 +13,16 @@
 
 ### Module pattern
 
-モジュールパターンの一覧です。
+以下は、モジュールパターンの一覧です。  
+2015年においては、browserify や webpack の台頭により、AMD(Require.js)を採用する理由もなくなりつつあります。
 
 | Module pattern              |                              |
 |-----------------------------|------------------------------|
+| [ES6::modules][]            | `export ...`<br />`import ...` |
+| [WebModuleIdiom][]          | `var GLOBAL = GLOBAL || (this || 0).self || global;` <br /> `(function(global) {` <br /> `　　...` <br /> `})(GLOBAL)` |
 | Browser Module pattern      | `<script src=...>`           |
 | [CommonJS][] Module pattern | `require(...)`               |
 | [AMD][]                     | `define(...)`                |
-| [ES6::modules][]            | `export ...`<br />`import ...` |
-| [WebModuleIdiom][]          | `var GLOBAL = GLOBAL || (this || 0).self || global;` <br /> `(function(global) {` <br /> `　　...` <br /> `})(GLOBAL)` |
 
 
 ### ES6::Modules と Mobile Web Application
