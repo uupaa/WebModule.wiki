@@ -43,28 +43,28 @@
 
 ```js
 (function(window, undefined) {
-var MyClass = function() {
+var MyExample = function() {
 
     ...
 
 };
 
-MyClass.prototype.get = function(arg1) {
+MyExample.prototype.get = function(arg1) {
 
     ...
 
 };
-MyClass.prototype.set = function(arg1) {
+MyExample.prototype.set = function(arg1) {
 
     ...
 
 };
-MyClass.prototype.clear = function(arg1) {
+MyExample.prototype.clear = function(arg1) {
 
     ...
 
 };
-MyClass.prototype.reset = function(arg1) {
+MyExample.prototype.reset = function(arg1) {
 
     ...
 
@@ -72,75 +72,80 @@ MyClass.prototype.reset = function(arg1) {
 
 ...
 
-MyClass.prototype.move = function(arg1, arg2, arg3) {
+MyExample.prototype.move = function(arg1, arg2, arg3) {
 
     ...
 
 };
-MyClass.prototype.copy = function(arg1, arg2, arg3) {
+MyExample.prototype.copy = function(arg1, arg2, arg3) {
 
     ...
 
 };
-MyClass.prototype.make = function(arg1, arg2, arg3) {
+MyExample.prototype.make = function(arg1, arg2, arg3) {
 
     ...
 
 };
-MyClass.prototype.remove = function(arg1, arg2) {
+MyExample.prototype.remove = function(arg1, arg2) {
 
     ...
 
 };
 
-window.MyClass = MyClass;
+window.MyExample = MyExample;
 })(window);
 ```
 
 ### 良い例
 
 こちらは、コードの先頭部分に API の一覧を集約したコードです。  
-スクロールせずに、どんな機能が有るかを一目で把握できます。
+殆どスクロールせずに、どんな機能が有るかを一目で把握できます。
 
 ```js
-(function(global) {
+(function moduleExporter(moduleName, moduleBody) {
 
+    ...
+
+})("MyExample", function moduleBody(global) {
+
+// --- dependency modules ----------------------------------
+// --- define / local variables ----------------------------
 // --- class / interfaces ----------------------------------
-function MyClass() {
-
+function MyExample() {
     ...
-
 }
 
-MyClass.prototype = {
-    constructor:  MyClass,          // new MyClass():MyClass
-    get:          MyClass_get,      // MyClass#get(arg1:Any):this
-    set:          MyClass_set,      // MyClass#set(arg1:Any):this
-    clear:        MyClass_clear,    // MyClass#clear(arg1:Any):this
-    reset:        MyClass_reset,    // MyClass#reset(arg1:Any):this
+MyExample["prototype"] = Object.create(MyExample, {
+    "constructor":          { "value": MyExample        },  // new MyExample():MyExample
+    "get":                  { "value": MyExample_get    },  // MyExample#get(arg1:Any):this
+    "set":                  { "value": MyExample_set    },  // MyExample#set(arg1:Any):this
+    "clear":                { "value": MyExample_clear  },  // MyExample#clear(arg1:Any):this
+    "reset":                { "value": MyExample_reset  },  // MyExample#reset(arg1:Any):this
       :
-    move:         MyClass_move,     // MyClass#move(arg1:Any, arg2:Boolean, arg3:String):this
-    copy:         MyClass_copy,     // MyClass#copy(arg1:Any, arg2:Boolean, arg3:String):this
-    make:         MyClass_make,     // MyClass#make(arg1:Any, arg2:Boolean, arg3:String):this
-    remove:       MyClass_remove    // MyClass#remove(arg1:Any, arg2:Number):this
-};
+    "move":                 { "value": MyExample_move   },  // MyExample#move(arg1:Any, arg2:Boolean, arg3:String):this
+    "copy":                 { "value": MyExample_copy   },  // MyExample#copy(arg1:Any, arg2:Boolean, arg3:String):this
+    "make":                 { "value": MyExample_make   },  // MyExample#make(arg1:Any, arg2:Boolean, arg3:String):this
+    "remove":               { "value": MyExample_remove }   // MyExample#remove(arg1:Any, arg2:Number):this
+});
+
 // --- implements ------------------------------------------
-function MyClass_get(arg1) {
+function MyExample_get(arg1) {
 
     ...
 
 }
-function MyClass_set(arg1) {
+function MyExample_set(arg1) {
 
     ...
 
 }
-function MyClass_clear(arg1) {
+function MyExample_clear(arg1) {
 
     ...
 
 }
-function MyClass_reset(arg1) {
+function MyExample_reset(arg1) {
 
     ...
 
@@ -148,29 +153,30 @@ function MyClass_reset(arg1) {
 
 ...
 
-function MyClass_move(arg1, arg2, arg3) {
+function MyExample_move(arg1, arg2, arg3) {
 
     ...
 
 }
-function MyClass_copy(arg1, arg2, arg3) {
+function MyExample_copy(arg1, arg2, arg3) {
 
     ...
 
 }
-function MyClass_make(arg1, arg2, arg3) {
+function MyExample_make(arg1, arg2, arg3) {
 
     ...
 
 }
-function MyClass_remove(arg1, arg2) {
+function MyExample_remove(arg1, arg2) {
 
     ...
 
 }
-// --- exports ---------------------------------------------
-global["MyClass"] = MyClass;
 
-})((this || 0).self || global);
+return MyExample; // return entity
+
+});
 ```
+
 
