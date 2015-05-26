@@ -15,7 +15,7 @@ MyExample.js リポジトリを GitHub に作成します
 
     Description (optional)
     +------------------------------------------------+
-    | my first webmodule  (3)                        |
+    | my first WebModule  (3)                        |
     +------------------------------------------------+
 
     [x] Public
