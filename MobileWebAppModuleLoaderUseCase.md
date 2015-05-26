@@ -14,7 +14,7 @@
 ### Module pattern
 
 以下は、モジュールパターンの一覧です。  
-2015年においては、browserify や webpack の台頭により、AMD(Require.js)を採用する理由もなくなりつつあります。
+2015年においては、browserify や webpack の台頭により、AMD(Require.js)を採用する事例も減りつつあります。
 
 | Module pattern              |                              |
 |-----------------------------|------------------------------|
