@@ -8,7 +8,7 @@ WebModule はどこでも動きます。
 この idiom を使うと、各プラットフォームにおけるルートオブジェクト(GLOBAL object)を獲得する事ができます。
 
 ```
-// --- global variables ------------------------------------
+// WebModuleIdiom
 var GLOBAL = GLOBAL || (this || 0).self || global;
 ```
 
