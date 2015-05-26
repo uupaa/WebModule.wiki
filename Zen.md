@@ -20,7 +20,7 @@ UNIX では「一つのことを行い、またそれをうまくやるプログ
 - If the implementation is easy to explain, it may be a good idea. (説明が簡単なら、それはいいアイディアだろう)
 
 
-## ポリシー
+## Policy
 
 WebModule では、以下のようなモジュールの設計と実装の目安があります。
 
