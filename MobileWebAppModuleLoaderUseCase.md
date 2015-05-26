@@ -37,7 +37,7 @@ TBD
 
 [ES6::modules]: http://wiki.ecmascript.org/doku.php?id=harmony:modules
 [SecondaryModulePattern]: ./SecondaryModulePattern
-[WebModule idiom]: ./WebModuleIdiom
+[WebModuleIdiom]: ./WebModuleIdiom
 [CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
 [AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
 [Closure Compiler]: https://code.google.com/p/closure-compiler/
