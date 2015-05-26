@@ -8,6 +8,8 @@
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
+    - Debug
+        - [node-inspector](./)
     - Idiom and Pattern
         - [Idiom](./WebModuleIdiom)
         - [Pattern](./WebModulePattern)
