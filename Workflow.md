@@ -33,7 +33,7 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 package.json を編集します
 
 - [必要なモジュールを追加](./AddDependencies)します
-- [ビルドターゲットの設定とモジュールを構成するソースコードを指定](./BuildTarget)します
+- [ビルドターゲットの設定](./BuildTarget)とモジュールを構成するソースコードを指定します
 
 ## 実装とテスト
 
