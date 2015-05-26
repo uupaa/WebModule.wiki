@@ -1,7 +1,6 @@
-
 このエントリでは、WebModule に使われている idiom について解説しています。
 
-## WebModuleIdiom
+<hr />
 
 WebModule はどこでも動きます。  
 この「どこでも動く」JavaScriptを実現するためのイディオム(トリックの一種)が WebModuleIdiom です。
