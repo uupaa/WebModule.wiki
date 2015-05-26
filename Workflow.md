@@ -45,9 +45,9 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 ## カバレッジ
 
-十分にテストができたらコードの[品質を測定します](./Coverage)。
+十分にテストができたらコードの品質を測定します。
 
-- `npm run score` コマンドを実行します
+- [`npm run score`](./Coverage) コマンドを実行します
 
 ## README の修正
 
@@ -90,7 +90,6 @@ $ npm publish
 ## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
-
 
 
 
