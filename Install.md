@@ -1,6 +1,6 @@
 WebModule や WebModule で書かれたモジュールを利用するには、開発環境のセットアップが必要です。
 
-このエントリでは必要なソフトウェア一式をインストールし、設定を行う手順について説明します。
+このエントリでは必要なソフトウェアをインストールする手順について説明します。
 
 ## WebModule が必要とするソフトウェアとインストールについて
 
@@ -25,7 +25,3 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 - Node.js, npm, io.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
 - 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
 - 必要に応じて nw.js (node-webkit) を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
-
-## ローカル開発環境の構築
-
-[Tutorial 環境について](./TutorialEnviromnet) を参照してください。
