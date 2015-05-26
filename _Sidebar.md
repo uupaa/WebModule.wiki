@@ -2,7 +2,8 @@
     - [Overview](./Overview)
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
-    - [Setup](./Setup)
+    - Install and Setup
+        - [Install](./Install)
         - [Enviromnet](./TutorialEnviromnet)
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
