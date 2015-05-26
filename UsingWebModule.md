@@ -12,4 +12,4 @@ WebModule を利用する場合もセットアップが必要です。
       }
     ```
 
-4. `npm run sync` を実行すると、package.json の変更が反映され、node_modules/foo.bar.js/* のインストールが行われます
+4. [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行すると、package.json の変更が反映され、node_modules/foo.bar.js/* のインストールが行われます
