@@ -22,7 +22,7 @@ var GLOBAL = GLOBAL || (this || 0).self || global;
 | Browser<br />NW.js (Browser context)  | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
 
 
-### in ES6 Modules
+### WebModuleIdiom with ES6 Modules
 ES6 Module スコープ内はデフォルトで strict モードになります。  
 また strict モードにおいて this は undefined になるため、WebModule idiom の `((this ││ 0).self ││ global)` が[エラーになる環境](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B)も存在します。
 
