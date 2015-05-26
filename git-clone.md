@@ -1,3 +1,5 @@
+## Create Repository
+
 MyExample.js リポジトリを GitHub に作成します
 
 - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/) を参考にしてください
@@ -30,6 +32,7 @@ MyExample.js リポジトリを GitHub に作成します
     +------------------------+
     ```
 
+## Clone to local
 
 作成した MyExample.js リポジトリを ~/workspace 以下に clone してください。
 
