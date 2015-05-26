@@ -1,7 +1,10 @@
 
-## Idiom
+# Idiom
 
-WebModule はどこでも動きます。WebModule idoom は、この「どこでも動く」JavaScriptを実現するためのイディオム(トリックの一種)です。  
+## WebModuleIdiom
+
+WebModule はどこでも動きます。  
+この「どこでも動く」JavaScriptを実現するためのイディオム(トリックの一種)が WebModuleIdiom です。
 この idiom を使うと、各プラットフォームにおけるルートオブジェクト(GLOBAL object)を獲得する事ができます。
 
 ```
