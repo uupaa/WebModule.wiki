@@ -44,7 +44,7 @@ $ git clone git@github.com:uupaa/MyExample.js.git
 
 
 ```
-$ tree -d
+$ tree ~/workspace -d
 
 ~/workspace
     ├── MyExample.js
