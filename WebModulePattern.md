@@ -111,7 +111,8 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
-    - コードの先頭に moduleExporter を追加し、末尾に return MyExample; を追加すると、モジュールの内側から global オブジェクトにアクセス可能になり、モジュールのエクスポートが簡単になります。
+    - コードの先頭に `(function moduleExporter(...) { })` を追加します
+    - moduleExporter の下に `function moduleBody(global) { ... return MyExample; }` を追加します
 
     ```js
     // before
