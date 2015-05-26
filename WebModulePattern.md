@@ -6,7 +6,7 @@
 
 Browser, WebWorkers, Node.js, node-webkit のいずれの環境でも動作し、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターン WebModulePattern を紹介します。
 
-WebModulePattern は JavaScript において **Write once run anywhere** を実現するための方法の1つです。
+WebModulePattern は JavaScript において **Write once run anywhere** を実現するための方法の1つです。a
 
 ## ES6::Modules とモジュールパターン
 ES6 では `import` `export` 構文が追加され、ES6の構文を使うと見慣れたスタイルでモジュールを記述し利用することが可能になりました。
@@ -183,7 +183,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 
 1.  `MyExample.repository` を追加します
     - class / interfaces ブロックに、モジュールのリポジトリURL を追加します。
-    - `MyExample.repository` の値は `MyExample.help` や `Help("MyExample")` とした時に機能する [Help.js][] から参照されます
+    - `MyExample.repository` の値は `MyExample.help`, `Help("MyExample")` 実行時に使用します
 
     ```js
     // --- class / interfaces ----------------------------------
@@ -197,9 +197,9 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     });
     ```
 
-1.  MyExample のコンストラクタや concatメソッドに [Help.js][] の [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
-    - JavaDoc スタイルは使いません。Help.js のオンラインリファレンススタイルを使います
-    - `MyExample#concat` は `MyExample.prototype.concat` を短く省略したものです
+1.  MyExample のコンストラクタや concatメソッドに [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
+    - JavaDoc(JsDoc) スタイルは使いません。Help.js のオンラインリファレンススタイルを使います
+    - `MyExample#concat` は `MyExample.prototype.concat` を省略したものです
 
     ```js
     // --- class / interfaces ----------------------------------
@@ -220,7 +220,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-1. [Valid.js](https://github.com/uupaa/Valid.js/wiki/Valid) を使った $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
+1. $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
 
     ```js
     function MyExample(value) { // @arg String = ""
@@ -256,7 +256,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```
 
 1. Minifier にリネームされたくない識別子やプロパティを `object.concat` のドットシンタックス形式から `object["concat"]` のブラケット形式に書き換えます
-    - [Closure Compiler][] の ADVANCED_OPTIMIZATION MODE に対応するためには、この作業が必要です
+    - [Closure Compiler](https://code.google.com/p/closure-compiler/) の ADVANCED_OPTIMIZATION MODE に対応するためには、この作業が必要です
     - モジュールの外部から参照する名前はリネームされないようにガードが必要です
 
     ```js
@@ -339,11 +339,3 @@ return MyExample; // return ModuleEntity
 または、[WebModuleGlobal.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModuleGlobal.js) のようなグローバル変数を提供するソースコードを先に読み込む事で解決してください。
 
 
-[ES6::modules]: http://wiki.ecmascript.org/doku.php?id=harmony:modules
-[SecondaryModulePattern]: ./SecondaryModulePattern
-[WebModule idiom]: ./WebModuleIdiom
-[CommonJS]: http://wiki.commonjs.org/wiki/CommonJS
-[AMD]: http://wiki.commonjs.org/wiki/Modules/AsynchronousDefinition
-[Closure Compiler]: https://code.google.com/p/closure-compiler/
-[Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
-[Help.js]: https://github.com/uupaa/Help.js/wiki/Help
