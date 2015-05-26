@@ -25,7 +25,6 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 開発環境を整えます
 
 - [`npm run sync`](./npm-run-scripts#npm-run-sync) コマンドを実行します
-    - 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行われます
 
 開発環境を整えた後は、[このようなディレクトリ構成](./DirectoryEntry)になります。
 
