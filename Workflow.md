@@ -51,8 +51,7 @@ MyExample.js に必要なファイルを ~/workspace/WebModule からコピー�
 
 ## README の修正
 
-モジュールの作成と品質の確認が終わったら、MyExample.js の [README.md](./README.md) を修正します。  
-サンプルコードや API spec などより詳細なドキュメントを書きたい場合は README.md ではなく wiki に記述し README からリンクします。
+モジュールの作成と品質の確認が終わったら、MyExample.js の [README.md](./README.md) を修正します。
 
 ## 検索キーワードの追加
 
