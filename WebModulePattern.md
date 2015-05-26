@@ -23,7 +23,7 @@ ES6 では `import` `export` 構文が追加され、ES6の構文を使うと見
 ## ES3スタイルで書かれたレガシーなコード
 
 以下は ES3当時の古いスタイルで書かれた MyExample.js です。  
-MyExample をグローバル空間にエクスポートします。
+MyExample をグローバル空間にエクスポートしています。
 
 ```js
 // Before (変更前のソースコード)
@@ -49,12 +49,12 @@ new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 </script>
 ```
 
-## ES3スタイルな古いコードを最新のスタイルにリライト
+## スタイルをリライトし新しいコードに
 
-残念ながらこのような古いスタイルのコードは、ブラウザ以外の環境では動作しません。  
+先ほどのES3基準の古いスタイルのコードは、残念ながらブラウザ以外の環境で動作しません。  
 頑張って全ての行を書き直す必要があります。
 
-ES3スタイルなコードを、以下のように Node.js や WebWorkers でも使えるようにモジュール化していきましょう。
+スタイルを新しくしつつ、Node.js や WebWorkers でも動作するようにモジュール化もしましょう。
 
 ```js
 importScripts("MyExample.js");
@@ -345,4 +345,3 @@ return MyExample; // return ModuleEntity
 [Closure Compiler]: https://code.google.com/p/closure-compiler/
 [Valid.js]: https://github.com/uupaa/Valid.js/wiki/Valid/
 [Help.js]: https://github.com/uupaa/Help.js/wiki/Help
-
