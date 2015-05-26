@@ -1,6 +1,6 @@
 `npm publish` が終わったら GitHub/Wiki に Markdown でドキュメントを記述します。
 
-ブラウザで `https://github.com/uupaa/MyExample.js/wiki/` を開いてください。wiki のトップ(Home)を新しく書き始める事ができます。
+ブラウザで `https://github.com/{GitHubのユーザ名}/MyExample.js/wiki/` を開いてください。wiki のトップ(Home)を新しく書き始める事ができます。
 
 ## Home (wiki top)
 
@@ -13,7 +13,7 @@ WebModuleのユーザが初めて作成するモジュールになります。
 
 ## MyExample (API Spec)
 
-続いて https://github.com/uupaa/MyExample.js/wiki/MyExample ページを新規に作成します。このページには API Spec を記述していきます。
+続いて https://github.com/{GitHubのユーザ名}/MyExample.js/wiki/MyExample ページを新規に作成します。このページには API Spec を記述していきます。
 
 ```markdown
 
