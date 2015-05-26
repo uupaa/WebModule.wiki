@@ -5,7 +5,7 @@
 開発環境を構築します。
 
 - 必要なソフトウェアを[インストール](./Install)します
-- ~/workspace 以下に[開発環境を構築](./TutorialEnviromnet)します
+- ~/workspace 以下に[開発環境](./TutorialEnviromnet)を構築します
 
 ## モジュールを格納するリポジトリを作成する
 
