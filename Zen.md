@@ -1,4 +1,4 @@
-このエントリでは [WebModule](./WebModule) の考え方について説明します。
+このエントリでは [WebModule](./WebModule) の考え方と、モジュールを実装する際のポリシーについて説明します。
 
 ## WebModule の考え方
 
@@ -19,28 +19,31 @@ UNIX では「一つのことを行い、またそれをうまくやるプログ
 - If the implementation is hard to explain, it's a bad idea. (説明が大変なら、それは悪いアイディアだ)
 - If the implementation is easy to explain, it may be a good idea. (説明が簡単なら、それはいいアイディアだろう)
 
-さらに、WebModule では、
 
-- 200〜400行ほどの小さな部品を推奨しています。それより大きくなりそうな場合は、分割を検討してください。
-- テストがない/テストされていないモジュールは利用しないでください
-- 時間がかかってもよいので、血の通った(分かりやすい)ドキュメントを書いてください。ドキュメントを隠さないでください
+## ポリシー
+
+WebModule では、以下のようなモジュールの設計と実装の目安があります。
+
+- 1 つのモジュールに 1 つのクラスが基本です
+    - [Spec.js](https://github.com/uupaa/Spec.js/tree/master/lib) のように複数のクラスを Export する事も可能です
+    - 1 つのクラスにメソッドを10個以上持たせないでください。恐らく複雑すぎます、分割してください
+
+- 1 つのクラスは 200〜400行程度の適切なボリュームで実装してください
+    - 大きくなりそうな場合は、分割を検討してください
+    - あまりに行数が多いと `npm run score` のメンテナンス性の評価が下がります
+
+- テストが可能なように実装してください
+    - テストが存在しない。テストが行われていないモジュールは使用しないでください
+
 - モジュールの作者は、静的解析(カバレッジ)を突破し、一定の品質があることを証明してください
+
 - どこでも動き、誰でも、どこからでも利用されるモジュールを目指してください
 
-といったお願いをしています。
+- 時間がかかってもよいので、血の通った(分かりやすい)ドキュメントを書いてください
+    - ドキュメントを一部の人にしか見えない場所に隠さないでください
+    - Google で検索できないモジュールは、誰からも利用されません
 
+- [WebModuleList][] にあるモジュールも参考にしてください
 
+必ずしもこれらを守る必要はありませんが、善処をお願いします。
 
-[WebModuleコードパターン]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
-[WebModuleCodePattern]: https://github.com/uupaa/WebModule/wiki/WebModuleCodePattern
-[Closure Compiler]: https://developers.google.com/closure/compiler/
-[JSHint]: https://www.google.co.jp/search?q=JSHint
-[Plato]: https://github.com/es-analysis/plato
-[CommonJS]: https://www.google.co.jp/search?q=CommonJS
-[AMD]: https://www.google.co.jp/search?q=AMD+module
-[Minify.js]: https://github.com/uupaa/Minify.js
-[Help.js]: https://github.com/uupaa/Help.js
-[Test.js]: https://github.com/uupaa/Test.js
-[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
-[JSDoc]: http://usejsdoc.org/
-[Travis-CI]: https://travis-ci.org/
