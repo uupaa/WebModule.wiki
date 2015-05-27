@@ -3,7 +3,7 @@
 - ある Module から、他の Module を呼び出したい
     - WebModule の[開発環境](./Enviromnet)を参考にセットアップを行います
     - [インストール](https://github.com/uupaa/WebModule/wiki/Install)と[セットアップ](./npm-run-scripts#node-webmodulerunsetup)を行います
-    - 使用するModule(例: foo.bar.js)を[dependencies に追加](#addDependencies)します
+    - 使用するModule(例: foo.bar.js)を[dependencies に追加](#add-dependencies)します
     - [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行します
     - `node_modules/foo.bar.js/lib/Bar.js を呼び出して使います
 
@@ -12,7 +12,7 @@
 
 
 
-## add dependencies
+## Add dependencies
 
 利用する Module を package.json の dependencies に追加します(例: foo.bar.js)
 
@@ -26,7 +26,7 @@
 利用可能なモジュールの一覧は [WebModuleList](https://github.com/uupaa/WebModule/wiki/ModuleList) にあります。
 
 
-## call api
+## Call API
 
 以下では foo.bar.js の Bar.dump 関数を呼び出しています。
 
