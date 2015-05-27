@@ -4,7 +4,7 @@
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
     - Install and Setup
         - [Install](./Install)
-        - [Setup](./npm-run-scripts#npm-run-setup)
+        - [Setup](./npm-run-scripts#node-webmodulerunsetup)
         - [Enviromnet](./TutorialEnviromnet)
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
