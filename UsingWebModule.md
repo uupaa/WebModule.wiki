@@ -1,20 +1,45 @@
+このエントリは、Module(= WebModuleで書かれたモジュール)をご自分のプログラムから利用する場合について説明します。
 
-他の方が作成したモジュールを利用する場合も、WebModule のセットアップが必要です。
+- ある Module から、他の Module を呼び出したい
+    - WebModule の[開発環境](./Enviromnet)を参考にセットアップを行います
+    - [インストール](https://github.com/uupaa/WebModule/wiki/Install)と[セットアップ](./npm-run-scripts#node-webmodulerunsetup)を行います
+    - 使用するModule(例: foo.bar.js)を[dependencies に追加](#addDependencies)します
+    - [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行します
+    - `node_modules/foo.bar.js/lib/Bar.js を呼び出して使います
+
+- JavaScript から Module を呼び出したい
+    - WebModule の開発環境のセットアップは不要です
 
 
-1. まずは[開発環境](./TutorialEnviromnet)をご覧ください
 
-2. 次に WebModule とツール一式をローカルに[インストール](./Install)し、[セットアップ](./npm-run-scripts#npm-run-setup)を行います
+## add dependencies
 
-3. GitHub 上でリポジトリを作成しローカルにリポジトリをクローンします
+利用する Module を package.json の dependencies に追加します(例: foo.bar.js)
 
-4. 利用したいモジュールの名前を [WebModuleList](https://github.com/uupaa/WebModule/wiki/ModuleList) から選び package.json の dependencies に追加します(例: foo.bar.js)
+```
+    "dependencies": {
+      "uupaa.hash.js": "",
+      "foo.bar.js": ""        <-- 追加
+    }
+```
 
-    ```
-      "dependencies": {
-        "uupaa.hash.js": "",
-        "foo.bar.js": ""
-      }
-    ```
+利用可能なモジュールの一覧は [WebModuleList](https://github.com/uupaa/WebModule/wiki/ModuleList) にあります。
 
-4. [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行すると、package.json の変更が反映され、node_modules/foo.bar.js/* のインストールが行われます
+
+## call api
+
+以下では foo.bar.js の Bar.dump 関数を呼び出しています。
+
+```js
+<script src="node_modules/foo.bar.js/lib/Foo.bar.js"></script>
+
+require("node_modules/foo.bar.js/lib/Foo.bar.js");
+
+importScripts("node_modules/foo.bar.js/lib/Foo.bar.js");
+
+import { Bar } from "node_modules/foo.bar.js/lib/Foo.bar.js";
+
+
+Bar.dump();
+```
+
