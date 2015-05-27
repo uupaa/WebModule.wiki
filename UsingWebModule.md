@@ -31,13 +31,13 @@
 以下では foo.bar.js の Bar.dump 関数を呼び出しています。
 
 ```js
-<script src="node_modules/foo.bar.js/lib/Foo.bar.js"></script>
+<script src="node_modules/foo.bar.js/lib/Bar.js"></script>
 
-require("node_modules/foo.bar.js/lib/Foo.bar.js");
+require("node_modules/foo.bar.js/lib/Bar.js");
 
-importScripts("node_modules/foo.bar.js/lib/Foo.bar.js");
+importScripts("node_modules/foo.bar.js/lib/Bar.js");
 
-import { Bar } from "node_modules/foo.bar.js/lib/Foo.bar.js";
+import { Bar } from "node_modules/foo.bar.js/lib/Bar.js";
 
 
 Bar.dump();
