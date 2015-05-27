@@ -63,16 +63,18 @@ $ npm run sync
 ```
 
 
+## node ../WebModule/run/setup
 ## npm run setup
 
-GitHub で作成し、ローカルに clone した環境は開発ができない状態(空っぽの状態)です。
-
-`npm run setup` コマンドは ~/workspace/WebModue/ 以下のファイルと ~/workspace/MyExample.js/ 以下のファイルを比較し、必要に応じて補完と上書きを行います。
+GitHub で作成し、ローカルに clone した環境は開発ができない状態(空っぽの状態)です。  
+`node ../WebModule/run/setup` と `npm run setup`コマンドは、WebModule ディレクトリの setup.js を起動し、
+~/workspace/WebModue/ 以下のファイルと ~/workspace/MyExample.js/ 以下のファイルを比較します。また、必要に応じて補完と上書きを行います。
 
 - 不足しているファイルがあれば補完します
-- 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 y をタイプすると上書きします。
+- 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 y をタイプすると上書きします
+- `node ../WebModule/run/setup` を実行すると package.json が更新され `scripts` に setup コマンドが追加されます。その状態で `npm run setup` を実行できます
 
-このコマンドは何度でも実行が可能で、モジュールのセットアップをやり直す事もできます。
+これらのコマンドは何度でも実行が可能で、モジュールのセットアップをやり直す事もできます。
 
 ~/workspace/WebModule を `git pull` で更新した後に MyExample.js に移動し `npm run setup` コマンドを実行すると、WebModule の更新を MyExample.js に反映することができます。
 
