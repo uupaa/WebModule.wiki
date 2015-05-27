@@ -5,7 +5,7 @@
     - Install and Setup
         - [Install](./Install)
         - [Setup](./npm-run-scripts#node-webmodulerunsetup)
-        - [Enviromnet](./TutorialEnviromnet)
+        - [Enviromnet](./Enviromnet)
     - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
