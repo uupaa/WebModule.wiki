@@ -48,7 +48,7 @@ Node.js, Browser, WebWorkers, node-webkit などのあらゆる環境で動作�
 
 ## Closure Compiler と連携し、実行速度とバイナリサイズを両立する仕組みを提供します
 
-WebModule は、[ClosureCompiler][] でコンパイルを行い、  
+WebModule は、[Closure Compiler][] でコンパイルを行い、  
 コードの短縮、難読化と、@lable で指定された不要なコードの除去(プリプロセス)やインライン展開を行います。
 
 開発中は `$ npm run min` でデバッグ用のビルドを行い、  
@@ -69,7 +69,7 @@ WebModule は、[ClosureCompiler][] でコンパイルを行い、
 
 ## ブラウザの DevTools と、GitHub/wiki(Markdown) を連携させるオンラインリファレンスを提供します
 
-ブラウザで WebModule のユニットテストページを開き、 DevTools のコンソールで `関数名.help` や `Help("関数名")` とタイプすることで、
+ブラウザで WebModule のユニットテストページを開き、 DevTools のコンソールで [Help コマンド](./Help)を使い `関数名.help` や `Help("関数名")` とタイプすることで、
 オンラインリファレンスページへのリンクを表示します。
 
 関数の内容をダンプし、引数や戻り値の型情報をクイックに確認することもできます。
@@ -96,12 +96,8 @@ WebModule は、[ClosureCompiler][] でコンパイルを行い、
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
-[WebModulePattern][] をベースにしたモジュールは、[とある理由](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument) で [JavaDoc][] スタイルのコメントシステムを推奨していません。  
+[WebModulePattern][] をベースにしたモジュールは、[とある理由](SourceCodeWithoutDocument) で JSDoc スタイルのコメントシステムを推奨していません。  
 ソースコード内には詳細にコメントを書かず、残すべき情報は、GitHub/wiki に記述するようにします。
-
-詳しくは、https://github.com/uupaa/Help.js/wiki/Help を参照してください。
-
-
 
 
 このように開発に必要な環境を一式提供することで、
@@ -112,11 +108,5 @@ WebModule は、[ClosureCompiler][] でコンパイルを行い、
 
 [WebModulePattern]: https://github.com/uupaa/WebModule/wiki/WebModulePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
-[ClosureCompiler]: https://developers.google.com/closure/compiler/
-[JSHint]: https://www.google.co.jp/search?q=JSHint
 [Plato]: https://github.com/es-analysis/plato
-[Compile.js]: https://github.com/uupaa/Compile.js
-[Minify.js]: https://github.com/uupaa/Minify.js
-[Help.js]: https://github.com/uupaa/Help.js
-[JavaDoc]: http://en.wikipedia.org/wiki/Javadoc
-[Travis-CI]: https://travis-ci.org/
+
