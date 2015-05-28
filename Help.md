@@ -78,7 +78,8 @@ $ Help("MyExample.prototype.concat")
 
 ES3からES7までの予約語やキーワード、またブラウザAPIなどのネイティブに実装されているAPIをキーワードに指定できます。  
 
-キーワードを GLOBAL コンテキストから検索し見つからない場合はGoogleの検索リンクを表示します。また Array や Object など一般的なJavaScriptキーワードの場合は[MDN][]への検索リンクを表示します。
+キーワードを GLOBAL コンテキストから検索し見つからない場合はGoogleの検索リンクを表示します。  
+Array や Object など一般的なJavaScriptキーワードの場合は[MDN][]への検索リンクを表示します。
 
 ```sh
 $ Array.isArray.help
@@ -98,22 +99,4 @@ $ Help("Array.isArray")
 </pre>
 
 
-```sh
-$ Array.prototype.every.help
-
-$ Help("Array#every")
-```
-
-```js
-    function every() { [native code] }
-```
-
-<pre>
-    ▶ Google.search( Array.prototype.every ):
-        <a href="http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Array.prototype.every">http://www.google.com/search?lr=lang_ja&ie=UTF-8&oe=UTF-8&q=Array.prototype.every</a>
-    ▶ MDN.search( Array.prototype.every ):
-        <a href="http://www.google.com/search?btnI=I%27m+Feeling+Lucky&lr=lang_ja&ie=UTF-8&oe=UTF-8&q=MDN%20Array.prototype.every">http://www.google.com/search?btnI=I%27m+Feeling+Lucky&lr=lang_ja&ie=UTF-8&oe=UTF-8&q=MDN%20Array.prototype.every</a>
-</pre>
-
-[MDN]: https://developer.mozilla.org/ja/
 
