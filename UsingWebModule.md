@@ -1,14 +1,17 @@
-このエントリは、Module(= WebModuleで書かれたモジュール)をご自分のプログラムから利用する場合について説明します。
+このエントリは、Module(= WebModuleで書かれたモジュール)をご自分のモジュールやJavaScriptプログラムから利用する方法について説明します。
 
-- ある Module から、他の Module を呼び出したい
+- 自作の Module から、他の人が作成した Module を呼びたい
     - WebModule の[開発環境](./Enviromnet)を参考にセットアップを行います
     - [インストール](https://github.com/uupaa/WebModule/wiki/Install)と[セットアップ](./npm-run-scripts#node-webmodulerunsetup)を行います
     - 使用するModule(例: foo.bar.js)を[dependencies に追加](#add-dependencies)します
     - [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行します
-    - `node_modules/foo.bar.js/lib/Bar.js を呼び出して使います
+    - `node_modules/foo.bar.js/lib/Bar.js を[呼び出して使います](#call-api)
 
-- JavaScript から Module を呼び出したい
+- 自作の JavaScriptコード から 他の人が作成した Module を呼びたい
     - WebModule の開発環境のセットアップは不要です
+    - 使用するModule(例: foo.bar.js)を[dependencies に追加](#add-dependencies)します
+    - npm update を実行します
+    - `node_modules/foo.bar.js/lib/Bar.js を[呼び出して使います](#call-api)
 
 
 
@@ -42,4 +45,5 @@ import { Bar } from "node_modules/foo.bar.js/lib/Bar.js";
 
 Bar.dump();
 ```
+
 
