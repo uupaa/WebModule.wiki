@@ -31,7 +31,7 @@ $ tree
     │  ├── nw.html               <- npm run page コマンドが生成するテストページです。nw test による node-webkit のテストで使用します
     │  ├── package.json          <- npm run page コマンドが生成するテストページです。node-webkit がこのファイルを参照します
     │  ├── wmtools.js            <- テストで必要となる機能を集約したファイルです。
-    │  │                              Reflection.js, Console.js, Valid.js, Help.js, Task.js, Test.js が同梱されています。
+    │  │                              WebModuleの lib/Reflection.js, Console.js, Valid.js, Help.js, Task.js, Test.js が concat されたものです
     │  └── testcase.js           <- テストケースを記述するファイルです
     ├── .eslintignore            <- npm run hint コマンド用の設定ファイルです
     ├── .eslintrc                <- npm run hint コマンド用の設定ファイルです
