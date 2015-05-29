@@ -1,6 +1,6 @@
 関数の引数をバリデートする関数には `$valid`, `$type`, `$keys`, `$some`, `$args` があります。
 
-これらは初期状態でコメントアウトされていますので、必要に応じてコメントを解除して使用します。
+これらはデフォルトでコメントアウトされていますので、必要に応じてコメントを解除して使用してください。
 
 ```js
 //{@dev
@@ -14,12 +14,24 @@
 
 ## $valid
 
-$valid(value:Boolean, api:Function, highlihgt:String = ""):void は、value が falsy なら例外を発生し、DevTools のコンソールに関数のダンプと Help(api) コマンドの内容をを出力します。
+$valid(value:Boolean, api:Function, highlihgt:String = ""):void は、value が falsy なら例外を発生し、DevTools のコンソールに関数のダンプと Help(api) コマンドの内容を出力します。
+
+```js
+function foo(id) { // @arg Number|String = ""
+
+//{@dev
+    id = 0;
+    $valid(id, foo, "id"); // -> 例外が発生します
+//}@dev
+
+}
+```
 
 
 ## $type
 
-$type(value:Any, types:TypeNameString):Boolean は、value が types に指定された型名の何れかに一致するかを確認します。一致するものがある場合は true を返します。
+$type(value:Any, types:TypeNameString):Boolean は、value の型が types のいずれかの型名と一致する場合に true を返します。  
+型名は大文字小文字を区別します。
 
 ```js
 function foo(id) { // @arg Number|String = ""
@@ -31,10 +43,42 @@ function foo(id) { // @arg Number|String = ""
 }
 ```
 
+以下の型名は大文字小文字を区別せず比較します。
+
+```
+        "omit",
+        "null",
+        "void",
+        "undefined",
+        "INTEGER",
+        "INT32",
+        "INT16",
+        "INT8",
+        "UINT32",
+        "UINT16",
+        "UINT8",
+        "percent",
+```
+
+以下の型名も利用可能です。
+
+```js
+
+        "Any":
+        "this":
+        "TypedArray":
+        "FunctionArray":
+        "AARRGGBB":
+        "RRGGBBAA":
+        "RRGGBB":
+        "TransferableObject":
+        "TransferableObjects":
+        "TransferableObjectArray":
+```
 
 ## $keys
 
-$keys(value:Object|null|undefined, keys:String):Boolean は、value の key が keys と一致する事を確認し、想定外の key が含まれている場合は false を返します。
+$keys(value:Object, keys:String):Boolean は、`keys = Object.keys(value)` を行い、keys に想定外のキーが含まれている場合に false を返します。
 
 ```js
 function bar(options) { // @arg Object = null - { help, verbose }
@@ -51,8 +95,8 @@ function bar(options) { // @arg Object = null - { help, verbose }
 
 ## $some
 
-$some(value:String|null|undefined, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate の何れかなら true を返します。
-ignoreCase が true なら大文字小文字を無視して比較します。
+$some(value:String, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate の何れと一致する場合に true を返します。  
+candidate には `|` で連結して文字列を指定します。ignoreCase が true なら大文字小文字を無視して比較します。
 
 
 ```js
@@ -149,6 +193,7 @@ DecoratedType は、String などの基本型よりも、詳細度が高くな�
 | 絶対URLの文字列の配列 | String        | `@arg AbsoluteURLStringArray - ["http://...", ...]` |
 | 数値の配列            | Array         | `@arg NumberArray - [number, ...]` |
 | StringのKeyと<br />NumberのValueをペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray - [`<key:String, value:Number>`, ...]` |
+
 
 
 
