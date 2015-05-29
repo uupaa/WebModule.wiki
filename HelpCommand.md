@@ -4,6 +4,19 @@ test/wmtools.js を読み込んでいるとDevToolsのコンソールで Help �
 
 ブラウザの DevTools のコンソールを開き、 Help("keyword") や keyword.help とタイプすると状況に応じたヘルプを表示します。
 
+### Function文
+
+Help コマンドのサポートをうける関数は、function 式ではなく、function 文の形で記述してください。
+
+```js
+// function式
+var fn = function() { ... };
+
+// function 文
+function fn() { ... }
+```
+
+
 以下は Help コマンドの使用例です。
 
 ## Module名やClass名で検索
