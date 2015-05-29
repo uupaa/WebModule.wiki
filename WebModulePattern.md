@@ -326,6 +326,15 @@ function MyExample_concat(a) { // @arg String
     return this._value + a;
 }
 
+// --- validate and assert functions -----------------------
+//{@dev https://github.com/uupaa/WebModule/wiki/Validate
+//function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
+//function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
+//function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
+//function $args(api, args)                     { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } }
+//function $valid(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } }
+//}@dev
+
 return MyExample; // return ModuleEntity
 
 });
@@ -336,4 +345,3 @@ return MyExample; // return ModuleEntity
 `var GLOBAL = GLOBAL || (this || 0).self || global;`
 
 または、[WebModuleGlobal.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModuleGlobal.js) のようなグローバル変数を提供するソースコードを先に読み込む事で解決してください。
-
