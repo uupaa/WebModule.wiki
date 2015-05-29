@@ -2,11 +2,9 @@
 
 <hr />
 
-## WebModulePattern
+WebModulePattern は、Browser, WebWorkers, Node.js, node-webkit のいずれの環境でも動作し、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターンです。
 
-Browser, WebWorkers, Node.js, node-webkit のいずれの環境でも動作し、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターン WebModulePattern を紹介します。
-
-WebModulePattern は JavaScript において **Write once run anywhere** を実現するための方法の1つです。a
+WebModulePattern は JavaScript において **Write once run anywhere** を実現するための方法の1つです。
 
 ## ES6::Modules とモジュールパターン
 ES6 では `import` `export` 構文が追加され、ES6の構文を使うと見慣れたスタイルでモジュールを記述し利用することが可能になりました。
@@ -338,5 +336,4 @@ return MyExample; // return ModuleEntity
 `var GLOBAL = GLOBAL || (this || 0).self || global;`
 
 または、[WebModuleGlobal.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModuleGlobal.js) のようなグローバル変数を提供するソースコードを先に読み込む事で解決してください。
-
 
