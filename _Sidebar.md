@@ -15,5 +15,6 @@
         - [Idiom](./WebModuleIdiom)
         - [Pattern](./WebModulePattern)
           - [SwitchModule](./SwitchModulePattern)
+          - [ValidateFunctions](./ValidateFunctions)
 - [ModuleList](./ModuleList)
     - [import(module)](./UsingWebModule)
