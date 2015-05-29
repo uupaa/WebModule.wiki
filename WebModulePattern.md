@@ -197,8 +197,9 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     });
     ```
 
-1.  MyExample のコンストラクタや concatメソッドに [属性](https://github.com/uupaa/Help.js/wiki/AddHelp) を追加します
-    - JavaDoc(JsDoc) スタイルは使いません。Help.js のオンラインリファレンススタイルを使います
+1.  MyExample のコンストラクタや concatメソッドに [Function Attribute](./ValidateFunctions#function-attribute) を追加します
+    - JavaDoc(JsDoc) スタイルは使いません。オンラインリファレンススタイルを使います
+        - [Validate Functions](./ValidateFunctions) を参照してください
     - `MyExample#concat` は `MyExample.prototype.concat` を省略したものです
 
     ```js
@@ -220,7 +221,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-1. $valid や $type などのバリデーションコードを @dev コードブロックの内側に配置します。
+1. [`$valid`](./ValidateFunctions#valid) や [`$type`](./ValidateFunctions#type) などのバリデーションコードを @dev コードブロックの内側に配置します。
 
     ```js
     function MyExample(value) { // @arg String = ""
@@ -242,16 +243,16 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-    また validate and assert functions ブロックに $valid, $type 関数を配置し、必要に応じてコメントを外します。
+    また validate and assert functions ブロックに [バリデート関数](./ValidateFunction) を配置し、必要に応じてコメントを外します。
 
     ```js
     // --- validate and assert function -------------------------------
     //{@dev
-    //function $type(obj, type)      { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(obj, type)    : true; }
-    //function $keys(obj, str)       { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(obj, str)     : true; }
-    //function $some(val, str, ig)   { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(val, str, ig) : true; }
-    //function $args(fn, args)       { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(fn, args); } }
-    //function $valid(val, fn, hint) { if (GLOBAL["Valid"]) { GLOBAL["Valid"](val, fn, hint); } }
+    //function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
+    //function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
+    //function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
+    //function $args(api, args)                     { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } }
+    //function $valid(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } }
     //}@dev
     ```
 
