@@ -2,15 +2,31 @@
 
 Attribute(属性)を使い、関数の機能と役割をマークアップすることができます。  
 
-|            | Syntax                                            | Example |
-|------------|---------------------------------------------------|---------|
-| 引数       | @arg TYPE[｜TYPE...]<br />[= DEFAULT-VALUE]<br />[- COMMENT] | `@arg String|Boolean = false - options.verbose` |
-| 可変長引数 | @var_args TYPE [- COMMENT]                        | `@var_args Node - HTML nodes` |
-| 戻り値     | @ret TYPE [- COMMENT]                             | `@ret Uint8Array - UTF8 array. [u8, ...]` |
-| 概要       | @desc COMMENT                                     | `@desc convert string to Base64String.` |
-| 例外       | @throw ERROR_TYPE("MESSAGE")                      | `@throw TypeError("invalid args")` |
-| 廃止予定   | @deprecated [COMMENT]                             | `@deprecated version 0.3 and later`  |
-| その他     | @... [COMMENT]                                    | `@see document https://.../wiki/` |
+- 引数
+    - @arg TYPE[｜TYPE...] [= DEFAULT-VALUE] [- COMMENT]
+    - `@arg String|Boolean = false - options.verbose`
+- 可変長引数
+    - @var_args TYPE [- COMMENT]
+    - `@var_args Node - HTML nodes`
+- 戻り値
+    - @ret TYPE [- COMMENT]
+    - `@ret Uint8Array - UTF8 array. [u8, ...]`
+- 概要
+    - @desc COMMENT
+    - `@desc convert string to Base64String.`
+- 例外
+    - @throw ERROR_TYPE("MESSAGE")
+    - `@throw TypeError("invalid args")`
+- 廃止
+    - @deprecated [COMMENT]
+    - `@deprecated version 0.3 and later`
+- その他
+    - @... [COMMENT]
+    - `@see document https://.../wiki/`
+
+
+
+
 
 - UnionType(複数の型) を受け付ける引数は、パイプ(｜)で連結して表現します
 - あらゆる型を受け取る引数には Any を指定できます
