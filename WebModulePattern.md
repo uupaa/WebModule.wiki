@@ -195,9 +195,9 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     });
     ```
 
-1.  MyExample のコンストラクタや concatメソッドに [Function Attribute](./ValidateFunctions#function-attribute) を追加します
+1.  MyExample のコンストラクタや concatメソッドに [Function Attribute](./Validate#function-attribute) を追加します
     - JavaDoc(JsDoc) スタイルは使いません。オンラインリファレンススタイルを使います
-        - [Validate Functions](./ValidateFunctions) を参照してください
+        - [Validate](./Validate) を参照してください
     - `MyExample#concat` は `MyExample.prototype.concat` を省略したものです
 
     ```js
@@ -219,7 +219,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-1. [`$valid`](./ValidateFunctions#valid) や [`$type`](./ValidateFunctions#type) などのバリデーションコードを @dev コードブロックの内側に配置します。
+1. [`$valid`](./Validate#valid) や [`$type`](./Validate#type) などのバリデーションコードを @dev コードブロックの内側に配置します。
 
     ```js
     function MyExample(value) { // @arg String = ""
@@ -241,11 +241,11 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-    また validate and assert functions ブロックに [バリデート関数](./ValidateFunction) を配置し、必要に応じてコメントを外します。
+    また validate and assert functions ブロックに [バリデート関数](./Validate) を配置し、必要に応じてコメントを外します。
 
     ```js
-    // --- validate and assert function -------------------------------
-    //{@dev
+    // --- validate and assert functions -----------------------
+    //{@dev https://github.com/uupaa/WebModule/wiki/Validate
     //function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
     //function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
     //function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
