@@ -3,7 +3,7 @@ WebModule には、バリデート関数 `$valid`, `$type`, `$keys`, `$some`, `$
 これらはデフォルトで無効化(コメントアウト)されていますので、コメントを解除して使用してください。
 
 ```js
-//{@dev
+//{@dev https://github.com/uupaa/WebModule/wiki/Validate
 //function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
 //function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
 //function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
