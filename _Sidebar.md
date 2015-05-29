@@ -14,7 +14,7 @@
     - Idiom and Pattern
         - [Idiom](./WebModuleIdiom)
         - [Pattern](./WebModulePattern)
+          - [Validate](./Validate)
           - [SwitchModule](./SwitchModulePattern)
-          - [ValidateFunctions](./ValidateFunctions)
 - [ModuleList](./ModuleList)
     - [import(module)](./UsingWebModule)
