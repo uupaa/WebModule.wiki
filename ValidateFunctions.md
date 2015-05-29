@@ -129,7 +129,7 @@ function multiple(a,   // @arg UINT32 = 0
 
 
 
-### Function Attribute
+# Function Attribute
 
 Attribute(属性)を使い、関数の機能と役割をマークアップすることができます。
 
@@ -180,7 +180,7 @@ function Foo(id,        // @arg Number|String = "" - object id.
 
 
 
-### Decorated type
+# Decorated type
 
 `@arg ...` や `$type("...")` には `String` や `Number` などの基本的な型名の他に、`URLString` や `NumberArray` などのように修飾された型名とユーザが独自に定義した形名が使用できます。  
 このような型はデコレーションされた型(DecoratedType)と呼びます。
