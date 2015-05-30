@@ -22,7 +22,7 @@ $ tree -d
     "sync":     "node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js",
     "min":      "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
     "build":    "node ../WebModule/run/minify.js --verbose --strict --keep --release",
-    "watch":    "node ../WebModule/run/watch.js --verbose --run hint",
+    "watch":    "node ../WebModule/run/watch.js --verbose --run lint",
     "page":     "node ../WebModule/run/page.js --verbose",
     "test":     "npm run min; npm run node; npm run browser",
     "node":     "NODE_ENV=production NODE_PATH=lib node --harmony test/node.js",
@@ -30,7 +30,8 @@ $ tree -d
     "browser":  "open http://localhost:8000/MyExample.js/test/index.html",
     "sim":      "node ../WebModule/run/sim.js http://localhost:8000/MyExample.js/test/index.html",
     "simx":     "node ../WebModule/run/sim.js stop",
-    "hint":     "eslint lib/*.js",
+    "hint":     "jshint lib/*.js",
+    "lint":     "eslint lib/*.js",
     "score":    "node ../WebModule/run/score.js; open lint/plato/index.html",
     "patch":    "node ../WebModule/run/patch.js",
     "setup":    "node ../WebModule/run/setup.js",
@@ -213,10 +214,10 @@ $ npm stop
 
 `npm run watch` コマンドは、`lib/*.js` に対する変更を監視し、コマンドの `--run` で指定されたコマンドを実行します。
 
-デフォルトの設定では、`npm run watch` コマンドは、`npm run hint` コマンドを起動します。
+デフォルトの設定では、`npm run watch` コマンドは、`npm run lint` コマンドを起動します。
 
 ```json
-    "watch":    "node ../WebModule/run/watch.js --verbose --run hint",
+    "watch":    "node ../WebModule/run/watch.js --verbose --run lint",
 ```
 
 watch で他のコマンドを実行するには、以下のように変更してください
@@ -296,7 +297,11 @@ __TEST_CASE__   <-- test/testcase.js
 
 ## npm run hint
 
-`npm run hint` コマンドは `eslint lib/*.js` を実行し結果を画面に表示します。
+`npm run hint` コマンドは `jshint lib/*.js` を実行し結果を画面に表示します。
+
+## npm run lint
+
+`npm run lint` コマンドは `eslint lib/*.js` を実行し結果を画面に表示します。
 
 
 ## npm run score
@@ -321,5 +326,4 @@ update patch version. 0.0.10 -> 0.0.11
 - それほどインパクトがない機能の追加や修正を行った場合は場合は、y を +1 します。
 - バグフィックスなど軽微な修正を行った場合は、z を +1 します。
 - package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
-
 
