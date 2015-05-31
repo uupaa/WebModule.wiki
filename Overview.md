@@ -43,7 +43,7 @@
 [WebModulePattern][] は新しいモジュールの設計パターンです。
 
 WebModulePatternに沿ってコードを生成することで、  
-Node.js, Browser, WebWorkers, node-webkit などのあらゆる環境で動作する部品を記述できます。
+Node.js, Browser, WebWorkers, NW.js(node-webkit) などのあらゆる環境で動作する部品を記述できます。
 
 
 
@@ -52,13 +52,13 @@ Node.js, Browser, WebWorkers, node-webkit などのあらゆる環境で動作�
 WebModule は、[Closure Compiler][] でコンパイルを行い、  
 コードの短縮、難読化と、@lable で指定された不要なコードの除去(プリプロセス)やインライン展開を行います。
 
-開発中は `$ npm run min` でデバッグ用のビルドを行い、  
-リリース時は、`$ npm run build` で依存モジュールを結合した状態でビルドができます。
+開発中は [`$ npm run min`](./npm-run-scripts#npm-run-min) でデバッグ用のビルドを行い、  
+リリース時は、[`$ npm run build`](./npm-run-scripts#npm-run-build) で依存モジュールを結合した状態でビルドができます。
 
 
 ## ESLint や Plato と連携し、コードの品質を改善し維持するための仕組みを提供します
 
-`$ npm run score` で、コードのカバレッジ(静的解析)を行い、解析結果とこれまでの履歴をグラフで表示します。
+[`$ npm run score`](./npm-run-scripts#npm-run-score) で、コードのカバレッジ(静的解析)を行い、解析結果とこれまでの履歴をグラフで表示します。
 
 ![](http://gyazo.com/8e43b702ed63c8fa691fee550b8b8e59.png)
 
@@ -80,7 +80,7 @@ WebModule は、[Closure Compiler][] でコンパイルを行い、
 <pre>
 > MyExample.help
 
-  function MyExample(value) { // @arg Number: the value.
+  function MyExample(value) { // @arg Any
       this._value = value;
   }
 
@@ -93,7 +93,7 @@ WebModule は、[Closure Compiler][] でコンパイルを行い、
 </pre>
 
 
-## ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
+## Code と Spec を分離し、Spec や API Spec を拡充するための仕組みを提供します
 
 オンラインリファレンスにより、ソースコードの記述とドキュメントの記述タイミングを分離し、ドキュメントを拡充するための仕組みを提供します。
 
@@ -110,4 +110,3 @@ WebModule は、[Closure Compiler][] でコンパイルを行い、
 [WebModulePattern]: https://github.com/uupaa/WebModule/wiki/WebModulePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [Plato]: https://github.com/es-analysis/plato
-
