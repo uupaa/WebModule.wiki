@@ -141,15 +141,31 @@ multiple(123, 45.6); // -> 第二引数が UINT32 ではないため例外が発
 
 
 
+## UnionType
+
+関数が引数で複数の型を受け取る場合に、その引数の型は UnionType になります。  
+UnionType は `｜` で連結して表現します。
+
+```js
+function huga(arg) { // @arg Number|String
+
+}
+```
+
+## Any
+
+関数が引数であらゆる型を受け取る場合に、その引数の型は Any になります。  
+
+```js
+function moga(arg) { // @arg Any
+
+}
+```
 
 
-# Function Attribute
+## Function Attribute
 
-Attribute(属性)を使い、関数の機能と役割をマークアップすることができます。
-
-- UnionType(複数の型) を受け付ける引数は、パイプ(｜)で連結して表現します
-- あらゆる型を受け取る引数には Any を指定できます
-    - `@arg Object|Any = null - options`
+WebModule では、Attribute(`@...`)を使い、関数の機能と役割をマークアップすることができます。
 
 ```js
 function Foo(id,        // @arg Number|String = "" - object id.
