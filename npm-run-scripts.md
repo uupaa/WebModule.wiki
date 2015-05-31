@@ -261,10 +261,12 @@ __TEST_CASE__   <-- test/testcase.js
 
 
 
-## npm run test
 ## npm t
+`npm t` は、`npm run test` のシノニムです。
+ 
+## npm run test
 
-`npm t` コマンドは `npm run min` `npm run node` `npm run browser` コマンドを実行します。
+`npm run test` コマンドは `npm run min` `npm run node` `npm run browser` コマンドを実行します。
 
 
 ## npm run node
