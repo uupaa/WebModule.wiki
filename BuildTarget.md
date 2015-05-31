@@ -65,7 +65,7 @@ worker, node, nw 向けに最適化する必要がないモジュールは、`wo
   },
 ```
 
-[`npm run min`](./npm-run-scripts#npm-run-min) や [`npm run build`](./npm-run-scripts#npm-run-build) コマンドを実行すると `output` に指定されたファイル(デフオルトでは `release/MyExample.*.min.js`)を生成します。
+[`npm run min`](./npm-run-scripts#npm-run-min) や [`npm run build`](./npm-run-scripts#npm-run-build) コマンドを実行すると `output` に指定されたファイル(MyExample.b.min など)を生成します。
 
 
 ## ビルドに失敗したら
