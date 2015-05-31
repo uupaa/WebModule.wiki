@@ -9,9 +9,7 @@ lib/MyExample.js は、
 
 詳細な説明は [WebModule Idiom](WebModuleIdiom) を参照してください。
 
-lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを global 空間に export し、node で require("MyExample") を出来るようにするための定形的なコードです。  
-モジュールを global 空間に export する処理は、webModule.exports 側で行われます。  
-通常 moduleExporter の内側に手をいれる必要はありません。
+lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを global 空間に export し、node で require("MyExample") を出来るようにするための定形的なコードです。
 
 ```js
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
@@ -34,9 +32,10 @@ lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを 
 });
 ```
 
-`function moduleClosure() { ... }` がモジュールのクロージャに相当します。
-
-`function MyExample() { ... }` は `class MyExamle` に相当します。
+- モジュールを global 空間に export する処理は、webModule.exports 側で行われます
+- 通常 moduleExporter の内側に手をいれる必要はありません
+- `function moduleClosure() { ... }` がモジュールのクロージャに相当します。
+- `function MyExample() { ... }` は `class MyExamle` に相当します。
 
 MyExample は MyExample.prototype.concat メソッドを持つシンプルなモジュールです。
 
