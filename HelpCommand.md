@@ -91,7 +91,7 @@ $ Help("MyExample.prototype.concat")
 JavaScript API や、ブラウザが提供している API をキーワードに指定できます。  
 
 キーワードが window コンテキストに存在しない場合は Google への検索リンクを表示します。  
-Array や Object など一般的な JavaScript API なら [MDN][] への検索リンクを表示します。
+Array や Object など一般的な JavaScript API なら [MDN](https://developer.mozilla.org/ja/) への検索リンクを表示します。
 
 ```sh
 $ Array.isArray.help
