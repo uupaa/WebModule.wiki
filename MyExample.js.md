@@ -1,3 +1,3 @@
 MyExample.js は、WebModule のチュートリアルで登場するサンプルモジュールです。
 
-[Enviromnet](./Enviromnet) を参照してください。
+[Enviromnet](./Enviromnet) や [DirectoryEntry](./DirectoryEntry)を参照してください。
