@@ -104,7 +104,7 @@ $ node ../WebModule/run/setup
 
 ## npm run setup
 
-`npm run setup` コマンドは、[`node ../WebModue/run/setup`](./#) を実行します。
+`npm run setup` コマンドは、[`node ../WebModue/run/setup`](./#node-webmodulerunsetup) を実行します。
 
 
 
@@ -320,4 +320,3 @@ update patch version. 0.0.10 -> 0.0.11
 - それほどインパクトがない機能の追加や修正を行った場合は場合は、y を +1 します。
 - バグフィックスなど軽微な修正を行った場合は、z を +1 します。
 - package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
-
