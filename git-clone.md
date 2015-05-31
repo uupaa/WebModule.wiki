@@ -1,6 +1,6 @@
 ## Create Repository
 
-MyExample.js リポジトリを GitHub に作成します
+[MyExample.js](./MyExample.js) リポジトリを GitHub に作成します
 
 - [Creating a new repository](https://help.github.com/articles/creating-a-new-repository/) を参考にしてください
     - (1) ユーザアカウントを選択します
