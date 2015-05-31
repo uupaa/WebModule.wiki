@@ -42,6 +42,8 @@ function foo(id) { // @arg Number|String = ""
 //}@dev
 
 }
+
+foo([1,2]); // -> Arrayは許可されていないため例外が発生します
 ```
 
 以下の型名は大文字小文字を区別せず比較します。
@@ -94,7 +96,7 @@ function bar(options) { // @arg Object = null - { help, verbose, dir }
 
 }
 
-bar({ dirs: "./" }); // -> dirs は許可されていないため例外が発生する
+bar({ dirs: "./" }); // -> プロパティ名に "dirs" は許可されていないため例外が発生します
 ```
 
 
@@ -102,7 +104,8 @@ bar({ dirs: "./" }); // -> dirs は許可されていないため例外が発生
 ## $some
 
 $some(value:String, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate の何れと一致する場合に true を返します。  
-candidate には `|` で連結したキーワードを文字列で指定します。ignoreCase が true なら大文字小文字を無視して比較します。
+candidate には `|` で連結したキーワードを文字列で指定します。  
+ignoreCase が true なら大文字小文字を無視して比較します。
 
 
 ```js
@@ -113,6 +116,8 @@ function piyo(colorName) { // @arg CSSColorNameString - "red", "green", "blue", 
 //}@dev
 
 }
+
+piyo("mega-yellow"); // -> "mega-yellow" は colorName に含まれないため例外が発生します
 ```
 
 
@@ -129,6 +134,8 @@ function multiple(a,   // @arg UINT32 = 0
 //}@dev
 
 }
+
+multiple(123, 45.6); // -> 第二引数が UINT32 ではないため例外が発生します
 ```
 
 
@@ -200,7 +207,6 @@ DecoratedType は、String などの基本型よりも、詳細度が高くな�
 | 絶対URLの文字列の配列 | String        | `@arg AbsoluteURLStringArray - ["http://...", ...]` |
 | 数値の配列            | Array         | `@arg NumberArray - [number, ...]` |
 | StringのKeyと<br />NumberのValueをペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray - [`<key:String, value:Number>`, ...]` |
-
 
 
 
