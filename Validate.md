@@ -215,7 +215,7 @@ DecoratedType は、String などの基本型よりも、詳細度が高くな�
 | 絶対URLの文字列       | String        | `@arg AbsoluteURLString - "http://..."` |
 | 絶対URLの文字列の配列 | String        | `@arg AbsoluteURLStringArray - ["http://...", ...]` |
 | 数値の配列            | Array         | `@arg NumberArray - [number, ...]` |
-| StringのKeyと<br />NumberのValueをペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray - [`<key:String, value:Number>`, ...]` |
+| StringのKeyと<br />NumberのValueを<br />ペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray - [`<key:String, value:Number>`, ...]` |
 
 
 
