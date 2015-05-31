@@ -261,6 +261,7 @@ __TEST_CASE__   <-- test/testcase.js
 
 
 
+## npm run test
 ## npm t
 
 `npm t` コマンドは `npm run min` `npm run node` `npm run browser` コマンドを実行します。
@@ -294,10 +295,6 @@ __TEST_CASE__   <-- test/testcase.js
 
 `npm run simx` コマンドは npm run sim コマンドにより起動している iOS Simulator のインスタンスを終了します。
 
-
-## npm run hint
-
-`npm run hint` コマンドは `jshint lib/*.js` を実行し結果を画面に表示します。
 
 ## npm run lint
 
