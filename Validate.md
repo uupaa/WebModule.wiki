@@ -209,13 +209,13 @@ function Foo(id,        // @arg Number|String = "" - object id.
 
 DecoratedType は、String などの基本型よりも、詳細度が高くなるため、WebModule の多くの場所で使用されています。
 
-| 型の性質              | BasicType     | DecoratedType |
+| 型の性質              | Basic<br />Type | DecoratedType |
 | ----------------------|---------------|-----------------------|
 | URL文字列             | String        | `@arg URLString - "url"` |
 | 絶対URLの文字列       | String        | `@arg AbsoluteURLString - "http://..."` |
-| 絶対URLの文字列の配列 | String        | `@arg AbsoluteURLStringArray - ["http://...", ...]` |
+| 絶対URLの文字列の配列 | String        | `@arg AbsoluteURLStringArray -` <br /> `["http://...", ...]` |
 | 数値の配列            | Array         | `@arg NumberArray - [number, ...]` |
-| StringのKeyと<br />NumberのValueを<br />ペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray - [` `<key:String, value:Number>` `, ...]` |
+| StringのKeyと<br />NumberのValueを<br />ペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray -` `[` <br /> `<key:String, value:Number>` `, ...` <br /> `]` |
 
 
 
