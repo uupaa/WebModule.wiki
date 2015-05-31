@@ -159,26 +159,34 @@ function Foo(id,        // @arg Number|String = "" - object id.
 ```
 
 - 引数
-    - @arg TYPE[｜TYPE...] [= DEFAULT-VALUE] [- COMMENT]
+    - `@arg Type1` - 型を指定します
+    - `@arg Type1|Type2` - 型を`|`で連結し複数指定することもできます
+    - `@arg Type1|Type2 = defaultValue` - デフォルト値を指定することもできます
+    - `@arg Type1|Type2 = defaultValue - comment` - `-` を追加することでコメントを記述できます
     - `@arg String|Boolean = false - options.verbose`
 - 可変長引数
-    - @var_args TYPE [- COMMENT]
+    - `@var_args Type1` - 型を指定します
+    - `@var_args Type1|Type2` - 型を`|`で連結し複数指定することもできます
+    - `@var_args Type1|Type2 - comment` - `-` を追加することでコメントを記述できます
     - `@var_args Node - HTML nodes`
 - 戻り値
-    - @ret TYPE [- COMMENT]
+    - `@ret Type1` - 型を指定します
+    - `@ret Type1|Type2` - 型を`|`で連結し複数指定することもできます
+    - `@ret Type1|Type2 - comment` - `-` を追加することでコメントを記述できます
     - `@ret Uint8Array - UTF8 array. [u8, ...]`
 - 概要
-    - @desc COMMENT
+    - `@desc comment` - description を 1行で記述します
     - `@desc convert string to Base64String.`
 - 例外
-    - @throw ERROR_TYPE("MESSAGE")
+    - `@throw Type("message")` - 関数が発生させる可能性のある例外とメッセージを記述します
     - `@throw TypeError("invalid args")`
-- 廃止
-    - @deprecated [COMMENT]
+- 廃止予定
+    - `@deprecated comment` - 廃止予定なことをコメント付きで表明します
     - `@deprecated version 0.3 and later`
 - その他
-    - @... [COMMENT]
-    - `@see document https://.../wiki/`
+    - `@...` - その他の属性も利用可能です
+    - `@... comment` - コメントも付与できます
+    - `@see this function spec https://.../wiki/`
 
 `@arg` の 例:
 
