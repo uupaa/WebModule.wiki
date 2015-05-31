@@ -4,9 +4,9 @@
 
 開発環境を構築します。
 
-- まずは、[チュートリアル環境](./Enviromnet)について参照してください
-- 次に、必要なソフトウェアを[インストール](./Install)します
-- 最後に、~/workspace 以下に開発環境を[セットアップ](./npm-run-scripts#node-webmodulerunsetup)します
+- [チュートリアル環境](./Enviromnet)について参照してください
+- 必要なソフトウェアを[インストール](./Install)します
+- ~/workspace 以下に開発環境を[セットアップ](./npm-run-scripts#node-webmodulerunsetup)します
 
 
 ## モジュールを格納するリポジトリを作成する
