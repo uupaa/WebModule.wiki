@@ -2,7 +2,7 @@
 
 <hr />
 
-WebModulePattern は、Browser, WebWorkers, Node.js, node-webkit のいずれの環境でも動作し、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターンです。
+WebModulePattern は、Browser, WebWorkers, Node.js, NW.js(node-webkit) のいずれの環境でも動作し、軽量で見通しの良いモジュールを記述する、新しいモジュール記述のためのコードパターンです。
 
 WebModulePattern は JavaScript において **Write once run anywhere** を実現するための方法の1つです。
 
@@ -16,7 +16,7 @@ ES6 では `import` `export` 構文が追加され、ES6の構文を使うと見
 
 # 様々なプラットフォームで動作するようにモジュール化する
 
-このセクションでは、Browser でしか動作しない ES3 なJavaScript を Node.js や WebWorkers, そして node-webkit でも動作するように WebModulePattern でリライトする過程を説明します。
+このセクションでは、Browser でしか動作しない ES3 なJavaScript を Node.js や WebWorkers, そして NW.js(node-webkit) でも動作するように WebModulePattern でリライトする過程を説明します。
 
 ## ES3スタイルで書かれたレガシーなコード
 
@@ -110,7 +110,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
     - コードの先頭に `(function moduleExporter(...) { })` を追加します
-    - moduleExporter の下に `})("MyExample, function moduleBody(global) {` を追加します
+    - moduleExporter の下に `})("MyExample, function moduleClosure(global) {` を追加します
     - ファイルの最後に `return MyExample; }` を追加します
 
     ```js
@@ -126,21 +126,18 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```js
     // after
 
-    (function moduleExporter(moduleName, moduleBody) { // http://git.io/WebModule
+    (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
        "use strict";
 
-        var alias  = moduleName in GLOBAL ? (moduleName + "_") : moduleName; // switch
-        var entity = moduleBody(GLOBAL);
+        var moduleEntity = moduleClosure(GLOBAL);
 
-        GLOBAL[alias] = entity;
-
-        if (typeof modules !== "undefined") {
-            GLOBAL["modules"]["register"](alias, moduleBody, entity["repository"]);
+        if (typeof webModule !== "undefined") {
+            GLOBAL["webModule"]["exports"](moduleEntity, moduleName, moduleClosure);
         }
         if (typeof exports !== "undefined") {
-            module["exports"] = entity;
+            module["exports"] = moduleEntity;
         }
-    })("MyExample, function moduleBody(global) {
+    })("MyExample, function moduleClosure(global) {
 
             :
             :
@@ -196,8 +193,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```
 
 1.  MyExample のコンストラクタや concatメソッドに [Function Attribute](./Validate#function-attribute) を追加します
-    - JavaDoc(JsDoc) スタイルは使いません。オンラインリファレンススタイルを使います
-        - [Validate](./Validate) を参照してください
+    - JavaDoc(JsDoc) スタイルは使わず [Validate](./Validate) 形式で記述します
     - `MyExample#concat` は `MyExample.prototype.concat` を省略したものです
 
     ```js
@@ -241,18 +237,6 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     }
     ```
 
-    また validate and assert functions ブロックに [バリデート関数](./Validate) を配置し、必要に応じてコメントを外します。
-
-    ```js
-    // --- validate and assert functions -----------------------
-    //{@dev https://github.com/uupaa/WebModule/wiki/Validate
-    //function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
-    //function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
-    //function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
-    //function $args(api, args)                     { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } }
-    //function $valid(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } }
-    //}@dev
-    ```
 
 1. Minifier にリネームされたくない識別子やプロパティを `object.concat` のドットシンタックス形式から `object["concat"]` のブラケット形式に書き換えます
     - [Closure Compiler](https://code.google.com/p/closure-compiler/) の ADVANCED_OPTIMIZATION MODE に対応するためには、この作業が必要です
@@ -280,21 +264,18 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 ここまでのコードをまとめると、こうなります。
 
 ```js
-(function moduleExporter(moduleName, moduleBody) { // http://git.io/WebModule
+(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
    "use strict";
 
-    var alias  = moduleName in GLOBAL ? (moduleName + "_") : moduleName; // switch module. http://git.io/Minify
-    var entity = moduleBody();
+    var moduleEntity = moduleClosure(GLOBAL);
 
-    if (typeof modules !== "undefined") {
-        GLOBAL["modules"]["register"](alias, moduleBody, entity["repository"]);
+    if (typeof webModule !== "undefined") {
+        GLOBAL["webModule"]["exports"](moduleEntity, moduleName, moduleClosure);
     }
     if (typeof exports !== "undefined") {
-        module["exports"] = entity;
+        module["exports"] = moduleEntity;
     }
-    GLOBAL[alias] = entity;
-
-})("MyExample", function moduleBody() {
+})("MyExample", function moduleClosure(global) {
 
 "use strict";
 
@@ -326,22 +307,14 @@ function MyExample_concat(a) { // @arg String
     return this._value + a;
 }
 
-// --- validate and assert functions -----------------------
-//{@dev https://github.com/uupaa/WebModule/wiki/Validate
-//function $type(value, types)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; }
-//function $keys(value, keys)                   { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; }
-//function $some(value, candidate, ignoreCase)  { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; }
-//function $args(api, args)                     { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } }
-//function $valid(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } }
-//}@dev
-
 return MyExample; // return ModuleEntity
 
 });
 ```
 
-このままだと GLOBAL 変数が未定義になってしまうため、次の一行を追加します。
+このままだと GLOBAL 変数が未定義になってしまうため、MyExample.js を読み込む前に、次の一行を追加します。
 
 `var GLOBAL = GLOBAL || (this || 0).self || global;`
 
-または、[WebModuleGlobal.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModuleGlobal.js) のようなグローバル変数を提供するソースコードを先に読み込む事で解決してください。
+または、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModule.js) のようなグローバル変数を提供するコードを先に読み込む事で解決します。
+
