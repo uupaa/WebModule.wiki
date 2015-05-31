@@ -3,7 +3,9 @@
 
 #### Module has two code blocks
 
-lib/MyExample.js は、`function moduleExporter() { ... }` と `function moduleClosure() { ... }` の2つの関数から構成されています。
+lib/MyExample.js は、  
+`function moduleExporter() { ... }` と  
+`function moduleClosure() { ... }` の2つの関数から構成されています。
 
 詳細な説明は [WebModule Idiom](WebModuleIdiom) を参照してください。
 
