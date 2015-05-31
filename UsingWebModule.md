@@ -9,7 +9,7 @@
 
 - 自作の JavaScriptコード から 他の人が作成した Module を呼びたい
     - WebModule の開発環境のセットアップは不要です
-    - 使用するModule(例: foo.bar.js)を[dependencies に追加](#add-dependencies)します
+    - 使用するModule(例: foo.bar.js)を [dependencies に追加](#add-dependencies)します
     - npm update を実行します
     - `node_modules/foo.bar.js/lib/Bar.js を[呼び出して使います](#call-api)
 
