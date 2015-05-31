@@ -18,8 +18,8 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
     - `$ brew node-inspector`
 
 - [Node.js](http://nodejs.org/) と io.js の最新版を [インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)
-    - `$ npm install -g plato` を行うと [`$ npm run score`](./npm-run-scripts#npm-run-score) コマンドが利用可能になります 
-    - `$ npm install -g eslint` を行うと [`$ npm run lint`](./npm-run-scripts#npm-run-lint) コマンドが利用可能になります
-    - `$ npm install -g uupaa.compile.js` を行うと [`$ npm run min`](./npm-run-scripts#npm-run-min) と [`$ npm run build`](./npm-run-scripts#npm-run-build) コマンドが利用可能になります
+    - `$ npm install -g plato` ([`$ npm run score`](./npm-run-scripts#npm-run-score) コマンドが利用可能になります)
+    - `$ npm install -g eslint` ([`$ npm run lint`](./npm-run-scripts#npm-run-lint) コマンドが利用可能になります)
+    - `$ npm install -g uupaa.compile.js` ([`$ npm run min`](./npm-run-scripts#npm-run-min) と [`$ npm run build`](./npm-run-scripts#npm-run-build) コマンドが利用可能になります)
 
 - [nw.js](http://nwjs.io/) (node-webkit) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71)
