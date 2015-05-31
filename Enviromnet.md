@@ -5,7 +5,7 @@ WebModule の wiki では、以下のディレクトリが存在するものと�
 
 - `~/workspace` 以下に作業環境が存在する
 - `~/workspace/WebModule` に https://github.com/uupaa/WebModule が設置されている
-- ユーザがチュートリアル中に作成した MyExample.js モジュールが `~/workspace/MyExample.js` に存在する 
+- ユーザがチュートリアル中に作成した [MyExample.js](./MyExample.js) モジュールが `~/workspace/MyExample.js` に存在する 
 
 
 
