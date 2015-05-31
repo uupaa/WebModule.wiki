@@ -1,5 +1,6 @@
 このエントリではコマンドラインから起動する npm run-script について説明します。  
-なお、以下のディレクトリ構成になっていることを前提に説明します。異なる場合は随時読み替えを行ってください。
+なお、以下のディレクトリ構成になっていることを前提に説明します。異なる場合は随時読み替えを行ってください。  
+詳しくは、[チュートリアル環境](./Enviromnet)を参照してください。
 
 ```
 $ tree -d
@@ -66,7 +67,8 @@ $ npm run sync
 ## node ../WebModule/run/setup
 
 GitHub で作成したばかりのリポジトリは空っぽの状態です。  
-`node ../WebModule/run/setup` コマンドで WebModule の開発環境をセットアップする必要があります。
+`node ../WebModule/run/setup` コマンドで WebModule の開発環境をセットアップする必要があります。  
+[チュートリアル環境](./Enviromnet)も参照してください。
 
 ```sh
 $ cd ~/workspace/MyExample.js
