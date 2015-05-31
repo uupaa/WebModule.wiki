@@ -324,4 +324,4 @@ __TEST_CASE__   <-- test/testcase.js
 update patch version. 0.0.10 -> 0.0.11
 ```
 
-[SemVer](./SemVer) を参照してください。
+[Semver](./Semver) を参照してください。
