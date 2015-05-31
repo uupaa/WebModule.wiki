@@ -13,13 +13,13 @@
 }
 ```
 
-dependencies に追加した外部モジュールは、`npm run build` コマンドにおけるコンパイル対象となります。  
+dependencies に追加した外部モジュールは、[`npm run build`](./npm-run-scripts#npm-run-build) コマンドにおけるコンパイル対象となります。  
 不要なモジュールを dependencies に記述したままにすると、ビルド後の JavaScript のサイズが肥大化します。  
 不要なモジュールを組み込んでいないか時々確認を行ってください。
 
 ### Add devDependencies
 
-MyExample.js の開発中に(一時的に)必要となるモジュールは package.json の devDependencies に記述します。
+MyExample.js の開発中に(一時的に)必要となるモジュールは [package.json](./package.json) の devDependencies に記述します。
 
 ```sh
 //// 例として uupaa.es.js を追加
@@ -31,4 +31,4 @@ MyExample.js の開発中に(一時的に)必要となるモジュールは pack
 
 ユニットテストで必要となるモジュールは dependencies ではなく devDependencies に記述してください。
 
-package.json 変更後は `npm run sync` で変更内容を反映してください。
+package.json 変更後は [`npm run sync`](./npm-run-scripts#npm-run-sync) で変更内容を反映してください。
