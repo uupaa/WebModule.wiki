@@ -19,22 +19,21 @@ WebModule の命名には制約があります。
 
 
 - 名前空間の違い
-    - GitHub はユーザごとのローカルな名前空間でモジュールを管理しています。各ユーザが思い思いに `MyWebModule.js` を作成できます
-    - npm はグローバルな名前空間でモジュールを管理しています。あるユーザが `mywebmodule.js` を作成すると、もうその名前は使用できません。先願制です
+    - GitHub はユーザごとのローカルな名前空間でモジュールを管理しています。各ユーザが思い思いに `MyExample.js` を作成できます
+    - npm はグローバルな名前空間でモジュールを管理しています。あるユーザが `myexample.js` を作成すると、もうその名前は使用できません。先願制です
 
 これらを踏まえ、WebModule の命名規則は以下のようになっています。
 
 # WebModule の命名規則
 
-WebModule のモジュール名は、`MyExample.js` のように、プリフィクス("My") + 機能名("Example") + 拡張子(".js") で構成されます。
+WebModule のモジュール名は、[`MyExample.js`](./MyExample.js) のように、プリフィクス("My") + 機能名("Example") + 拡張子(".js") で構成されます。
 
-- プリフィクスは "My" などの短い文字列を付けてください
+- プリフィクスは短く、ユニークな文字列を付けてください
     - 省略も可能可能ですが、特殊な事情がない限り付けてください(RECOMMENDED)
-    - 省略した場合は、WebModule の名前空間における衝突が発生する可能性があります
-    - 2014-08 以降に生成されたモジュールには "WM" プリフィクスが設定されていることがあります
+    - 省略した場合は、JavaScript の global 空間における衝突が発生する可能性があります
 - 機能名にはモジュールの機能性を表す文字列を付けてください
-    - 基本的に PacalCase で命名してください
-    - iPhone や AKB などの広く一般に認識されている単語や略語は無理に加工せずそのまま利用します(例: `MyiPhoneDevice`, `MyAKBMemberList`)
+    - PacalCase で命名してください
+    - iPhone や AKB などの広く一般に認識されている単語や略語は無理に加工せずそのまま利用します(例: `MyiPhoneDevice.js`, `MyAKBMemberList.js`)
 - 拡張子には開発環境を示す拡張子を指定します
     - JavaScript なら ".js" にします。TypeScript なら ".ts" にします。
     - npm の説明には「パッケージ名の末尾に".js"をつける必要はありません」といった説明がありますが、気にせず付けてください
@@ -55,7 +54,7 @@ Owner                    Repository name
 +-------------------+   +-------------------+
 ```
 
-この状態で `node ../WebModule/clone` コマンドを実行すると、このような package.json が生成されます。
+この状態で [`node ../WebModule/run/setup`](./npm-run-scripts#npm-run-setup) コマンドを実行すると、このような [package.json](./package.json) が生成されます。
 
 ```js
 {
@@ -72,24 +71,36 @@ Owner                    Repository name
 `npm publish` コマンドで npm に登録されるパッケージ名は `uupaa.myexample.js` になります。
 
 
-
-まとめるとこうなります
+MyExample.js モジュールについてまとめると、以下のようになります。
 
 | 名前                  |              |
 |----------------------|--------------|
 | GitHub ユーザ名       | `uupaa`        |
 | WebModule 名         | `MyExample.js` |
-| GitHub リポジトリ名   | `uupaa/MyExample.js` または単に `MyExample.js` |
+| GitHub リポジトリ名   | `uupaa/MyExample.js` またはユーザ名を省略し `MyExample.js` |
 | GitHub リポジトリURL  | `https://github.com/uupaa/MyExample.js` |
 | npm パッケージ名      | `uupaa.myexample.js` |
-| JavaScript クラス名   | window["MyExample"]<br />new MyExample() |
-| require名            | require("path/MyExample.js") |
+| script パス           | `<script src="lib/MyExample.js">` |
+| require パス          | `require("lib/MyExample.js")` |
+| インスタンス化         | `new MyExample()` |
 
-## 名前の衝突について
 
-npm に登録するパッケージ名には 強制的にGitHub ユーザ名を付与しているため、
-npm のグローバルな名前空間におけるパッケージの衝突はありません。
+## npm 名前空間内における名前の衝突について
 
-WebModule のプリフィクスを省略したり、他者が利用しているプリフィクスと同じものを使った場合に、JavaScript クラス名が衝突する危険性があります。
+WebModule で生成した npm 名前空間用のパッケージ名(例: uupaa.myexample.js)には 強制的に GitHub ユーザ名を付与した形にしています。
+これにより npm のグローバルな名前空間におけるパッケージ名の衝突はほぼ回避できます。
+
+## JavaScript の global 空間内における名前の衝突について
+
+モジュールのプリフィクスを省略したり、他のユーザが利用しているプリフィクスと同じものを使うと、JavaScript クラス名が衝突してしまいます。
+
+```js
+<script src="foo.myexample.js"></script> <!-- window.MyExample = function MyExample() {} -->
+<script src="bar.myexample.js"></script> <!-- window._MyExample = function MyExample() {} -->
+<script src="buz.myexample.js"></script> <!-- window._MyExample = function MyExample() {} -->
+
+var example = new MyExample();
+
+```
 
 既存のプリフィクスは、 `npm search WebModule` コマンドで検索可能です。
