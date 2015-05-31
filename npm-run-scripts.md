@@ -104,7 +104,7 @@ $ node ../WebModule/run/setup
 
 ## npm run setup
 
-`npm run setup` コマンドは、[`node ../WebModue/run/setup`](./#node-webmodulerunsetup) を実行します。
+`npm run setup` コマンドは、[`node ../WebModue/run/setup`](#node-webmodulerunsetup) を実行します。
 
 
 
