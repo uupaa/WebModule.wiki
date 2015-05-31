@@ -96,13 +96,20 @@ $ node ../WebModule/run/setup
 ```
 
 - `~/workspace/WebModue/*` と `~/workspace/MyExample.js/*` を同期します
-    - 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 `y` で上書きし、`n` や enter でスルーします
+    - 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます
+    - `y` で上書きします
+    - `n` や enter なら上書きせずスルーします
 
-- `node ../WebModule/run/setup` を実行すると MyExample.js/package.json が更新され `scripts` に setup コマンドが追加されます。`npm run ...` コマンドが使える状態になります
+- MyExample.js/package.json の `scripts` が追加/更新され `npm run ...` コマンドが使える状態になります
+    - `npm run setup`, `npm start`, `npm t` コマンドが利用可能になります
 
-- WebModule を `git pull` で更新し MyExample.js ディレクトリで `npm run setup` コマンドを実行すると、WebModule の更新を MyExample.js に取り込む事ができます
+- WebModule で行われた更新を MyExample.js に取り込む事ができます
+    - 以下のコマンドを実行することで、必要な更新を MyExample.js に取り込む事ができます
+    - ~/workspace/WebModule を `git pull` で更新します
+    - ~/workspace/MyExample.js で `npm run setup` コマンドを実行します
 
-- モジュールのセットアップをやり直す場合は、`npm run setup` を再度実行してください。
+- モジュールのセットアップをやり直す事ができます
+    - 全てやり直す場合は `npm run setup` を再度実行し、全ての選択肢に `y` をタイプしてください
 
 
 ## npm run setup
