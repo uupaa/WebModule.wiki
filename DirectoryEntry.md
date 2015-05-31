@@ -1,4 +1,4 @@
-`~/workspace/MyExample.js` 以下のディレクトリ構成です
+[`~/workspace/MyExample.js`](./MyExample.js) 以下のディレクトリ構成です
 
 ```sh
 $ cd
@@ -9,7 +9,7 @@ $ tree
 └── MyExample.js
     ├── bin/                     <- `$ node ../WebModule/run/setup --bin` コマンドで作成されるディレクトリです
     ├── lib/
-    │  ├── WebModuleGlobal.js    <- GLOBAL, IN_XXXX といったグローバル変数や assert関数($valid や $keys など)が定義されています
+    │  ├── WebModule.js          <- GLOBAL, IN_XXXX といったグローバル変数や assert関数($valid や $keys など)が定義されています
     │  └── MyExample.js          <- モジュールのソースコードです
     ├── lint/
     │  └── plato/                <- npm run socre コマンドが生成するファイルを格納するディレクトリです
@@ -33,8 +33,8 @@ $ tree
     │  ├── wmtools.js            <- テストで必要となる機能を集約したファイルです。
     │  │                              WebModuleの lib/Reflection.js, Console.js, Valid.js, Help.js, Task.js, Test.js が concat されたものです
     │  └── testcase.js           <- テストケースを記述するファイルです
-    ├── .eslintignore            <- npm run hint コマンド用の設定ファイルです
-    ├── .eslintrc                <- npm run hint コマンド用の設定ファイルです
+    ├── .eslintignore            <- npm run lint コマンド用の設定ファイルです
+    ├── .eslintrc                <- npm run lint コマンド用の設定ファイルです
     ├── .gitignore               <- gitコマンド用の設定ファイルです
     ├── .npmignore               <- npmコマンド用の設定ファイルです
     ├── .travis.yml              <- Travis-Cl の設定ファイルです
