@@ -2,7 +2,7 @@ test/wmtools.js を読み込んでいるとDevToolsのコンソールで Help �
 
 # 使い方
 
-ブラウザの DevTools のコンソールを開き、 Help("keyword") や keyword.help とタイプすると状況に応じたヘルプを表示します。
+ブラウザの DevTools のコンソールを開き、 `Help("keyword")` や `keyword.help` とタイプすると状況に応じたヘルプを表示します。
 
 ### Function文
 
@@ -44,13 +44,12 @@ $ Help("MyExample")
 ```
 
 <pre>
-```
     ▶ Google Search( MyExample ):
         <a href="http://www.google.com/search?lr=lang_ja&q=MyExample">http://www.google.com/search?lr=lang_ja&q=MyExample</a>
     ▶ WebModule Reference:
         <a href="https://github.com/uupaa/MyExample.js/wiki/MyExample#">https://github.com/uupaa/MyExample.js/wiki/MyExample#</a>
 </pre>
-```
+
 
 ## Method名で検索
 
@@ -87,12 +86,12 @@ $ Help("MyExample.prototype.concat")
 
 
 
-## ES3〜ES7キーワードやネイティブAPIの検索
+## JavaScript のキーワードやネイティブAPIの検索
 
-ES3からES7までの予約語やキーワード、またブラウザAPIなどのネイティブに実装されているAPIをキーワードに指定できます。  
+JavaScript API や、ブラウザが提供している API をキーワードに指定できます。  
 
-キーワードを GLOBAL コンテキストから検索し見つからない場合はGoogleの検索リンクを表示します。  
-Array や Object など一般的なJavaScriptキーワードの場合は[MDN][]への検索リンクを表示します。
+キーワードが window コンテキストに存在しない場合は Google への検索リンクを表示します。  
+Array や Object など一般的な JavaScript API なら [MDN][] への検索リンクを表示します。
 
 ```sh
 $ Array.isArray.help
