@@ -7,21 +7,19 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 以下のソフトウェアが必要です。
 
 - Mac OS X 10.9.5 以上
-- [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) ver 1.7 以上(または Closure compiler が要求するバージョン)
-- [Homebrew](http://brew.sh/)
-- [Node.js](http://nodejs.org/), npm, io.js の最新版
-- [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
+
 - Xcode の最新版と iOS Simulator (iOS Simulator は Xcode にバンドルされています)
 
-以下は必須ではありませんが、あると便利なソフトウェアの一覧です。
+- [Google Chrome Browser](https://www.google.com/chrome/browser/desktop/)
 
-- [nw.js](http://nwjs.io/) (node-webkit)
+- [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) ver 1.7 以上(または Closure compiler が要求するバージョン) を [インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)
 
-## インストールと設定
+- [Homebrew](http://brew.sh/) を [インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)
+    - `$ brew node-inspector`
 
-- JDK を[インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)してください
-- Homebrew を[インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)してください
-- `$ brew node-inspector` で node-inspector インストール してください
-- Node.js, npm, io.js を[インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)してください
-- 幾つかの npm パッケージを[グローバルインストール](https://gist.github.com/uupaa/471231d2d7b7d95d844d)してください
-- 必要に応じて nw.js (node-webkit) を[インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) してください。
+- [Node.js](http://nodejs.org/) と io.js の最新版を [インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)
+    - `$ npm install -g plato` を行うと [`$ npm run score`](./npm-run-scripts#npm-run-score) コマンドが利用可能になります 
+    - `$ npm install -g eslint` を行うと [`$ npm run lint`](./npm-run-scripts#npm-run-lint) コマンドが利用可能になります
+    - `$ npm install -g uupaa.compile.js` を行うと [`$ npm run min`](./npm-run-scripts#npm-run-min) と [`$ npm run build`](./npm-run-scripts#npm-run-build) コマンドが利用可能になります
+
+- [nw.js](http://nwjs.io/) (node-webkit) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71)
