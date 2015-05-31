@@ -30,7 +30,6 @@ $ tree -d
     "browser":  "open http://localhost:8000/MyExample.js/test/index.html",
     "sim":      "node ../WebModule/run/sim.js http://localhost:8000/MyExample.js/test/index.html",
     "simx":     "node ../WebModule/run/sim.js stop",
-    "hint":     "jshint lib/*.js",
     "lint":     "eslint lib/*.js",
     "score":    "node ../WebModule/run/score.js; open lint/plato/index.html",
     "patch":    "node ../WebModule/run/patch.js",
@@ -65,19 +64,11 @@ $ npm run sync
 
 
 ## node ../WebModule/run/setup
-## npm run setup
 
-GitHub で作成し、ローカルに clone した環境は開発ができない状態(空っぽの状態)です。  
-`node ../WebModule/run/setup` と `npm run setup`コマンドは、WebModule ディレクトリの setup.js を起動し、
-~/workspace/WebModue/ 以下のファイルと ~/workspace/MyExample.js/ 以下のファイルを比較します。また、必要に応じて補完と上書きを行います。
+GitHub で作成し、ローカルに clone した環境は空っぽの状態です。  
+`node ../WebModule/run/setup` コマンドで必要なファイルがコピーされ、npm run コマンドが利用可能な状態になります。
 
-- 不足しているファイルがあれば補完します
-- 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 y をタイプすると上書きします
-- `node ../WebModule/run/setup` を実行すると package.json が更新され `scripts` に setup コマンドが追加されます。その状態で `npm run setup` を実行できます
-
-これらのコマンドは何度でも実行が可能で、モジュールのセットアップをやり直す事もできます。
-
-~/workspace/WebModule を `git pull` で更新した後に MyExample.js に移動し `npm run setup` コマンドを実行すると、WebModule の更新を MyExample.js に反映することができます。
+`node ../WebModule/run/setup` を実行すると、`~/workspace/WebModue/` 以下のファイルと `~/workspace/MyExample.js/` 以下のファイルを比較し、必要に応じて補完と上書きを行います。
 
 ```sh
 $ cd ~/workspace/MyExample.js
@@ -91,14 +82,6 @@ $ node ../WebModule/run/setup
 >
 >   clone:     ~/workspace/MyExample.js/lint/plato/README.md
 >   clone:     ~/workspace/MyExample.js/release/README.md
->   clone:     ~/workspace/MyExample.js/.gitignore
->   clone:     ~/workspace/MyExample.js/.jshintrc
->   clone:     ~/workspace/MyExample.js/.npmignore
->   clone:     ~/workspace/MyExample.js/.travis.yml
->   clone:     ~/workspace/MyExample.js/index.js
->   clone:     ~/workspace/MyExample.js/lib/MyExample.js
->   clone:     ~/workspace/MyExample.js/test/testcase.js
->   clone:     ~/workspace/MyExample.js/test/template/
 >                                       :
 >                                       :
 >   clone:     ~/workspace/MyExample.js/package.json
@@ -113,6 +96,18 @@ $ node ../WebModule/run/setup
 >   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
 >   `$ npm t`          # do test
 ```
+
+- 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 `y` で上書きし、`n` や enter でスルーします
+- `node ../WebModule/run/setup` を実行すると package.json が更新され `scripts` に setup コマンドが追加されます。`npm run ...` コマンドを実行可能になります
+- これらのコマンドは何度でも実行が可能です。モジュールのセットアップをやり直す事もできます。
+- WebModule を `git pull` で更新し MyExample.js ディレクトリで `npm run setup` コマンドを実行すると、WebModule の更新を MyExample.js に取り込む事ができます
+
+## npm run setup
+
+`npm run setup` コマンドは、[`node ../WebModue/run/setup`](./#) を実行します。
+
+
+
 
 
 
