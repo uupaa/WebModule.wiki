@@ -117,16 +117,16 @@ function MyExample() {
 }
 
 MyExample["prototype"] = Object.create(MyExample, {
-    "constructor":          { "value": MyExample        },  // new MyExample():MyExample
-    "get":                  { "value": MyExample_get    },  // MyExample#get(arg1:Any):this
-    "set":                  { "value": MyExample_set    },  // MyExample#set(arg1:Any):this
-    "clear":                { "value": MyExample_clear  },  // MyExample#clear(arg1:Any):this
-    "reset":                { "value": MyExample_reset  },  // MyExample#reset(arg1:Any):this
+    "constructor":  { "value": MyExample        },  // new MyExample():MyExample
+    "get":          { "value": MyExample_get    },  // MyExample#get(arg1:Any):this
+    "set":          { "value": MyExample_set    },  // MyExample#set(arg1:Any):this
+    "clear":        { "value": MyExample_clear  },  // MyExample#clear(arg1:Any):this
+    "reset":        { "value": MyExample_reset  },  // MyExample#reset(arg1:Any):this
       :
-    "move":                 { "value": MyExample_move   },  // MyExample#move(arg1:Any, arg2:Boolean, arg3:String):this
-    "copy":                 { "value": MyExample_copy   },  // MyExample#copy(arg1:Any, arg2:Boolean, arg3:String):this
-    "make":                 { "value": MyExample_make   },  // MyExample#make(arg1:Any, arg2:Boolean, arg3:String):this
-    "remove":               { "value": MyExample_remove }   // MyExample#remove(arg1:Any, arg2:Number):this
+    "move":         { "value": MyExample_move   },  // MyExample#move(arg1:Any, arg2:Boolean, arg3:String):this
+    "copy":         { "value": MyExample_copy   },  // MyExample#copy(arg1:Any, arg2:Boolean, arg3:String):this
+    "make":         { "value": MyExample_make   },  // MyExample#make(arg1:Any, arg2:Boolean, arg3:String):this
+    "remove":       { "value": MyExample_remove }   // MyExample#remove(arg1:Any, arg2:Number):this
 });
 
 // --- implements ------------------------------------------
@@ -178,5 +178,6 @@ return MyExample; // return entity
 
 });
 ```
+
 
 
