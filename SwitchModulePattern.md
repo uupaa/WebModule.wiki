@@ -1,16 +1,13 @@
-同じモジュールを何度もロードしてしまうと、そのままでは恐らく困った事になります。
-
-WebModule はそのようなトラブルを回避し、モジュールを多重ロードする仕組みがあります。  
-このようなモジュール名を衝突させない仕組みを SwitchModulePattern と呼んでいます。
-
+JavaScript の global 空間に同じ名前のモジュールを複数回ロードしてしまうと、名前の取り合い(上書き)が発生し、大変困った事になります。
+WebModule には、そのような名前空間の取り合いを回避し、モジュールを多重ロードする仕組み(SwitchModulePattern)があります。
 
 以下のコードは、`"MyExample" in GLOBAL` が true なら `alias = "MyExample_";` を行い、false なら `alias = "MyExample";` を行っています。
 
 ```
-(function moduleExporter(moduleName, moduleBody) { // http://git.io/WebModule
+(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
 
     var alias  = moduleName in GLOBAL ? (moduleName + "_") : moduleName; // switch
-    var entity = moduleBody(GLOBAL);
+    var entity = moduleClosure(GLOBAL);
 
     GLOBAL[alias] = entity;
 
@@ -21,7 +18,7 @@ WebModule はそのようなトラブルを回避し、モジュールを多重�
 
 SwitchModulePattern には、以下の使いどころがあります。
 
-1. 同じモジュールが何度もロードされてしまうと、後からロードしたモジュールが、先にロードされ既に動作しているモジュールを上書きしてしまい、不正な挙動を起こすようなトラブルを未然に防ぐことができます。
+1. 後からロードしたモジュールが、既に動作しているモジュールを上書きせずにすみます
     - `[A]` 先に読み込んだモジュールは GLOBAL["MyExample"] = MyExample; としてロードします
     - `[B]` 後から同じモジュールは、GLOBAL["MyWebModule_"] = MyExample; としてロードします。先にロードしたモジュールの動作を阻害しません
     ```html
