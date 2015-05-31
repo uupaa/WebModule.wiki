@@ -6,4 +6,5 @@
 - バグフィックスなど軽微な修正を行った場合は、パッチバージョンを +1 します。
     - [`npm run patch`](./npm-run-scripts#npm-run-patch) コマンドでパッチバージョンを手軽に +1 できます
 
-package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
+package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。  
+気をつけてください。
