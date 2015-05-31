@@ -316,5 +316,4 @@ return MyExample; // return ModuleEntity
 
 `var GLOBAL = GLOBAL || (this || 0).self || global;`
 
-または、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/lib/WebModule.js) のようなグローバル変数を提供するコードを先に読み込む事で解決します。
-
+または、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) のようなグローバル変数を提供するコードを先に読み込む事で解決します。
