@@ -4,9 +4,9 @@ node-inspector を使うと、ブレークポイントの設定や、変数の w
 
 [node-inspector の使い方](https://gist.github.com/uupaa/7075897) も参照してください。
 
-## 停止してほしい箇所に debugger ステートメントを追加
+## debugger ステートメントを追加
 
-lib/*.js のデバッグを行いたい箇所に debugger; を追加します。必要に応じて console.log なども追加します。
+停止してほしい場所に `debugger;` を追加します。必要に応じて `console.dir(object);` なども追加すると良いでしょう。
 
 ```js
 function foo(param) {
