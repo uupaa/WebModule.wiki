@@ -99,7 +99,9 @@ $ node ../WebModule/run/setup
     - 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます。 `y` で上書きし、`n` や enter でスルーします
 
 - `node ../WebModule/run/setup` を実行すると MyExample.js/package.json が更新され `scripts` に setup コマンドが追加されます。`npm run ...` コマンドが使える状態になります
+
 - WebModule を `git pull` で更新し MyExample.js ディレクトリで `npm run setup` コマンドを実行すると、WebModule の更新を MyExample.js に取り込む事ができます
+
 - モジュールのセットアップをやり直す場合は、`npm run setup` を再度実行してください。
 
 
