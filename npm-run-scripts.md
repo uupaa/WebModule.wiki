@@ -126,11 +126,11 @@ $ node ../WebModule/run/setup
 
 `npm run sync` コマンドは、 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行います。
 
-- WebModule/MODULE_package.json と MyExample.js/package.json の内容の同期を行います
+- WebModule/BASE_MODEL/package.json と MyExample.js/package.json の内容の同期を行います
     - package.json のフォーマットチェックを行い、更新と整形を行います
         - package.json が古いフォーマットで書かれている場合はマイグレーションを行います
     - package.json の scripts を個別に更新します
-        - 同じ名前で内容が異なるコマンドが MyExample.js 側に既に存在する場合は、元からあったコマンドを維持したまま、新しいコマンドを別の名前(コマンド名 + WebModuleのバージョン名)で追加します。
+        - コマンド名が衝突した場合は、新しいコマンドを別名(コマンド名 + WebModuleのバージョン名)で追加します。
 
 - DEPRECATED なソースコードが存在しないかチェックを行い、改修のためのヒントを提示します。
     - lib/{モジュール名}.js
@@ -143,15 +143,15 @@ $ node ../WebModule/run/setup
 ```sh
 $ npm run sync
 
->   uupaa.myexample.js@0.0.0 sync /Users/obara.takao/workspace/MyExample.js
+>   uupaa.myexample.js@0.0.0 sync ~/workspace/MyExample.js
 >   node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js
 >
 >   - repositoryFullName:  MyExample.js
 >   - repositoryName:      MyExample
->   - copy source dir:     /Users/obara.takao/workspace/WebModule/
->   - copy target dir:     /Users/obara.takao/workspace/MyExample.js/
->   - source package.json: /Users/obara.takao/workspace/WebModule/MODULE_package.json
->   - target package.json: /Users/obara.takao/workspace/MyExample.js/package.json
+>   - copy source dir:     ~/workspace/WebModule/
+>   - copy target dir:     ~/workspace/MyExample.js/
+>   - source package.json: ~/workspace/WebModule/BASE_MODEL/package.json
+>   - target package.json: ~/workspace/MyExample.js/package.json
 >
 >   done.
 >
@@ -163,7 +163,8 @@ package.json を手動で更新した場合は、その都度 `npm run sync` を
 ### 依存関係のエラーから回復する
 
 package.json の dependencies や devDependencies に様々な変更を加えると、次第に node_modules 以下が汚れていきます。  
-そのような状態で `npm update` や `npm run sync` を行うと更新に失敗する場合があります。
+また `npm update` 中にネットワークエラーなどで不完全なファイルコピーが行われる事があります。  
+そのような状態で `npm update` や `npm run sync` を行うと更新に失敗する事があります。
 
 このような問題が発生した場合は `rm -rf node_modules` を実行し、その後で `npm run sync` を実行してください
 
@@ -283,7 +284,7 @@ __TEST_CASE__   <-- test/testcase.js
 
 `npm run noded` コマンドは test/node.js を使ったテストを --debug-brk オブション付きで実行します。
 
-このコマンドを使うと、node.js で動作するコードを、Chromium の DevTools を使いながら変数のwatchをしたりブレークポイントで止めながらデバッグできます。
+このコマンドを使うと、node.js で動作するコードを、Chromium の DevTools を使いながら変数を watch したり、ブレークポイントで止めながらデバッグできます。
 
 [詳しくはこちらのエントリ](https://github.com/uupaa/WebModule/wiki/ChromeDevToolsDebuggingWithNodeInspector)を参照してください。
 
@@ -310,7 +311,7 @@ __TEST_CASE__   <-- test/testcase.js
 
 ## npm run score
 
-`npm run score` コマンドはカバレッジツール(plato)を実行し、`lib/*.js` の静的解析を行った結果を点数化しブラウザに表示します。
+`npm run score` コマンドはカバレッジツール(Plato)を実行し、`lib/*.js` の静的解析を行った結果を点数化しブラウザに表示します。
 
 
 ## npm run patch
@@ -323,10 +324,4 @@ __TEST_CASE__   <-- test/testcase.js
 update patch version. 0.0.10 -> 0.0.11
 ```
 
-このような version x.y.z のような3桁のバージョン表記は [Semver](https://www.npmjs.org/doc/misc/semver.html) と呼ばれています。
-
-- x がメジャーバージョン, y がマイナーバージョン, z がパッチバージョンです。
-- 大幅で破壊的な変更を行い、互換性がなくなる修正をしてしまった場合は、x を +1 します。
-- それほどインパクトがない機能の追加や修正を行った場合は場合は、y を +1 します。
-- バグフィックスなど軽微な修正を行った場合は、z を +1 します。
-- package.json の version を上げずに npm publish を繰り返すと publish 時にエラーになります。
+[SemVer](./SemVer) を参照してください。
