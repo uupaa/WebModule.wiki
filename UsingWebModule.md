@@ -1,7 +1,7 @@
 このエントリは、Module(= WebModuleで書かれたモジュール)をご自分のモジュールやJavaScriptプログラムから利用する方法について説明します。
 
 - 自作の Module から、他の人が作成した Module を呼びたい
-    - WebModule の[開発環境](./Enviromnet)を参考にセットアップを行います
+    - [Enviromnet](./Enviromnet)を参考にセットアップを行います
     - [インストール](https://github.com/uupaa/WebModule/wiki/Install)と[セットアップ](./npm-run-scripts#node-webmodulerunsetup)を行います
     - 使用するModule(例: foo.bar.js)を[dependencies に追加](#add-dependencies)します
     - [`npm run sync`](./npm-run-scripts#npm-run-sync) を実行します
