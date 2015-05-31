@@ -79,17 +79,22 @@ function foo(id) { // @arg Number|String = ""
 
 ## $keys
 
-$keys(value:Object, keys:String):Boolean は、`keys = Object.keys(value)` を行い、keys に想定外のキーが含まれている場合に false を返します。
+$keys(value:Object, keys:String):Boolean は、`keys = Object.keys(value)` を行い、keys に想定外のキーが含まれている場合に false を返します。  
+keys には `|` で連結したキーワードを文字列で指定します。
+
+$keys を使うと、オプショナルな引数の typo チェックを手軽に行えます。
 
 ```js
-function bar(options) { // @arg Object = null - { help, verbose }
+function bar(options) { // @arg Object = null - { help, verbose, dir }
 
 //{@dev
-    $valid($type(options, "Object|null"),  bar, "options");
-    $valid($keys(options, "help|verbose"), bar, "options");
+    $valid($type(options, "Object|null"), bar, "options");
+    $valid($keys(options, "help|verbose|dir"), bar, "options");
 //}@dev
 
 }
+
+bar({ dirs: "./" }); // -> dirs は許可されていないため例外が発生する
 ```
 
 
@@ -97,7 +102,7 @@ function bar(options) { // @arg Object = null - { help, verbose }
 ## $some
 
 $some(value:String, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate の何れと一致する場合に true を返します。  
-candidate には `|` で連結して文字列を指定します。ignoreCase が true なら大文字小文字を無視して比較します。
+candidate には `|` で連結したキーワードを文字列で指定します。ignoreCase が true なら大文字小文字を無視して比較します。
 
 
 ```js
