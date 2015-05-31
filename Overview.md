@@ -2,11 +2,11 @@
 以下の特徴を備えています。
 
 1. どこでも動作するコードを書くための雛形を提供します
-    - [WebModulePattern][] を提供しています
+    - [WebModuleIdiom][] や [WebModulePattern][] を提供しています
     - モジュールの書き方で試行錯誤したり、どうしようかと迷う時間をカットできます
     - WebModule のフォーマットに沿ったコードは単体のライブラリとしても利用できます。WebModule が時代遅れになる日が来ても、コードの大部分はそのまま利用できるでしょう
     - node.js用のコードをChromeでビジュアルにステップ実行する仕組みなども提供します
-    - Node.js, Browser, WebWorkers, iOS Simulator, node-webkit の5つの環境でテストを実行し、どこでも動作するコードであることを保証できます
+    - Node.js, Browser, WebWorker, iOS Simulator, NW.js(node-webkit) でテストを行い、どこでも動作するコードであることを保証できます
     - git push を行うと、Travis-CI による自動テストが行われ、結果が通知されます
         - 手動 + 自動テストの仕組みを備える事で、安心して開発を進めることができます
     - Minify 前のソースコードと、Minify 後のソースコードを一度にテストすることで、Closure Compiler の ADVANCED_OPTIMIZATIONS によるリネーム事故とは無縁になります。
@@ -18,21 +18,22 @@
     - デバッグ用ビルドの他に、依存関係を解消した状態のリリース用のビルドを行えます
     - ソースコードが負債化しません
         - Closure Compiler を採用している WebModule は、  
-          将来に渡って ES6, ES7 のメリットを速やかに取り込める事がほぼ確定しています。  
+          将来に渡って新しいJavaScriptの仕様のメリットを速やかに取り込めます。  
           ES6 や ES7 の仕様に左右されがちな AltJS とはこの点が大きく異なります
 
 3. コードの品質を可視化し、維持する仕組みを提供します
-    - コードの品質を検査する ESLint, JSHint と連携します
+    - コードの品質を検査する ESLint と連携します
     - 品質を可視化するカバレッジツール [Plato][] と連携します
     - 品質劣化(デグレード)はグラフで Plato が生成するグラフにより可視化されます。品質の劣化に気がつくことができます
 
-4. オンラインリファレンスという新しい提案をしています
-    - ブラウザの DevTools と、GitHub + wiki を連携させた検索システムを提案しています
-    - ドキュメントはオンラインに Markdown で書きます
-    - ドキュメントは誰でも参照できます。GitHub の権限を持っている人は書き換えることもできます
+4. Code と Spec を分離することを提案しています
+    - オンラインリファレンスという新しい考え方を提案をしています
+        - ブラウザの DevTools と、GitHub/wiki を連携させた検索システムを提案しています
+    - ドキュメントは GitHub/wiki に Markdown で書きます
+    - ドキュメントは誰でも参照できます。GitHub のコントリビュート権限を持っている人は書き換えることもできます
 
 5. ソースコードとドキュメントを分離し、ドキュメントを拡充するための仕組みを提供します
-    - GitHub + wiki にドキュメントが外部化され、エコシステムが育ちやすい環境が備わっています
+    - GitHub/wiki にドキュメントが外部化され、エコシステムが育ちやすい環境が備わっています
     - [移動中の5分, 会議前の10分といった、ちょっとした隙間時間でドキュメントを記述したりチェックすることができるようになります](https://github.com/uupaa/Help.js/wiki/SourceCodeWithoutDocument#helpjs-%E3%81%A7%E5%AE%9F%E7%8F%BE%E3%81%97%E3%81%9F%E3%81%8B%E3%81%A3%E3%81%9F%E3%81%93%E3%81%A8)
 
 以下のエントリでは、これらについて、より詳細に説明します。
@@ -55,7 +56,7 @@ WebModule は、[Closure Compiler][] でコンパイルを行い、
 リリース時は、`$ npm run build` で依存モジュールを結合した状態でビルドができます。
 
 
-## ESLint, JSHint や Plato と連携し、コードの品質を改善し維持するための仕組みを提供します
+## ESLint や Plato と連携し、コードの品質を改善し維持するための仕組みを提供します
 
 `$ npm run score` で、コードのカバレッジ(静的解析)を行い、解析結果とこれまでの履歴をグラフで表示します。
 
@@ -105,7 +106,7 @@ WebModule は、[Closure Compiler][] でコンパイルを行い、
 
 
 
-
+[WebModuleIdiom]: https://github.com/uupaa/WebModule/wiki/WebModuleIdiom
 [WebModulePattern]: https://github.com/uupaa/WebModule/wiki/WebModulePattern
 [Closure Compiler]: https://developers.google.com/closure/compiler/
 [Plato]: https://github.com/es-analysis/plato
