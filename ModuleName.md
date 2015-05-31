@@ -77,7 +77,7 @@ MyExample.js モジュールについてまとめると、以下のようにな�
 |----------------------|--------------|
 | GitHub ユーザ名       | `uupaa`        |
 | WebModule 名         | `MyExample.js` |
-| GitHub リポジトリ名   | `uupaa/MyExample.js` またはユーザ名を省略し `MyExample.js` |
+| GitHub リポジトリ名   | `uupaa/MyExample.js` <br />またはユーザ名を省略し `MyExample.js` |
 | GitHub リポジトリURL  | `https://github.com/uupaa/MyExample.js` |
 | npm パッケージ名      | `uupaa.myexample.js` |
 | script パス           | `<script src="lib/MyExample.js">` |
