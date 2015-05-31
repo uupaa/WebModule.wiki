@@ -1,7 +1,8 @@
-`npm run noded` コマンドと、node-inspector を使い、Chrome の DevTools 上で、 node.js 上で動作する WebModule のコードをデバッグする方法について説明します。  
-使い慣れた DevTools でステップ実行を行ったり、ブレークポイントの設定や 変数の watch が可能になります。
+node-inspector と [`npm run noded`](./npm-run-scripts#npm-run-noded) コマンドを使うと、node.js 上で動作するモジュールをブラウザの DevTools でビジュアルにデバッグできます。
 
-[こちらも参照してください](https://gist.github.com/uupaa/7075897) 
+node-inspector を使うと、ブレークポイントの設定や、変数の watch が可能になり、デバッグの効率が上がります。
+
+[node-inspector の使い方](https://gist.github.com/uupaa/7075897) も参照してください。
 
 ## 停止してほしい箇所に debugger ステートメントを追加
 
@@ -28,7 +29,7 @@ console.log("\u001b[32m" + "files: " + JSON.stringify(files, null, 2) + "\u001b[
 
 ## node-inspector を起動する
 
-ターミナルを一つ開き、`$ node-inspector` を実行します(このターミナルは実行中のままになります)。
+ターミナルを一つ開き、`$ node-inspector` を実行します(このコマンドを実行したターミナルは実行中のままになります)。
 
 
 ```sh
@@ -40,7 +41,7 @@ $ node-inspector
 ## npm run noded でデバッグを開始する
 
 1. node-inspector を起動したまま、
-2. npm run noded を実行します
+2. [npm run noded](./npm-run-scripts#npm-run-noded) を実行します
 
    ```sh
    $ npm run noded
