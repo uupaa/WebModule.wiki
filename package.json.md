@@ -1,4 +1,4 @@
-このエントリでは、[`node ../WebModule/run/setup`](https://github.com/uupaa/WebModule/blob/master/run/setup.js) コマンドや [`npm run setup`](./npm-run-scripts#npm-run-setup) コマンドが生成/更新する package.json の読み解き方について説明します。
+このエントリでは、[`node ../WebModule/run/setup`](./npm-run-scripts#node-webmodulerunsetup) コマンドや [`npm run setup`](./npm-run-scripts#npm-run-setup) コマンドが生成/更新する package.json の読み解き方について説明します。
 
 [Workflow](https://github.com/uupaa/WebModule/wiki/Workflow) に従い `node ../WebModule/run/setup` コマンドを実行すると、 MyExample.js/package.json が生成されます。
 
@@ -66,7 +66,7 @@ $ node ../WebModule/run/setup
 
 ## Edit package.json
 
-`node ../WebModule/run/setup`(`npm run setup`) で更新した package.json は、デフォルトの状態です。  
+`node ../WebModule/run/setup` (`npm run setup`) で更新した package.json は、デフォルトの状態です。  
 以下のプロパティを確認し必要に応じて修正してください。
 
 ```js
