@@ -21,11 +21,12 @@ $valid(value:Boolean, api:Function, highlihgt:String = ""):void は、value が 
 function foo(id) { // @arg Number|String = ""
 
 //{@dev
-    id = 0;
-    $valid(id, foo, "id"); // -> 例外が発生します
+    $valid(id, foo, "id"); // -> id = 0 は falsy なので例外が発生します
 //}@dev
 
 }
+
+foo(0);
 ```
 
 
