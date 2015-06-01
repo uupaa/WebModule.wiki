@@ -9,7 +9,7 @@
 
     ```sh
     $ mkdir ~/workspace
-    $ cd workspace
+    $ cd ~/workspace
     $ git clone git@github.com:uupaa/WebModule.git
     ```
 
