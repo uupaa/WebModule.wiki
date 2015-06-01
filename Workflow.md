@@ -5,7 +5,8 @@
 開発環境を構築します。
 
 - 必要なソフトウェアを[インストール](./Install)します
-- WebModule をローカルにクローンします。[チュートリアル環境](./Enviromnet)について参照してください
+- WebModule をローカルにクローンします。  
+    [チュートリアル環境](./Enviromnet)を参照してください
 
     ```sh
     $ mkdir ~/workspace
