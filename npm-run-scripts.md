@@ -1,5 +1,6 @@
-このエントリではコマンドラインから起動する npm run-script について説明します。  
-なお、以下のディレクトリ構成になっていることを前提に説明します。異なる場合は随時読み替えを行ってください。  
+このエントリではコマンドラインから `npm run ...` で起動する npm run-scripts について説明します。
+
+なお、このエントリでは、以下のディレクトリ構成になっていることを前提に説明します。異なる場合は随時読み替えを行ってください。  
 詳しくは、[チュートリアル環境](./Enviromnet)を参照してください。
 
 ```
@@ -128,7 +129,7 @@ $ node ../WebModule/run/setup
 
 `npm run sync` コマンドは、 開発環境のスキャンを行い、必要なファイルの生成やマイグレーションを行います。
 
-- WebModule/BASE_MODEL/package.json と MyExample.js/package.json の内容の同期を行います
+- [WebModule/BASE_MODEL/package.json](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/package.json) と MyExample.js/package.json の内容の同期を行います
     - package.json のフォーマットチェックを行い、更新と整形を行います
         - package.json が古いフォーマットで書かれている場合はマイグレーションを行います
     - package.json の scripts を個別に更新します
