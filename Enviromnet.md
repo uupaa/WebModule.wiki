@@ -11,7 +11,7 @@ WebModule の wiki では、以下のディレクトリが存在するものと�
 
 ```sh
 $ mkdir ~/workspace
-$ cd workspace
+$ cd ~/workspace
 $ git clone git@github.com:uupaa/WebModule.git
 ```
 
