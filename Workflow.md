@@ -83,7 +83,7 @@ $ npm publish
 ## Spec を書きます
 
 公開が終わったら[Specを書きます](./WriteSpec)。  
-(むしろ最初に Spec を書いてからコードを書いても良いでしょう)
+(むしろ最初に Spec を書いてから Code を書いても良いでしょう)
 
 
 ## Congratulations
