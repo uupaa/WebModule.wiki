@@ -6,8 +6,6 @@
 
 - [チュートリアル環境](./Enviromnet)について参照してください
 - 必要なソフトウェアを[インストール](./Install)します
-- ~/workspace 以下に開発環境を[セットアップ](./npm-run-scripts#node-webmodulerunsetup)します
-
 
 ## モジュールを格納するリポジトリを作成する
 
@@ -20,7 +18,8 @@
 
 MyExample.js に必要なファイルを ~/workspace/WebModule からコピーします
 
-- [`npm run setup`](./npm-run-scripts#npm-run-setup) コマンドを実行します
+
+- [`node ../WebModule/run/setup`](./npm-run-scripts#node-webmodulerunsetup) コマンドを実行します
 
 ## 開発環境を整える
 
