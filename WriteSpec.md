@@ -1,4 +1,4 @@
-`npm publish` が終わったら GitHub/Wiki に Markdown でドキュメントを記述します。
+`npm publish` が終わったら GitHub/Wiki に Markdown で Spec(ドキュメント)を記述します。
 
 ブラウザで `https://github.com/{GitHubのユーザ名}/MyExample.js/wiki/` を開いてください。wiki のトップ(Home)を新しく書き始める事ができます。
 
@@ -46,5 +46,5 @@ WebModuleのユーザが初めて作成するモジュールになります。
 ```
 
 
-ドキュメントの記述が面倒だな… 嫌だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
+Spec の記述が面倒だな… 嫌だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
 
