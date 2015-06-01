@@ -4,8 +4,14 @@
 
 開発環境を構築します。
 
-- [チュートリアル環境](./Enviromnet)について参照してください
 - 必要なソフトウェアを[インストール](./Install)します
+- WebModule をローカルにクローンします。[チュートリアル環境](./Enviromnet)について参照してください
+
+    ```sh
+    $ mkdir ~/workspace
+    $ cd workspace
+    $ git clone git@github.com:uupaa/WebModule.git
+    ```
 
 ## モジュールを格納するリポジトリを作成する
 
@@ -90,7 +96,6 @@ $ npm publish
 ## Congratulations
 
 お疲れ様でした! :satisfied: :beers:
-
 
 
 
