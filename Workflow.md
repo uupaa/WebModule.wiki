@@ -64,17 +64,17 @@
 公開は簡単です。いつもの `git push` コマンドと、 `npm publish` を実行するだけです。
 
 ```sh
-$ npm run patch                     <-- 初めて npm publish する場合はこのコマンドを省略できます
+$ npm run patch                 <-- 初回は省略できます
 
 $ git add .
 
-$ git commit -m "first commit"      <-- メッセージの内容はお好みで
+$ git commit -m "first commit"  <-- メッセージの内容はお好みで
 $ git push
 
 $ npm publish
 ```
 
-2回目からは `npm run patch` コマンドを実行し、package.json の patch version を +1 してください。  
+2回目からは [`npm run patch`](./npm-run-scripts#npm-run-patch) コマンドを実行し、package.json の patch version を +1 してください。  
 (これを忘れると npm publish でエラーになります)
 
 
