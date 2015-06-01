@@ -1,6 +1,6 @@
 このエントリでは、開発環境の構築と、お試しモジュール(MyExample.js)を作成し、モジュールを npm に公開する方法について説明します。
 
-## 環境構築
+## 開発環境の構築
 
 開発環境を構築します。
 
@@ -13,25 +13,16 @@
     $ git clone git@github.com:uupaa/WebModule.git
     ```
 
-## モジュールを格納するリポジトリを作成する
+- モジュールを格納するリポジトリを作成し、ローカルにクローンします
+    - MyExample.js [リポジトリを GitHub で作成](./git-clone#create-repository)します
+    - 作成したリポジトリを ~/workspace に[クローン](./git-clone#clone-to-local)します
 
-リポジトリを作成しクローンします。
+- 必要なファイルをコピーします
+    - MyExample.js に必要なファイルを ~/workspace/WebModule からコピーします
+    - [`node ../WebModule/run/setup`](./npm-run-scripts#node-webmodulerunsetup) コマンドを実行します
 
-- MyExample.js [リポジトリを GitHub で作成](./git-clone#create-repository)します
-- 作成したリポジトリを ~/workspace に[クローン](./git-clone#clone-to-local)します
-
-## 必要なファイルをコピーする
-
-MyExample.js に必要なファイルを ~/workspace/WebModule からコピーします
-
-
-- [`node ../WebModule/run/setup`](./npm-run-scripts#node-webmodulerunsetup) コマンドを実行します
-
-## 開発環境を整える
-
-開発環境を整えます
-
-- [`npm run sync`](./npm-run-scripts#npm-run-sync) コマンドを実行します
+- 開発環境を整えます
+    - [`npm run sync`](./npm-run-scripts#npm-run-sync) コマンドを実行します
 
 開発環境を整えた後は、このような[ディレクトリ構成](./DirectoryEntry)になります。
 
