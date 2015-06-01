@@ -285,7 +285,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 function MyExample(value) { // @arg String = "" - comment
 
 //{@dev
-  //$valid($type(value, "String|omit"), MyExample, "value");
+    $valid($type(value, "String|omit"), MyExample, "value");
 //}@dev
 
     this._value = value || "";
