@@ -40,7 +40,7 @@
 
 - 実装を始める前に[実装ポリシー](./Zen#policy) を一読ください
 - [`npm run lint`](./npm-run-scripts#npm-run-lint) コマンドで lib/*.js の Syntax を検査できます
-- 関数を1〜2つ追加するごとに、test/testcase.js にテストコードを記述し[ユニットテスト](./UnitTest)を実施してください
+- 関数を1〜2つ追加するごとに、test/testcase.js に [テストコードを追記](./UnitTest)し [`npm t`](./npm-run-scripts#npm-t) でユニットテストを実行してください
 
 ## カバレッジ
 
