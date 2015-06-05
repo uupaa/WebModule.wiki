@@ -6,16 +6,16 @@ WebModulePattern は、どこでも動作し、I/Fと実装が分離された見
 ```js
 // WebModulePattern
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-"use strict";
+    "use strict";
 
-return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                           : closure(GLOBAL);
+    return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+                               : closure(GLOBAL);
 
 })("MyExample", function moduleClosure(global) {
 
-function MyExample() { ... }
+    function MyExample() { ... }
 
-return entity;
+    return entity;
 
 });
 ```
@@ -26,11 +26,11 @@ return entity;
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
-"use strict";
+    "use strict";
 
-function MyExample() { ... }
+    function MyExample() { ... }
 
-return entity;
+    return entity;
 
 });
 ```
