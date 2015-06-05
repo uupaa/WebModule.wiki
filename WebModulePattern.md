@@ -304,7 +304,7 @@ return MyExample; // return ModuleEntity
 });
 ```
 
-`GLOBAL["WebModule"]` は別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js))に記述します。
+`GLOBAL.WebModule.exports` 関数は別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js#L23))に記述します。
 
 ```js
 GLOBAL.WebModule = {
@@ -348,21 +348,3 @@ return entity;
 
 });
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
