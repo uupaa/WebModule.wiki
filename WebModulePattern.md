@@ -7,8 +7,9 @@ WebModulePattern は、どこでも動作し見通しの良いモジュールを
 
 WebModule における `GLOBAL` とは JavaScript のルート要素(window や self, global)を示す定数です。この値は [WebModuleIdiom](./WebModuleIdiom) を使って導き出されます。
 
-## パターン
 WebModulePattern を使って定義したモジュールは GLOBAL 直下ではなく、GLOBAL.WebModule 名前空間の下に export されます。  
+
+## パターン
 
 以下は、モジュールを定義する部分のコードを抜粋したものです。  
 `function MyExample() { ... }` が `GLOBAL.WebModule.MyExample` として export されます。  
