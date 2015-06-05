@@ -126,23 +126,20 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```js
     // after
 
-    (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-       "use strict";
+    (function moduleExporter(name, closure) { // http://git.io/WebModule
+    "use strict";
 
-        var moduleEntity = moduleClosure(GLOBAL);
+    return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+                               : closure(GLOBAL);
 
-        if (typeof webModule !== "undefined") {
-            GLOBAL["webModule"]["exports"](moduleEntity, moduleName, moduleClosure);
-        }
-        if (typeof exports !== "undefined") {
-            module["exports"] = moduleEntity;
-        }
     })("MyExample, function moduleClosure(global) {
+    "use strict";
 
             :
             :
 
-        return MyExample; // return entity
+    return MyExample; // return entity
+
     });
    ```
 
@@ -264,17 +261,12 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 ここまでのコードをまとめると、こうなります。
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-   "use strict";
+(function moduleExporter(name, closure) { // http://git.io/WebModule
+"use strict";
 
-    var moduleEntity = moduleClosure(GLOBAL);
+return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+                           : closure(GLOBAL);
 
-    if (typeof webModule !== "undefined") {
-        GLOBAL["webModule"]["exports"](moduleEntity, moduleName, moduleClosure);
-    }
-    if (typeof exports !== "undefined") {
-        module["exports"] = moduleEntity;
-    }
 })("MyExample", function moduleClosure(global) {
 
 "use strict";
@@ -312,8 +304,65 @@ return MyExample; // return ModuleEntity
 });
 ```
 
-このままだと GLOBAL 変数が未定義になってしまうため、MyExample.js を読み込む前に、次の一行を追加します。
+`GLOBAL["WebModule"]` は別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js))に記述します。
 
-`var GLOBAL = GLOBAL || (this || 0).self || global;`
+```js
+GLOBAL.WebModule = {
+    exports: function(name, closure) {
+        var alias = name in GLOBAL ? (name + "_") : name;
+        var entity = alias in this ? this[alias]
+                                   : this[alias] = closure(GLOBAL);
 
-または、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) のようなグローバル変数を提供するコードを先に読み込む事で解決します。
+        if (typeof exports !== "undefined") {
+            module["exports"] = entity;
+        }
+        return entity;
+    }
+};
+```
+
+## より短く
+
+```js
+(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
+"use strict";
+
+return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+                           : closure(GLOBAL);
+
+})("MyExample", function moduleClosure(global) {
+
+return entity;
+
+});
+```
+
+上記の moduleExporter と moduleClosure は、さらに短く記述する事も可能です。
+
+```js
+GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+"use strict";
+
+
+return entity;
+
+});
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
