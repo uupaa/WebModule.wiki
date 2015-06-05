@@ -6,9 +6,12 @@ WebModulePattern は、どこでも動作し見通しの良いモジュールを
 
 ## WebModulePattern
 
-以下は、モジュールを定義する部分のコードを抜粋したものです。   
-`function MyExample() { ... }` を `GLOBAL.WebModule.MyExample` として export しています。  
-`GLOBAL` は [WebModuleIdiom](./WebModuleIdiom) を使って導き出しています。
+WebModulePattern を使って定義されたモジュールは、GLOBAL.WebModule 名前空間の下に export されます。  
+`GLOBAL` は [WebModuleIdiom](./WebModuleIdiom) を使って導き出される JavaScript のルート要素(window や self, global)です。
+
+以下は、モジュールを定義する部分のコードを抜粋したものです。  
+`function MyExample() { ... }` が `GLOBAL.WebModule.MyExample` として export されます。  
+
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
