@@ -9,7 +9,7 @@ WebModule における `GLOBAL` とは JavaScript のルート要素(window や 
 
 WebModulePattern を使って定義したモジュールは GLOBAL 直下ではなく、GLOBAL.WebModule 名前空間の下に export されます。  
 
-## Example
+## example
 
 以下は、モジュールを定義する部分のコードを抜粋したものです。  
 `function MyExample() { ... }` が `GLOBAL.WebModule.MyExample` として export されます。  
@@ -45,7 +45,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 });
 ```
 
-## Common code
+## 共通コード
 
 [`GLOBAL` を導き出すコード](./WebModuleIdiom) や `GLOBAL.WebModule.exports` 関数などの共通コードは、別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js#L23))に記述し、MyExample.js より先にロードしておきます。
 
