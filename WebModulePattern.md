@@ -36,7 +36,6 @@ entity に対して何か行いたい場合や、GLOBAL["WebModule"] に依存�
     function MyExample() { ... }
 
     return entity;
-
 });
 ```
 
