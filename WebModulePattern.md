@@ -23,7 +23,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 モジュールの実体(entity, この場合は `function MyExample() { ... }`) を使って何か操作を行う場合は、クロージャ関数(この例では moduleExporter と moduleClosure) を追加で導入し、以下のように記述してください。
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
+(function moduleExporter(name, closure) { // http://git.io/WebModule
     "use strict";
 
     var entity = GLOBAL["WebModule"]["exports"](name, closure);
