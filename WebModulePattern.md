@@ -6,7 +6,7 @@ WebModulePattern は、どこでも動作し、I/Fと実装が分離された見
 
 ## WebModulePattern
 
-以下は、MyExample モジュールを export するコードです。
+以下は MyExample モジュールを export するパターンになります。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
