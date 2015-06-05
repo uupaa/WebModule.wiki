@@ -78,3 +78,22 @@ GLOBAL.WebModule = {
 
 [古いスタイルで書かれたコードを WebModulePattern に書き直す方法](./RewriteToWebModulePattern) についても参照してください。
 
+## ES6::Modules への対応
+
+TBD: このセクションは推敲や検証が終わっていません。
+
+WebModulePattern で書かれたコードを ES6::Modules の export に対応させるには先頭に1行追加します。  
+
+```js
+export var MyExample =          // この行を追加
+GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+    "use strict";
+
+    function MyExample() { ... }
+
+    return entity;
+
+});
+```
+
+`$ npm run 526` コマンドを実行すると、この作業を自動的に行います。
