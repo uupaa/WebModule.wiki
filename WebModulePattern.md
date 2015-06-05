@@ -95,6 +95,6 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 
     function MyExample() { ... }
 
-    return MyExample;
+    return MyExample; // return entity
 });
 ```
