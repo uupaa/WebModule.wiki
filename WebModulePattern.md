@@ -7,7 +7,7 @@ WebModulePattern は、どこでも動作し、I/Fと実装が分離された見
 ## WebModulePattern
 
 以下は、モジュールを定義する部分のコードを抜粋したものです。   
-`function MyExample` を [`GLOBAL`](./WebModuleIdiom).WebModule.MyExample として export しています。  
+`function MyExample` を `GLOBAL.WebModule.MyExample` として export しています。  
 `GLOBAL` は [WebModuleIdiom](./WebModuleIdiom) を使って導き出しています。
 
 ```js
