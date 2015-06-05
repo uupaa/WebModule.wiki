@@ -18,7 +18,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 });
 ```
 
-entity に対して何か行いたい場合や、GLOBAL["WebModule"] に依存したくない場合は、以下のように記述してください。
+entity に対して何か行いたい場合や、GLOBAL.WebModule に依存したくない場合は、以下のように記述してください。
 
 ```js
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
