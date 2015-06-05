@@ -42,6 +42,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 // http://git.io/WebModule
 
 // --- global variables ------------------------------------
+// https://github.com/uupaa/WebModule/wiki/WebModuleIdiom
 var GLOBAL = GLOBAL || (this || 0).self || global;
 
 // --- environment detection -------------------------------
@@ -84,7 +85,7 @@ TBD: このセクションは推敲や検証が終わっていません。
 WebModulePattern で書かれたコードを ES6::Modules の export に対応させるには先頭に1行追加します。  
 
 ```js
-export var MyExample =          // この行を追加
+export       // この行を追加
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     "use strict";
 
@@ -93,5 +94,3 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     return entity;
 });
 ```
-
-`$ npm run 526` コマンドを実行すると、この作業を自動的に行います。
