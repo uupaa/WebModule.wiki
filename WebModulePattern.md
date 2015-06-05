@@ -1,6 +1,7 @@
 このエントリでは、WebModule に使われている 実装パターン(WebModulePattern) について紹介しています。
 
-WebModulePattern は、どこでも動作し軽量で見通しの良いモジュールを記述するためのコードパターンです。  
+WebModulePattern は、どこでも動作し、I/Fと実装が分離された見通しの良いモジュールを記述するためのコードパターンです。
+以下のように記述すると、Browser, Node.js, Worker, NW.js で動作するモジュールを構築できます。
 
 ```js
 // WebModulePattern
@@ -21,7 +22,7 @@ return entity;
 
 ## 短縮バージョン
 
-上記の moduleExporter と moduleClosure はさらに短縮し、1行で記述可能です。
+さらに短縮したバージョンです。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
