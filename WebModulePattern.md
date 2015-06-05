@@ -6,7 +6,9 @@ WebModulePattern は、どこでも動作し、I/Fと実装が分離された見
 
 ## WebModulePattern
 
-以下は MyExample モジュールを [`GLOBAL`](./WebModuleIdiom).WebModule.MyExample に export するコードです。  
+以下は、モジュールを定義する部分のコードを抜粋したものです。   
+`function MyExample` を [`GLOBAL`](./WebModuleIdiom).WebModule.MyExample として export しています。  
+`GLOBAL` は [WebModuleIdiom](./WebModuleIdiom) を使って導き出しています。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
@@ -18,7 +20,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 });
 ```
 
-entity に対して何か行いたい場合や、GLOBAL.WebModule に依存したくない場合は、クロージャ関数(この例では moduleExporter と moduleClosure) を使用し、以下のように記述します。
+entity に対して何か追加で行う場合や、GLOBAL.WebModule に依存したくない場合は、クロージャ関数(この例では moduleExporter と moduleClosure) を追加で導入し、以下のように記述してください。
 
 ```js
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
