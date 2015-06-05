@@ -30,7 +30,6 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     function MyExample() { ... }
 
     return entity;
-
 });
 ```
 
@@ -92,7 +91,6 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     function MyExample() { ... }
 
     return entity;
-
 });
 ```
 
