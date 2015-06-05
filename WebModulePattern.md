@@ -20,16 +20,15 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 });
 ```
 
-モジュールの実体(entity, この場合は `function MyExample() { ... }`) に対して何か追加で行う場合や、GLOBAL.WebModule に依存したくない場合は、クロージャ関数(この例では moduleExporter と moduleClosure) を追加で導入し、以下のように記述してください。
+モジュールの実体(entity, この場合は `function MyExample() { ... }`) を使って何か操作を行う場合は、クロージャ関数(この例では moduleExporter と moduleClosure) を追加で導入し、以下のように記述してください。
 
 ```js
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
     "use strict";
 
-    var entity = GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                                     : closure(GLOBAL);
+    var entity = GLOBAL["WebModule"]["exports"](name, closure);
 
-    // entity に対する操作
+    // 初期化処理: entity に対する操作や、外部への登録処理など
 
     return entity;
 
