@@ -3,13 +3,11 @@
 WebModulePattern は、どこでも動作し見通しの良いモジュールを記述するためのコードパターンです。
 以下のように記述すると、Browser, Node.js, Worker, NW.js で動作するモジュールを構築できます。
 
-## name space
+## 名前空間
 
 WebModule における `GLOBAL` とは JavaScript のルート要素(window や self, global)を示す定数です。この値は [WebModuleIdiom](./WebModuleIdiom) を使って導き出されます。
 
 WebModulePattern を使って定義したモジュールは GLOBAL 直下ではなく、GLOBAL.WebModule 名前空間の下に export されます。  
-
-## example
 
 以下は、モジュールを定義する部分のコードを抜粋したものです。  
 `function MyExample() { ... }` が `GLOBAL.WebModule.MyExample` として export されます。  
