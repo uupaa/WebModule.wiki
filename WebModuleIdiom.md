@@ -17,9 +17,9 @@ var GLOBAL = GLOBAL || (this || 0).self || global;
 
 | platform                              | expression and result |
 |---------------------------------------|-----------------------|
-| Node.js<br />NW.js (Node context)     | `((global ││ 0).self ││ global)`<br />→ `((GLOBAL).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
+| Node.js and<br />NW.js (Node context)     | `((global ││ 0).self ││ global)`<br />→ `((GLOBAL).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
 | WebWorkers                            | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ Global Object |
-| Browser<br />NW.js (Browser context)  | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
+| Browser and<br />NW.js (Browser context)  | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
 
 
 ### WebModuleIdiom with ES6 Modules
