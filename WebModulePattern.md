@@ -33,6 +33,7 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     return entity;
 
 })("MyExample", function moduleClosure(global) {
+    "use strict";
 
     function MyExample() { ... }
 
