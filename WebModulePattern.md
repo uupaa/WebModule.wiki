@@ -4,7 +4,6 @@ WebModulePattern は、どこでも動作し、I/Fと実装が分離された見
 以下のように記述すると、Browser, Node.js, Worker, NW.js で動作するモジュールを構築できます。
 
 ```js
-// WebModulePattern
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
     "use strict";
 
