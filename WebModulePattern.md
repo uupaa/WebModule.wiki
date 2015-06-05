@@ -337,7 +337,7 @@ return entity;
 });
 ```
 
-上記の moduleExporter と moduleClosure は、さらに短く記述する事も可能です。
+上記の moduleExporter と moduleClosure は、さらに短くまとめる事ができます。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
