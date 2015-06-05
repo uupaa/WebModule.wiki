@@ -3,25 +3,10 @@
 WebModulePattern は、どこでも動作し、I/Fと実装が分離された見通しの良いモジュールを記述するためのコードパターンです。
 以下のように記述すると、Browser, Node.js, Worker, NW.js で動作するモジュールを構築できます。
 
-```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-    "use strict";
 
-    return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                               : closure(GLOBAL);
+## WebModulePattern
 
-})("MyExample", function moduleClosure(global) {
-
-    function MyExample() { ... }
-
-    return entity;
-
-});
-```
-
-## 短縮バージョン
-
-さらに短縮したバージョンです。
+以下は、MyExample モジュールを export するコードです。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
@@ -30,6 +15,28 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     function MyExample() { ... }
 
     return entity;
+});
+```
+
+entity に対して何か行いたい場合や、GLOBAL["WebModule"] に依存したくない場合は、以下のように記述してください。
+
+```js
+(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
+    "use strict";
+
+    var entity = GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+                                     : closure(GLOBAL);
+
+    // entity に対する操作
+
+    return entity;
+
+})("MyExample", function moduleClosure(global) {
+
+    function MyExample() { ... }
+
+    return entity;
+
 });
 ```
 
