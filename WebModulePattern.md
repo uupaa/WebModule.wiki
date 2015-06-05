@@ -9,8 +9,7 @@ WebModulePattern は JavaScript において **Write once run anywhere** を実�
 ## ES6::Modules とモジュールパターン
 ES6 では `import` `export` 構文が追加され、ES6の構文を使うと見慣れたスタイルでモジュールを記述し利用することが可能になりました。
 
-ただ、残念ながら、モバイルブラウザの[ユースケース](./MobileWebAppModuleLoaderUseCase)と ES6::Modules はあまり上手くマッチしません。
-従来のサーバでファイルを結合して送信する方法も引き続き必要とされています。
+ただ、残念ながら、モバイルブラウザの[ユースケース](./MobileWebAppModuleLoaderUseCase)と ES6::Modules はあまり上手くマッチしません。従来のサーバでファイルを結合して送信する方法も引き続き必要とされています。
 
 <hr />
 
@@ -49,18 +48,17 @@ new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 
 ## スタイルをリライトし新しいコードに
 
-先ほどのES3基準の古いスタイルのコードは、残念ながらブラウザ以外の環境で動作しません。  
-頑張って全ての行を書き直す必要があります。
-
-スタイルを新しくしつつ、Node.js や WebWorkers でも動作するようにモジュール化もしましょう。
+先ほどのES3基準の古いスタイルのコードは、残念ながらブラウザ以外の環境で動作しません。頑張って全ての行を書き直す必要があります。スタイルを新しくしつつ、Node.js や WebWorkers でも動作するようにモジュール化していきます。
 
 ```js
+// for WebWorkers
 importScripts("MyExample.js");
 
 new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 ```
 
 ```js
+// for Node.js
 require("./MyExample.js");
 
 new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
@@ -271,8 +269,8 @@ return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
 
 "use strict";
 
-// --- dependency modules (optional) -----------------------
-// --- define / local variables (optional) -----------------
+// --- dependency modules ----------------------------------
+// --- define / local variables ----------------------------
 // --- class / interfaces ----------------------------------
 function MyExample(value) { // @arg String = "" - comment
 
@@ -304,7 +302,7 @@ return MyExample; // return ModuleEntity
 });
 ```
 
-`GLOBAL.WebModule.exports` 関数は別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js#L23))に記述します。
+`GLOBAL.WebModule.exports` 関数は別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js#L23))に記述し、MyExample.js より先にロードします。
 
 ```js
 GLOBAL.WebModule = {
@@ -324,27 +322,26 @@ GLOBAL.WebModule = {
 ## より短く
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-"use strict";
-
-return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                           : closure(GLOBAL);
-
-})("MyExample", function moduleClosure(global) {
-
-return entity;
-
-});
+01: (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
+02: "use strict";
+03: 
+04: return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
+05:                            : closure(GLOBAL);
+06: 
+07: })("MyExample", function moduleClosure(global) {
+08: 
+09: return entity;
+10: 
+11: });
 ```
 
 上記の moduleExporter と moduleClosure は、さらに短くまとめる事ができます。
 
 ```js
-GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
-"use strict";
-
-
-return entity;
-
-});
+01: GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+02: "use strict";
+03: 
+04: return entity;
+05: 
+06: });
 ```
