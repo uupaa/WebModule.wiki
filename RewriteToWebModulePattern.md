@@ -239,7 +239,6 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
-
 "use strict";
 
 // --- dependency modules ----------------------------------
