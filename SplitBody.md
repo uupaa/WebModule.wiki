@@ -104,6 +104,7 @@ window.MyExample = MyExample;
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+"use strict";
 
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
