@@ -117,7 +117,6 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
             :
 
     return MyExample; // return entity
-
     });
    ```
 
@@ -271,8 +270,7 @@ function MyExample_concat(a) { // @arg String
     return this._value + a;
 }
 
-return MyExample; // return ModuleEntity
-
+return MyExample; // return entity
 });
 ```
 
