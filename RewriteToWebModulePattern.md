@@ -37,19 +37,21 @@ new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 
 ```js
 // for WebWorkers
+importScripts("WebModule.js");
 importScripts("MyExample.js");
 
-new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
+new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 ```
 
 ```js
 // for Node.js
+require("./WebModule.js");
 require("./MyExample.js");
 
-new MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
+new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 ```
 
-ES3スタイルな MyExample.js に施す変更は以下の通りです。
+古い ES3 スタイルな MyExample.js に施す変更は以下の通りです。
 
 1. 先頭部分に `"use strict"` を追加します
 
@@ -92,8 +94,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
-    - コードの先頭に `(function moduleExporter(...) { })` を追加します
-    - moduleExporter の下に `})("MyExample, function moduleClosure(global) {` を追加します
+    - コードの先頭に `GLOBAL["WebModule"]["exports"]("MyExample", function(global) {` を追加します
     - ファイルの最後に `return MyExample; }` を追加します
 
     ```js
@@ -109,13 +110,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
     ```js
     // after
 
-    (function moduleExporter(name, closure) { // http://git.io/WebModule
-    "use strict";
-
-    return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                               : closure(GLOBAL);
-
-    })("MyExample, function moduleClosure(global) {
+    GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
     "use strict";
 
             :
@@ -244,13 +239,7 @@ ES3スタイルな MyExample.js に施す変更は以下の通りです。
 ここまでのコードをまとめると、こうなります。
 
 ```js
-(function moduleExporter(name, closure) { // http://git.io/WebModule
-"use strict";
-
-return GLOBAL["WebModule"] ? GLOBAL["WebModule"]["exports"](name, closure)
-                           : closure(GLOBAL);
-
-})("MyExample", function moduleClosure(global) {
+GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 
 "use strict";
 
