@@ -8,7 +8,7 @@
 MyExample をグローバル空間にエクスポートしています。
 
 ```js
-// Before (変更前のソースコード)
+// Before (古いスタイルで書かれた、変更前のソースコード)
 (function(win, undefined) {
 
 function MyExample(value) {
