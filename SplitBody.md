@@ -172,7 +172,6 @@ function MyExample_remove(arg1, arg2) {
 }
 
 return MyExample; // return entity
-
 });
 ```
 
