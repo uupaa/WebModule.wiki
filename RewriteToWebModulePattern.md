@@ -88,8 +88,6 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
         return this._value + a;
     };
 
-    // --- validate and assert functions -----------------------
-
     })(window);
     ```
 
