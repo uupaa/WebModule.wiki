@@ -103,11 +103,7 @@ window.MyExample = MyExample;
 殆どスクロールせずに、どんな機能が有るかを一目で把握できます。
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) {
-
-    ...
-
-})("MyExample", function moduleClosure(global) {
+GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 
 // --- dependency modules ----------------------------------
 // --- define / local variables ----------------------------
