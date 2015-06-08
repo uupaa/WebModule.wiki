@@ -92,7 +92,7 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
     ```
 
 1. Node.js でも global オブジェクトが取得できるように `(function(win) { ... })(window);` の部分を書き換えます
-    - コードの先頭に `GLOBAL["WebModule"]["exports"]("MyExample", function(global) {` を追加します
+    - コードの先頭に `moduleExporter` と `moduleClosure` 関数を追加します
     - ファイルの最後に `return MyExample; }` を追加します
 
     ```js
@@ -108,7 +108,17 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
     ```js
     // after
 
-    GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+    (function moduleExporter(name, closure) {
+    "use strict";
+
+    var entity = GLOBAL["WebModule"]["exports"](name, closure);
+
+    if (typeof module !== "undefined") {
+        module["exports"] = entity;
+    }
+    return entity;
+
+    })(MyExample, function moduleClosure(global) {
     "use strict";
 
             :
@@ -236,7 +246,17 @@ new WebModule.MyExample("Hello").concat("JavaScript"); // "HelloJavaScript"
 ここまでのコードをまとめると、こうなります。
 
 ```js
-GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+(function moduleExporter(name, closure) {
+"use strict";
+
+var entity = GLOBAL["WebModule"]["exports"](name, closure);
+
+if (typeof module !== "undefined") {
+    module["exports"] = entity;
+}
+return entity;
+
+})(MyExample, function moduleClosure(global) {
 "use strict";
 
 // --- dependency modules ----------------------------------
@@ -270,5 +290,4 @@ function MyExample_concat(a) { // @arg String
 return MyExample; // return entity
 });
 ```
-
 
