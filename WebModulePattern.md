@@ -15,24 +15,18 @@ WebModulePattern を使って定義したモジュールは GLOBAL 直下では�
 `function MyExample() { ... }` が `GLOBAL.WebModule.MyExample` として export されます。  
 
 ```js
-GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
-    "use strict";
-
-    function MyExample() { ... }
-
-    return MyExample; // return entity
-});
-```
-
-モジュールの実体(entity, この場合は `function MyExample() { ... }`) を使って何か操作を行う場合は、moduleExporter と moduleClosure 関数を使い、以下のように記述してください。
-
-```js
 (function moduleExporter(name, closure) {
     "use strict";
 
     var entity = GLOBAL["WebModule"]["exports"](name, closure);
 
-    // 初期化処理: entity に対する操作や、外部への登録処理など
+    // Node.js 用に export
+    if (typeof module !== "undefined") {
+        module["exports"] = entity;
+    }
+
+    // entity の 初期化処理
+    //
 
     return entity;
 
@@ -57,31 +51,28 @@ GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 var GLOBAL = GLOBAL || (this || 0).self || global;
 
 // --- environment detection -------------------------------
-GLOBAL.IN_NODE_OR_NW = !!GLOBAL.global;
-GLOBAL.IN_BROWSER    = !GLOBAL.IN_NODE_OR_NW && "document" in GLOBAL;
-GLOBAL.IN_WORKER     = !GLOBAL.IN_NODE_OR_NW && "WorkerLocation" in GLOBAL;
-GLOBAL.IN_NODE       =  GLOBAL.IN_NODE_OR_NW && !/native/.test(setTimeout);
-GLOBAL.IN_NW         =  GLOBAL.IN_NODE_OR_NW &&  /native/.test(setTimeout);
+GLOBAL["IN_NODE_OR_NW"] = !!GLOBAL.global;
+GLOBAL["IN_BROWSER"]    = !GLOBAL["IN_NODE_OR_NW"] && "document" in GLOBAL;
+GLOBAL["IN_WORKER"]     = !GLOBAL["IN_NODE_OR_NW"] && "WorkerLocation" in GLOBAL;
+GLOBAL["IN_NODE"]       =  GLOBAL["IN_NODE_OR_NW"] && !/native/.test(setTimeout);
+GLOBAL["IN_NW"]         =  GLOBAL["IN_NODE_OR_NW"] &&  /native/.test(setTimeout);
 
 // --- validate and assert functions -----------------------
-// https://github.com/uupaa/WebModule/wiki/Validate
-GLOBAL.$type  = function(value, types)                 { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; };
-GLOBAL.$keys  = function(value, keys)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; };
-GLOBAL.$some  = function(value, candidate, ignoreCase) { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; };
-GLOBAL.$args  = function(api, args)                    { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } };
-GLOBAL.$valid = function(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } };
+//{@dev https://github.com/uupaa/WebModule/wiki/Validate
+GLOBAL["$type"]  = function(value, types)                 { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; };
+GLOBAL["$keys"]  = function(value, keys)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; };
+GLOBAL["$some"]  = function(value, candidate, ignoreCase) { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; };
+GLOBAL["$args"]  = function(api, args)                    { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } };
+GLOBAL["$valid"] = function(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } };
+//}@dev
 
 // --- WebModule ------------------------------------------
 GLOBAL.WebModule = {
     exports: function(name, closure) {
-        var alias = name in GLOBAL ? (name + "_") : name;
-        var entity = alias in this ? this[alias]
-                                   : this[alias] = closure(GLOBAL);
+        var alias = name in GLOBAL["WebModule"] ? (name + "_") : name;
 
-        if (typeof exports !== "undefined") {
-            module["exports"] = entity;
-        }
-        return entity;
+        return alias in this ? this[alias]
+                             : this[alias] = closure(GLOBAL);
     }
 };
 ```
@@ -96,8 +87,14 @@ WebModulePattern で書かれたコードを ES6::Modules の export に対応�
 
 ```js
 export       // この行を追加
-GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
+(function moduleExporter(name, closure) {
     "use strict";
+
+    :
+
+    return entity;
+
+})("MyExample", function moduleClosure(global) {
 
     function MyExample() { ... }
 
