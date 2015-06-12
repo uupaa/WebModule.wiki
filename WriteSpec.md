@@ -5,14 +5,16 @@
 (初めて初めての場合は空白のページが開きます)
 
 
-## github.com/ユーザ名/MyExample/wiki/ (wiki top) に Spec を記述します
+## Wiki Top に Spec を記述します
 
-wiki top(wiki home) ページには、MyExample の Spec (仕様や設計)を記述します。MyExample.js で解決したかった事、どんな事に使えるか、何かをするか、そして何かをしないかを記述してください。  
+`https://github.com/ユーザ名/MyExample/wiki/` ページ(Wiki Top, Home)に MyExample の Spec (仕様や設計)を記述します。  
+MyExample.js で解決したかった事、どんな事に使えるか、何かをするか、そして何かをしないかを記述してください。  
 ページが長くなる場合は概要に留め、それぞれのトピックについて別のページに記載してください。
 
-## github.com/ユーザ名/MyExample/wiki/MyExample に API Spec を記述します
+## Wiki/クラス名 に API Spec を記述します
 
-wiki/クラス名 ページには、MyExample の API Spec (API の仕様)を記述します。API の具体的な使い方を説明してください。
+`https://github.com/ユーザ名/MyExample/wiki/クラス名` ページに MyExample の API Spec (API の仕様)を記述します。  
+API の具体的な使い方を説明してください。
 
 ## 例
 
@@ -22,4 +24,3 @@ API Spec だけをシンプルに説明している [UTF8.js の例](https://git
 ## くじけそうになったら
 
 Spec の記述が面倒だな… 嫌だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
-
