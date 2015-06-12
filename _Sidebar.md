@@ -2,11 +2,10 @@
     - [Overview](./Overview)
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
-    - Install and Setup
+    - [Workflow](./Workflow) 
         - [Install](./Install)
         - [Setup](./npm-run-scripts#node-webmodulerunsetup)
         - [Enviromnet](./Enviromnet)
-    - [Workflow](./Workflow) 
         - [npm run ...](./npm-run-scripts)
         - [Migration](./node-webkit#migration)
     - Debug
