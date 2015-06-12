@@ -1,6 +1,8 @@
 `npm publish` が終わったら GitHub/Wiki に Markdown で Spec(ドキュメント)を記述します。
 
-`npm run wiki` コマンドを実行すると、ブラウザで MyExample.js の wiki ページ(初めての場合は空白のページ)が開きます。このページが MyExample.js のドキュメントを記述する wiki のトップページです。
+`npm run wiki` コマンドを実行すると、MyExample.js の wiki ページが開きます。  
+このページが MyExample.js のドキュメントを記述する wiki のトップページです。  
+(初めて初めての場合は空白のページが開きます)
 
 
 ## github.com/ユーザ名/MyExample/wiki/ (wiki top) に Spec を記述します
