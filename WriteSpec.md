@@ -18,8 +18,8 @@ API の具体的な使い方を説明してください。
 
 ## 例
 
-API Spec だけをシンプルに説明している [UTF8.js の例](https://github.com/uupaa/UTF8.js/wiki)や、
-[概念から詳細に説明している Thread.js の例](https://github.com/uupaa/Thread.js/wiki) などを参考にしてください。
+API Spec だけをシンプルに説明している [UTF8.js](https://github.com/uupaa/UTF8.js/wiki)や、
+Spec と API Spec を詳細に説明している [Thread.js](https://github.com/uupaa/Thread.js/wiki) を参考にしてください。
 
 ## くじけそうになったら
 
