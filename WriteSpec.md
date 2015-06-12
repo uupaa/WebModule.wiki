@@ -1,49 +1,14 @@
 `npm publish` が終わったら GitHub/Wiki に Markdown で Spec(ドキュメント)を記述します。
 
-ブラウザで `https://github.com/{GitHubのユーザ名}/MyExample.js/wiki/` を開いてください。wiki のトップ(Home)を新しく書き始める事ができます。
+`npm run wiki` コマンドを実行すると、ブラウザで MyExample.js の wiki ページ(初めての場合は空白のページ)が開きます。このページが MyExample.js のドキュメントを記述する wiki のトップページです。
 
 ## Home (wiki top)
 
 Home には、MyExample.js の概要や Spec を記述します。MyExample.js で解決したかった事、どんな事に使えるか、何かをするか、そして何かをしないかを記述してください。
 
-```markdown
-MyExample.js は、WebModule の機能を説明するためのダミーライブラリです。  
-WebModuleのユーザが初めて作成するモジュールになります。
-```
+API Spec だけをシンプルに説明している [UTF8.js の例](https://github.com/uupaa/UTF8.js/wiki)や、
+[概念から詳細に説明している Thread.js の例](https://github.com/uupaa/Thread.js/wiki) などを参考にしてください。
 
-## MyExample (API Spec)
-
-続いて https://github.com/{GitHubのユーザ名}/MyExample.js/wiki/MyExample ページを新規に作成します。このページには API Spec を記述していきます。
-
-```markdown
-
-    ## new MyExample
-
-    new MyExample(value:Number) は、MyExample クラスのインスタンスを生成します。  
-    value には数値を指定します。
-
-    ```js
-    function MyExample(value) { // @arg Number: the valud.
-        this._value = value;
-    }
-    ```
-
-
-    ## MyExample.prototype.value
-
-    MyExample#value:Any はアクセッサです。`this._value` の値を返します。
-
-    ```js
-    var my = new MyExample(123);
-
-    console.log(my.value); // 123
-
-    my.value = 2929;
-
-    console.log(my.value); // 2929
-    ```
-
-```
 
 
 Spec の記述が面倒だな… 嫌だな… と感じたら、[こちらのエントリ](https://gist.github.com/uupaa/58fff55dc4c074aec311)を御覧ください。
