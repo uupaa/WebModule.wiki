@@ -17,3 +17,4 @@
           - [SwitchModule](./SwitchModulePattern)
 - [ModuleList](./ModuleList)
     - [import(module)](./UsingWebModule)
+- [ChangeLog](./ChangeLog)
