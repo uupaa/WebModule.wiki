@@ -11,3 +11,7 @@
 - v0.5.24
   - uupaa/WebModule@8673851d093f56a58692277f1c20c6cf73479040
   - テストランナーにテスト成功で 🍺 を、失敗で 👻 を表示する機能を追加しました
+
+
+* uupaa/WebModule@d719c24dbff6d0ffade17dd779f895eb9b7d25ed
+* d719c24dbff6d0ffade17dd779f895eb9b7d25ed
