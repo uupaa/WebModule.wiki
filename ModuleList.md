@@ -17,6 +17,7 @@ There is also a Browser and io.js dedicated module.
 | [Doubler.js][]                <br /> uupaa.doubler.js              | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 <br /> uupaa.easing.js               | BWIN     | Easing functions                               |
 | [ES.js][]                     <br /> uupaa.es.js                   | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims | 
+| [GamePad.js][]                <br /> uupaa.gamepad.js              | B__N     | Gamepad API wrapper                            |
 | [Hash.js][]                   <br /> uupaa.hash.js                 | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            <br /> uupaa.messagepack.js          | BWIN     | MessagePack                                    |
 | [PageVisibilityEvent.js][]    <br /> uupaa.pagevisibilityevent.js  | B__N     | Page Visibility Event                          |
@@ -61,6 +62,7 @@ There is also a Browser and io.js dedicated module.
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
 [Easing.js]: https://github.com/uupaa/Easing.js/
 [ES.js]: https://github.com/uupaa/ES.js/
+[GamePad.js]: https://github.com/uupaa/GamePad.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
 [Random.js]: https://github.com/uupaa/Random.js/
@@ -78,5 +80,6 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
