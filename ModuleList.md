@@ -16,7 +16,8 @@ There is also a Browser and io.js dedicated module.
 | [Clock.js][]                  <br /> uupaa.clock.js                | BWIN     | Master/Base Clock, Virtual timer               |
 | [Doubler.js][]                <br /> uupaa.doubler.js              | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 <br /> uupaa.easing.js               | BWIN     | Easing functions                               |
-| [ES.js][]                     <br /> uupaa.es.js                   | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims | 
+| [ES.js][]                     <br /> uupaa.es.js                   | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims     |
+| [EventHandler.js][]           <br /> uupaa.eventhandler.js         | BWIN     | Geniric Event Handler                          |
 | [GamePad.js][]                <br /> uupaa.gamepad.js              | B__N     | Gamepad API wrapper                            |
 | [Hash.js][]                   <br /> uupaa.hash.js                 | BWIN     | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]            <br /> uupaa.messagepack.js          | BWIN     | MessagePack                                    |
@@ -53,7 +54,6 @@ There is also a Browser and io.js dedicated module.
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
-| [WMEvent.js][]                | BWN--         | DOM EventListener wrapper                       |
 | [WMMimeType.js][]             | BWN--         | MimeType                                        |
  -->
 
@@ -62,6 +62,7 @@ There is also a Browser and io.js dedicated module.
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
 [Easing.js]: https://github.com/uupaa/Easing.js/
 [ES.js]: https://github.com/uupaa/ES.js/
+[EventHandler.js]: https://github.com/uupaa/EventHandler.js/
 [GamePad.js]: https://github.com/uupaa/GamePad.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
