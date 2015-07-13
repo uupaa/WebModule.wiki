@@ -14,6 +14,7 @@ There is also a Browser and io.js dedicated module.
 | [Base64.js][]                 <br /> uupaa.base64.js               | BWIN     | Base64                                         |
 | [ChromeTrigger.js][]          <br /> uupaa.chrometrigger.js        | B___     | WebIntent. Reopen the page in Chrome for Android |
 | [Clock.js][]                  <br /> uupaa.clock.js                | BWIN     | Master/Base Clock, Virtual timer               |
+| [Color.js][]                  <br /> uupaa.color.js                | BWIN     | Color functions. RGBA, HSLA, HSVA              |
 | [Doubler.js][]                <br /> uupaa.doubler.js              | BWIN     | UTF16 and SQLite Safe packer                   |
 | [Easing.js][]                 <br /> uupaa.easing.js               | BWIN     | Easing functions                               |
 | [ES.js][]                     <br /> uupaa.es.js                   | BWIN     | ES5, ES6, ES7 polyfill, fallback and shims     |
@@ -59,6 +60,7 @@ There is also a Browser and io.js dedicated module.
 
 [Base64.js]: https://github.com/uupaa/Base64.js/
 [Clock.js]: https://github.com/uupaa/Clock.js/
+[Color.js]: https://github.com/uupaa/Color.js/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
 [Easing.js]: https://github.com/uupaa/Easing.js/
 [ES.js]: https://github.com/uupaa/ES.js/
@@ -81,6 +83,7 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
 
