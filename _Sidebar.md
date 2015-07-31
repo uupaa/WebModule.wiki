@@ -1,4 +1,5 @@
 - [Home](./Home)
+    - [ModuleList](./ModuleList)
     - [Overview](./Overview)
         - [Zen](./Zen)
         - [Slide](http://uupaa.github.io/Slide/slide/WebModule/)
@@ -15,6 +16,5 @@
         - [Pattern](./WebModulePattern)
           - [Validate](./Validate)
           - [SwitchModule](./SwitchModulePattern)
-- [ModuleList](./ModuleList)
     - [import(module)](./UsingWebModule)
 - [ChangeLog](./ChangeLog)
