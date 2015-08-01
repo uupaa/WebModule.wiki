@@ -7,7 +7,7 @@
 ```html
 <script src="../lib/WebModule.js"></script>
 <script>
-/publish to global. eg: window.WebModule.Class -> window.Class
+//publish to global. eg: window.WebModule.Class -> window.Class
 //WebModule.publish = true;
 </script>
 
