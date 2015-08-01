@@ -17,4 +17,5 @@
           - [Validate](./Validate)
           - [SwitchModule](./SwitchModulePattern)
     - [import(module)](./UsingWebModule)
+    - [WebModule.js](./WebModule.js)
 - [ChangeLog](./ChangeLog)
