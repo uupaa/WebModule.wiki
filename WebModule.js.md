@@ -14,6 +14,9 @@ WebModule.publish = true;
 
 WebModule version 0.5.25 時点の WebModule.js はこのようになっています。
 
+GLOBAL は ブラウザ上では window と等価です。  
+[Namespace](https://github.com/uupaa/WebModule/wiki/WebModulePattern#namespace)を参照してください。
+
 ```js
 // http://git.io/WebModule
 
@@ -53,5 +56,3 @@ GLOBAL["WebModule"] = {
     }
 };
 ```
-
-[GLOBAL](https://github.com/uupaa/WebModule/wiki/WebModulePattern#namespace) は ブラウザ上では window と等価です。
