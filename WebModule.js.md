@@ -15,6 +15,8 @@ WebModule.publish = true;
 </script>
 ```
 
+## WebModule.js
+
 WebModule version 0.5.25 時点の WebModule.js はこのようになっています。
 
 GLOBAL は ブラウザ上では window と等価です。  
