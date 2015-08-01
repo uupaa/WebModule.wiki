@@ -2,7 +2,7 @@
 
 ## Load order
 
-最初に WebModule.js を読み込み、その後に WebModule をベースに生成したモジュール(例: MyExample.js)を読み込みます。
+最初に WebModule.js を読み込み、その後に WebModule製のモジュール(例: MyExample.js)を読み込みます。
 
 ```html
 <script src="../lib/WebModule.js"></script>
