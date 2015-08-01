@@ -1,6 +1,19 @@
 このエントリでは WebModule.js について説明します。
 
-WebModule.js は WebModule をベースに生成したモジュールの前で読み込む必要があります。
+WebModule.js は WebModule をベースに生成したモジュール(例: MyExample.js)の前で読み込む必要があります。
+
+```html
+<script src="../lib/WebModule.js"></script>
+<script>
+/publish to global. eg: window.WebModule.Class -> window.Class
+//WebModule.publish = true;
+</script>
+
+<script src="../lib/MyExample.js"></script>
+<script>
+var myExample = new WebModule.MyExample();
+</script>
+```
 
 ## Publish to GLOBAL
 
@@ -12,10 +25,16 @@ WebModule.js は WebModule をベースに生成したモジュールの前で�
 ```html
 <script src="../lib/WebModule.js"></script>
 <script>
-// publish to global. eg: window.WebModule.Class -> window.Class
 WebModule.publish = true;
 </script>
+<script src="../lib/MyExample.js"></script>
+<script>
+var myExample = new WebModule.MyExample(); // OK
+var myExample = new MyExample(); // OK
+</script>
 ```
+
+
 
 ## WebModule.js
 
