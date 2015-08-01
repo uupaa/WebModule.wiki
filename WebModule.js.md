@@ -22,9 +22,9 @@ var myExample = new WebModule.MyExample();
 モジュールを GLOBAL 空間以下に直接公開することもできます。
 
 モジュールを読み込む前に、`WebModule.publish = true;` を設定しておくと、  
-通常 `new GLOBAL.WebModule.Module()` のように記述すべきところを、  
-`new GLOBAL.Module()` と、より短く記述できるようになります。  
-GLOBAL は省略できるため、実際には `new Module()` と更に短く記述できます。
+通常 `new GLOBAL.WebModule.MyExample()` のように記述すべきところを、  
+`new GLOBAL.MyExample()` と、より短く記述できるようになります。  
+GLOBAL は省略できるため、実際には `new MyExample()` と更に短く記述できます。
 
 ```html
 <script src="../lib/WebModule.js"></script>
