@@ -53,3 +53,5 @@ GLOBAL["WebModule"] = {
     }
 };
 ```
+
+[GLOBAL](https://github.com/uupaa/WebModule/wiki/WebModulePattern#namespace) は ブラウザ上では window と等価です。
