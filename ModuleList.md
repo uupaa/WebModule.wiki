@@ -26,7 +26,7 @@ There is also a Browser and io.js dedicated module.
 | [Perf.js][]               <br>uupaa.perf.js                | B__N | Performance monitor                         |
 | [PNG.js][]                <br>uupaa.png.js                 | BWIN | PNG/APNG decode                             |
 | [Random.js][]             <br>uupaa.random.js              | BWIN | Random with seed. possible to reproduce     |
-| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js  | BW_N | Resource downloader                         |
+| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js  | BW_N | Parallel Resource downloader                         |
 | [Spec.js][]               <br>uupaa.spec.js                | BWIN | Browser Detection, Mobile Device Spec       |
 | [Sort.js][]               <br>uupaa.sort.js                | BWIN | Sort functions                              |
 | [Task.js][]               <br>uupaa.task.js                | BWIN | Sync/Async/Sirial/Pallalel task, Junction   |
@@ -85,7 +85,6 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
-
 
 
 
