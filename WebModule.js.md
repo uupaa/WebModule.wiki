@@ -33,7 +33,12 @@ WebModule.publish = true;
 </script>
 <script src="../lib/MyExample.js"></script>
 <script>
+var myExample = new window.WebModule.MyExample(); // OK
+var myExample = new GLOBAL.WebModule.MyExample(); // OK
 var myExample = new WebModule.MyExample(); // OK
+
+var myExample = new window.MyExample(); // OK
+var myExample = new GLOBAL.MyExample(); // OK
 var myExample = new MyExample(); // OK
 </script>
 ```
