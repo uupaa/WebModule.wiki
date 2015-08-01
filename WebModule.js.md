@@ -2,7 +2,7 @@
 
 WebModule.js は WebModule をベースに生成したモジュールの前で読み込む必要があります。
 
-## Publish to Global
+## Publish to GLOBAL
 
 モジュールを global 空間に公開することもできます。  
 `// WebModule.publish = true;` 行のコメントを解除してください。
