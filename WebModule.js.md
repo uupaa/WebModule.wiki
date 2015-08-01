@@ -1,7 +1,7 @@
 このエントリでは WebModule.js について説明します。
 
 WebModule.js は WebModule をベースに生成したモジュールの前で読み込む必要があります。  
-モジュールを global 空間に publish するには `// WebModule.publish = true;` 行のコメントを解除してください。
+モジュールを global 空間に公開するには `// WebModule.publish = true;` 行のコメントを解除してください。
 
 
 ```html
