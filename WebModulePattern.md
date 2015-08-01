@@ -41,9 +41,7 @@ WebModulePattern を使って定義したモジュールは GLOBAL 直下では�
 
 ## 共通コード
 
-[`GLOBAL` を導き出すコード](./WebModuleIdiom) や `GLOBAL.WebModule.exports` 関数などの共通コードは、別ファイル([WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js#L23))に記述し、MyExample.js より先にロードしておきます。
-
-[WebModule.js](https://github.com/uupaa/WebModule/wiki/WebModule.js) を参照してください。
+[`GLOBAL` を導き出すコード](./WebModuleIdiom) や `GLOBAL.WebModule.exports` 関数などの共通コードは、[WebModule.js](https://github.com/uupaa/WebModule/wiki/WebModule.js) に記述し、MyExample.js より先にロードしておきます。
 
 また、[古いスタイルで書かれたコードを WebModulePattern に書き直す方法](./RewriteToWebModulePattern) についても参照してください。
 
