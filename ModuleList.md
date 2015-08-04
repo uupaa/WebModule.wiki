@@ -26,7 +26,7 @@ There is also a Browser and io.js dedicated module.
 | [Perf.js][]               <br>uupaa.perf.js                | B__N | Performance monitor                         |
 | [PNG.js][]                <br>uupaa.png.js                 | BWIN | PNG/APNG decode                             |
 | [Random.js][]             <br>uupaa.random.js              | BWIN | Random with seed. possible to reproduce     |
-| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js  | BW_N | Parallel Resource downloader                         |
+| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js  | BW_N | Parallel Resource downloader                 |
 | [Spec.js][]               <br>uupaa.spec.js                | BWIN | Browser Detection, Mobile Device Spec       |
 | [Sort.js][]               <br>uupaa.sort.js                | BWIN | Sort functions                              |
 | [Task.js][]               <br>uupaa.task.js                | BWIN | Sync/Async/Sirial/Pallalel task, Junction   |
@@ -35,6 +35,7 @@ There is also a Browser and io.js dedicated module.
 | [TypedArray.js][]         <br>uupaa.typedarray.js          | BWIN | TypedArray and Endian utility               |
 | [URI.js][]                <br>uupaa.uri.js                 | BWIN | URL parse and build                         |
 | [UTF8.js][]               <br>uupaa.utf8.js                | BWIN | UTF16/UTF8                                  |
+| [WebIntent.js][]          <br>uupaa.webintent.js           | B___ | WebIntent, Redirect to Chrome or Android App |
 | [ZLib.js][]               <br>uupaa.zlib.js                | BWIN | ZLib                                        |
 
 ## find other WebModules
@@ -81,10 +82,12 @@ There is also a Browser and io.js dedicated module.
 [TypedArray.js]: https://github.com/uupaa/TypedArray.js/
 [URI.js]: https://github.com/uupaa/URI.js/
 [UTF8.js]: https://github.com/uupaa/UTF8.js/
+[WebIntent.js]: https://github.com/uupaa/WebIntent.js/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
 
