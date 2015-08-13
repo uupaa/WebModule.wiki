@@ -33,10 +33,11 @@ There is also a Browser and io.js dedicated module.
 | [TextureAtlas.js][]       <br>uupaa.textureatlas.js        | B__N | Create texture atlas                        |
 | [Thread.js][]             <br>uupaa.thread.js              | BW_N | Thread, ThreadPool, WebWorker, MessageChannel |
 | [TypedArray.js][]         <br>uupaa.typedarray.js          | BWIN | TypedArray and Endian utility               |
+| [UserAgent.js][]          <br>uupaa.useragent.js           | BWIN | UserAgent detection                         |
 | [URI.js][]                <br>uupaa.uri.js                 | BWIN | URL parse and build                         |
 | [UTF8.js][]               <br>uupaa.utf8.js                | BWIN | UTF16/UTF8                                  |
 | [WebIntent.js][]          <br>uupaa.webintent.js           | B___ | WebIntent, Redirect to Chrome or Android App |
-| [WebGLDetector.js][]      <br>uupaa.webgldetector.js       | B___ | WebGL                                       |
+| [WebGLDetector.js][]      <br>uupaa.webgldetector.js       | BWIN | WebGL detection                             |
 | [ZLib.js][]               <br>uupaa.zlib.js                | BWIN | ZLib                                        |
 
 ## find other WebModules
@@ -81,6 +82,7 @@ There is also a Browser and io.js dedicated module.
 [TextureAtlas.js]: https://github.com/uupaa/TextureAtlas.js/
 [Thread.js]: https://github.com/uupaa/Thread.js/
 [TypedArray.js]: https://github.com/uupaa/TypedArray.js/
+[UserAgent.js]: https://github.com/uupaa/UserAgent.js/
 [URI.js]: https://github.com/uupaa/URI.js/
 [UTF8.js]: https://github.com/uupaa/UTF8.js/
 [WebIntent.js]: https://github.com/uupaa/WebIntent.js/
@@ -89,6 +91,7 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
 
