@@ -38,6 +38,7 @@ There is also a Browser and io.js dedicated module.
 | [UTF8.js][]               <br>uupaa.utf8.js                | BWIN | UTF16/UTF8                                  |
 | [WebIntent.js][]          <br>uupaa.webintent.js           | B___ | WebIntent, Redirect to Chrome or Android App |
 | [WebGLDetector.js][]      <br>uupaa.webgldetector.js       | BWIN | WebGL detection                             |
+| [WebPDetector.js][]       <br>uupaa.webpdetector.js        | BWIN | WebP detection                              |
 | [ZLib.js][]               <br>uupaa.zlib.js                | BWIN | ZLib                                        |
 
 ## find other WebModules
@@ -87,10 +88,12 @@ There is also a Browser and io.js dedicated module.
 [UTF8.js]: https://github.com/uupaa/UTF8.js/
 [WebIntent.js]: https://github.com/uupaa/WebIntent.js/
 [WebGLDetector.js]: https://github.com/uupaa/WebGLDetector.js/
+[WebPDetector.js]: https://github.com/uupaa/WebPDetector.js/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
 
