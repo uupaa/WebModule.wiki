@@ -43,9 +43,9 @@ $ tree -d
 
 一部のコマンドは、より短いコマンドで起動できます。
 
-- `npm run start` -> `npm start`
-- `npm run stop` -> `npm stop`
-- `npm run test` -> `npm test` -> `npm t`
+- `npm run start` は `npm start` と同じです
+- `npm run stop` は `npm stop` と同じです
+- `npm run test` は `npm test` と同じです。さらに省略し `npm t` でも同じです。
 
 [最新の run script 一覧](https://github.com/uupaa/WebModule/blob/master/MODULE_package.json) も参照してください。  
 最新の run script を現在のモジュール開発環境に取り込むには以下のコマンドを実行してください。
