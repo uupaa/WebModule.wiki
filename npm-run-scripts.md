@@ -98,6 +98,8 @@ $ node ../WebModule/run/setup
 >   `$ npm t`          # do test
 ```
 
+`node ../WebModule/run/setup` コマンドは…
+
 - `~/workspace/WebModue/*` と `~/workspace/MyExample.js/*` を同期します
     - 変更されているファイルがあれば  overwrite it? (y/n) を表示し入力を待ちます
     - `y` で上書きします
