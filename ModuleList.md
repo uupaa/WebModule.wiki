@@ -9,37 +9,38 @@ There is also a Browser and io.js dedicated module.
     - **I**: io.js (Node.js)
     - **N**: nw.js (node-webkit)
 
-| GitHub name<br />npm name                              | Supports | Function                                    |
-|--------------------------------------------------------|----------|---------------------------------------------|
-| [Base64.js][]             <br>uupaa.base64.js              | BWIN | Base64                                      |
-| [ChromeTrigger.js][]      <br>uupaa.chrometrigger.js       | B___ | WebIntent. URL reopen in Chrome for Android |
-| [Clock.js][]              <br>uupaa.clock.js               | BWIN | Master/Base Clock, Virtual timer            |
-| [Color.js][]              <br>uupaa.color.js               | BWIN | Color functions. RGBA, HSLA, HSVA           |
-| [Doubler.js][]            <br>uupaa.doubler.js             | BWIN | UTF16 and SQLite Safe packer                |
-| [Easing.js][]             <br>uupaa.easing.js              | BWIN | Easing functions                            |
-| [ES.js][]                 <br>uupaa.es.js                  | BWIN | ES5, ES6, ES7 polyfill, fallback and shims  |
-| [EventHandler.js][]       <br>uupaa.eventhandler.js        | BWIN | Geniric Event Handler                       |
-| [GamePad.js][]            <br>uupaa.gamepad.js             | B__N | Gamepad API wrapper                         |
-| [Hash.js][]               <br>uupaa.hash.js                | BWIN | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
-| [MessagePack.js][]        <br>uupaa.messagepack.js         | BWIN | MessagePack                                 |
-| [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__N | Page Visibility Event                       |
-| [Perf.js][]               <br>uupaa.perf.js                | B__N | Performance monitor                         |
-| [PNG.js][]                <br>uupaa.png.js                 | BWIN | PNG/APNG decode                             |
-| [Random.js][]             <br>uupaa.random.js              | BWIN | Random with seed. possible to reproduce     |
-| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js  | BW_N | Parallel Resource downloader                 |
-| [Spec.js][]               <br>uupaa.spec.js                | BWIN | Browser Detection, Mobile Device Spec       |
-| [Sort.js][]               <br>uupaa.sort.js                | BWIN | Sort functions                              |
-| [Task.js][]               <br>uupaa.task.js                | BWIN | Sync/Async/Sirial/Pallalel task, Junction   |
-| [TextureAtlas.js][]       <br>uupaa.textureatlas.js        | B__N | Create texture atlas                        |
-| [Thread.js][]             <br>uupaa.thread.js              | BW_N | Thread, ThreadPool, WebWorker, MessageChannel |
-| [TypedArray.js][]         <br>uupaa.typedarray.js          | BWIN | TypedArray and Endian utility               |
-| [UserAgent.js][]          <br>uupaa.useragent.js           | BWIN | UserAgent detection                         |
-| [URI.js][]                <br>uupaa.uri.js                 | BWIN | URL parse and build                         |
-| [UTF8.js][]               <br>uupaa.utf8.js                | BWIN | UTF16/UTF8                                  |
-| [WebIntent.js][]          <br>uupaa.webintent.js           | B___ | WebIntent, Redirect to Chrome or Android App |
-| [WebGLDetector.js][]      <br>uupaa.webgldetector.js       | BWIN | WebGL detection                             |
-| [WebPDetector.js][]       <br>uupaa.webpdetector.js        | BWIN | WebP detection                              |
-| [ZLib.js][]               <br>uupaa.zlib.js                | BWIN | ZLib                                        |
+| GitHub name<br />npm name                              | Supports | Function                                |
+|--------------------------------------------------------|----------|-----------------------------------------|
+| [Base64.js][]             <br>uupaa.base64.js          | BWIN | Base64                                      |
+| [Bit.js][]                <br>uupaa.bit.js             | BWIN | bit mask, popcnt, nlz, ntz, IEEE754 format  |
+| [ChromeTrigger.js][]      <br>uupaa.chrometrigger.js   | B___ | WebIntent. URL reopen in Chrome for Android |
+| [Clock.js][]              <br>uupaa.clock.js           | BWIN | Master/Base Clock, Virtual timer            |
+| [Color.js][]              <br>uupaa.color.js           | BWIN | Color functions. RGBA, HSLA, HSVA           |
+| [Doubler.js][]            <br>uupaa.doubler.js         | BWIN | UTF16 and SQLite Safe packer                |
+| [Easing.js][]             <br>uupaa.easing.js          | BWIN | Easing functions                            |
+| [ES.js][]                 <br>uupaa.es.js              | BWIN | ES5, ES6, ES7 polyfill, fallback and shims  |
+| [EventHandler.js][]       <br>uupaa.eventhandler.js    | BWIN | Geniric Event Handler                       |
+| [GamePad.js][]            <br>uupaa.gamepad.js         | B__N | Gamepad API wrapper                         |
+| [Hash.js][]               <br>uupaa.hash.js            | BWIN | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
+| [MessagePack.js][]        <br>uupaa.messagepack.js     | BWIN | MessagePack                                 |
+| [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__N | Page Visibility Event                   |
+| [Perf.js][]               <br>uupaa.perf.js            | B__N | Performance monitor                         |
+| [PNG.js][]                <br>uupaa.png.js             | BWIN | PNG/APNG decode                             |
+| [Random.js][]             <br>uupaa.random.js          | BWIN | Random with seed. possible to reproduce     |
+| [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js | BW_N | Parallel Resource downloader             |
+| [Spec.js][]               <br>uupaa.spec.js            | BWIN | Browser Detection, Mobile Device Spec       |
+| [Sort.js][]               <br>uupaa.sort.js            | BWIN | Sort functions                              |
+| [Task.js][]               <br>uupaa.task.js            | BWIN | Sync/Async/Sirial/Pallalel task, Junction   |
+| [TextureAtlas.js][]       <br>uupaa.textureatlas.js    | B__N | Create texture atlas                        |
+| [Thread.js][]             <br>uupaa.thread.js          | BW_N | Thread, ThreadPool, WebWorker, MessageChannel |
+| [TypedArray.js][]         <br>uupaa.typedarray.js      | BWIN | TypedArray and Endian utility               |
+| [UserAgent.js][]          <br>uupaa.useragent.js       | BWIN | UserAgent detection                         |
+| [URI.js][]                <br>uupaa.uri.js             | BWIN | URL parse and build                         |
+| [UTF8.js][]               <br>uupaa.utf8.js            | BWIN | UTF16/UTF8                                  |
+| [WebIntent.js][]          <br>uupaa.webintent.js       | B___ | WebIntent, Redirect to Chrome or Android App |
+| [WebGLDetector.js][]      <br>uupaa.webgldetector.js   | BWIN | WebGL detection                             |
+| [WebPDetector.js][]       <br>uupaa.webpdetector.js    | BWIN | WebP detection                              |
+| [ZLib.js][]               <br>uupaa.zlib.js            | BWIN | ZLib                                        |
 
 ## find other WebModules
 
@@ -64,6 +65,7 @@ There is also a Browser and io.js dedicated module.
  -->
 
 [Base64.js]: https://github.com/uupaa/Base64.js/
+[Bit.js]: https://github.com/uupaa/Bit.js/
 [Clock.js]: https://github.com/uupaa/Clock.js/
 [Color.js]: https://github.com/uupaa/Color.js/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
@@ -93,11 +95,3 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
-
-
-
-
-
-
-
-
