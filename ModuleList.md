@@ -12,7 +12,7 @@ There is also a Browser and io.js dedicated module.
 | GitHub name<br />npm name                              | Supports | Function                                |
 |--------------------------------------------------------|----------|-----------------------------------------|
 | [Base64.js][]             <br>uupaa.base64.js          | BWIN | Base64                                      |
-| [Bit.js][]                <br>uupaa.bit.js             | BWIN | bit mask, popcnt, nlz, ntz, IEEE754 format  |
+| [Bit.js][]                <br>uupaa.bit.js             | BWIN | Bit mask, dump, popcnt, nlz, ntz, IEEE754   |
 | [ChromeTrigger.js][]      <br>uupaa.chrometrigger.js   | B___ | WebIntent. URL reopen in Chrome for Android |
 | [Clock.js][]              <br>uupaa.clock.js           | BWIN | Master/Base Clock, Virtual timer            |
 | [Color.js][]              <br>uupaa.color.js           | BWIN | Color functions. RGBA, HSLA, HSVA           |
