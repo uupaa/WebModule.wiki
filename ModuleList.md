@@ -20,6 +20,7 @@ There is also a Browser and io.js dedicated module.
 | [Easing.js][]             <br>uupaa.easing.js          | BWIN | Easing functions                            |
 | [ES.js][]                 <br>uupaa.es.js              | BWIN | ES5, ES6, ES7 polyfill, fallback and shims  |
 | [EventHandler.js][]       <br>uupaa.eventhandler.js    | BWIN | Geniric Event Handler                       |
+| [ForceClick.js][]         <br>uupaa.forceclick.js      | B__N | Disable force click on link navigation      |
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__N | Gamepad API wrapper                         |
 | [Hash.js][]               <br>uupaa.hash.js        | BWIN | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWIN | MessagePack                                 |
@@ -70,6 +71,7 @@ There is also a Browser and io.js dedicated module.
 [Clock.js]: https://github.com/uupaa/Clock.js/
 [Color.js]: https://github.com/uupaa/Color.js/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
+[ForceClick.js]: https://github.com/uupaa/ForceClick.js/
 [Easing.js]: https://github.com/uupaa/Easing.js/
 [ES.js]: https://github.com/uupaa/ES.js/
 [EventHandler.js]: https://github.com/uupaa/EventHandler.js/
@@ -97,3 +99,4 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
