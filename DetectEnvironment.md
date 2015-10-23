@@ -28,10 +28,13 @@ var hasCustomTimer     = !/native/.test(setTimeout);
 global["IN_EL"]        =  inElectron;                 // electron
 global["IN_EL_RENDER"] =  inElectron &&  hasDocument; // electron render process. (frontend)
 global["IN_EL_MAIN"]   =  inElectron && !hasDocument; // electron main process. (backend)
-global["IN_BROWSER"]   = !inElectron &&  hasDocument && !hasGlobal;
-global["IN_WORKER"]    = !inElectron && !hasDocument && !hasGlobal && inWorker;
-global["IN_NODE"]      = !inElectron &&  hasCustomTimer && hasGlobal;
-global["IN_NW"]        = !inElectron && !hasCustomTimer && hasGlobal;
+global["IN_EL"]        =  inElectron;                 // electron
+global["IN_EL_RENDER"] =  inElectron &&  hasDocument; // electron render process. (frontend)
+global["IN_EL_MAIN"]   =  inElectron && !hasDocument; // electron main process. (backend)
+global["IN_BROWSER"]   = !inElectron &&  hasDocument    && !hasGlobal;
+global["IN_WORKER"]    = !inElectron && !hasDocument    && !hasGlobal && inWorker;
+global["IN_NODE"]      = !inElectron &&  hasCustomTimer &&  hasGlobal;
+global["IN_NW"]        = !inElectron && !hasCustomTimer &&  hasGlobal;
 
 })(GLOBAL);
 ```
