@@ -1,5 +1,6 @@
 - [v0.5.32 - v0.5.33](https://github.com/uupaa/WebModule/compare/master%40%7B1day%7D...master)
-  - Electron のサポートを追加しました。GLOBAL.IN_EL を追加しました。
+  - Electron のサポートを開始しました。Electron で true になるグローバル変数 GLOBAL.IN_EL を追加しました
+  - [GLOBAL.IN_xxx のコードを説明するページ](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) を追加しました
 
 - [v0.5.25](https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8)
   - 名前空間のサポート、グローバル空間へのエクスポート機能を追加しました
