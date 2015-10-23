@@ -17,18 +17,14 @@
 ```js
 var GLOBAL = (this || 0).self || global;
 
-(function(global) {
+// --- environment detection -------------------------------
+// https://github.com/uupaa/WebModule/wiki/EnvironmentDetection
+GLOBAL["IN_EL"]      = "__dirname" in GLOBAL && "__filename" in GLOBAL;
+GLOBAL["IN_BROWSER"] = !GLOBAL["IN_EL"] && !GLOBAL.global && "document" in GLOBAL;
+GLOBAL["IN_WORKER"]  = !GLOBAL["IN_EL"] && !GLOBAL.global && "WorkerLocation" in GLOBAL;
+GLOBAL["IN_NODE"]    = !GLOBAL["IN_EL"] &&  GLOBAL.global && !/native/.test(setTimeout);
+GLOBAL["IN_NW"]      = !GLOBAL["IN_EL"] &&  GLOBAL.global &&  /native/.test(setTimeout);
 
-var inElectron = "__dirname" in global && "__filename" in global;
-var hasGlobal  = !!global.global;
-
-global.IN_ELECTRON =  inElectron;
-global.IN_BROWSER  = !inElectron && !hasGlobal && "document" in GLOBAL;
-global.IN_WORKER   = !inElectron && !hasGlobal && "WorkerLocation" in GLOBAL;
-global.IN_NODE     = !inElectron &&  hasGlobal && !/native/.test(setTimeout);
-global.IN_NW       = !inElectron &&  hasGlobal &&  /native/.test(setTimeout);
-
-})(GLOBAL);
 ```
 
 
