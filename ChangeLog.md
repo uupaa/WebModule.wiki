@@ -1,4 +1,4 @@
-- [v0.5.32](https://github.com/uupaa/WebModule/commit/d578d13270b5bfc607cca7a6ed21eb5daa547316) - [v0.5.33](https://github.com/uupaa/WebModule/commit/2cd6b8843c4f4a0e5a474f917d4e4b8323e6c2e6)
+- [v0.5.32 - v0.5.33](https://github.com/uupaa/WebModule/compare/master%40%7B1day%7D...master)
   - Electron のサポートを追加しました。GLOBAL.IN_EL を追加しました。
 
 - [v0.5.25](https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8)
