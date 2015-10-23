@@ -1,6 +1,9 @@
+- [v0.5.32](https://github.com/uupaa/WebModule/commit/d578d13270b5bfc607cca7a6ed21eb5daa547316) - [v0.5.33](https://github.com/uupaa/WebModule/commit/2cd6b8843c4f4a0e5a474f917d4e4b8323e6c2e6)
+  - Electron のサポートを追加しました。GLOBAL.IN_EL を追加しました。
+
 - [v0.5.25](https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8)
   - 名前空間のサポート、グローバル空間へのエクスポート機能を追加しました
-    - GLOBAL.WebModule.publish = true; を実行してからモジュール Foo を読み込むと、window.WebModule.Foo の他に window.Foo が生成されます
+    - GLOBAL.WebModule.publish = true; を実行してからモジュール Foo を読み込むと、GLOBAL.WebModule.Foo の他に GLOBAL.Foo が生成されます
     - GLOBAL.WebModule.publish の初期値は false です。
 
 - [v0.5.24](https://github.com/uupaa/WebModule/tree/ef18318fdc376bc73456dc7d644c3bfcdce6e06c)
