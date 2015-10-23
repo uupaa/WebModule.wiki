@@ -4,6 +4,8 @@ WebModule には、バリデート関数 `$valid`, `$type`, `$keys`, `$some`, `$
 ```js
 // --- validate and assert functions -----------------------
 //{@dev https://github.com/uupaa/WebModule/wiki/Validate
+var valid = GLOBAL["Valid"]; // Valid Module
+
 global["$type"]  = function(v, types)   { return valid ? valid.type(v, types)  : true; };
 global["$keys"]  = function(v, keys)    { return valid ? valid.keys(v, keys)   : true; };
 global["$some"]  = function(v, cd, ig)  { return valid ? valid.some(v, cd, ig) : true; };
