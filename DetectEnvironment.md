@@ -1,6 +1,6 @@
 それぞれの環境における特徴点を洗い出したものが以下になります。
 
-| typeof *       | Browser   | Worker    | Node.js   | NW.js     | Electron<br>WebPage | Electron<br>Main |
+| typeof *       | Browser   | Worker    | Node.js   | NW.js     | Electron<br>render | Electron<br>main |
 |----------------|-----------|-----------|-----------|-----------| ----------|-----------|
 | window         | object    | -         | -         | object    | object    | -         |
 | self           | object    | object    | -         | object    | object    | -         |
