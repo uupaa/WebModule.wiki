@@ -8,10 +8,9 @@
 | GLOBAL         | -         | -         | object    | -         | object    | object    |
 | document       | object    | -         | -         | object    | object    | -         |
 | WorkerLocation | -         | object    | -         | -         | -         | -         |
-| WebView        | -         | -         | -         | -         | function  | -         |
 | __dirname      | -         | -         | -         | -         | string    | string    |
 | __filename     | -         | -         | -         | -         | string    | string    |
-| setTimeout + "" | native   | native    | custom    | native    | native    | native    |
+| setTimeout + "" | native   | native    | custom    | native    | native    | custom    |
 
 
 ```js
