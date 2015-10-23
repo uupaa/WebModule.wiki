@@ -4,11 +4,11 @@ WebModule には、バリデート関数 `$valid`, `$type`, `$keys`, `$some`, `$
 ```js
 // --- validate and assert functions -----------------------
 //{@dev https://github.com/uupaa/WebModule/wiki/Validate
-GLOBAL["$type"]  = function(value, types)                 { return GLOBAL["Valid"] ? GLOBAL["Valid"].type(value, types) : true; };
-GLOBAL["$keys"]  = function(value, keys)                  { return GLOBAL["Valid"] ? GLOBAL["Valid"].keys(value, keys)  : true; };
-GLOBAL["$some"]  = function(value, candidate, ignoreCase) { return GLOBAL["Valid"] ? GLOBAL["Valid"].some(value, candidate, ignoreCase) : true; };
-GLOBAL["$args"]  = function(api, args)                    { if (GLOBAL["Valid"]) { GLOBAL["Valid"].args(api, args); } };
-GLOBAL["$valid"] = function(value, api, highlihgt)        { if (GLOBAL["Valid"]) { GLOBAL["Valid"](value, api, highlihgt); } };
+global["$type"]  = function(v, types)   { return valid ? valid.type(v, types)  : true; };
+global["$keys"]  = function(v, keys)    { return valid ? valid.keys(v, keys)   : true; };
+global["$some"]  = function(v, cd, ig)  { return valid ? valid.some(v, cd, ig) : true; };
+global["$args"]  = function(api, args)  { return valid ? valid.args(api, args) : true; };
+global["$valid"] = function(v, api, hl) { return valid ? valid(v, api, hl)     : true; };
 //}@dev
 ```
 
