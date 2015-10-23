@@ -3,7 +3,7 @@ WebModule には、そのような名前空間の取り合いを回避し、モ�
 
 以下のコードは、`"MyExample" in GLOBAL` が true なら `alias = "MyExample_";` を行い、false なら `alias = "MyExample";` を行っています。
 
-```
+```js
 (function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
 
     var alias  = moduleName in GLOBAL ? (moduleName + "_") : moduleName; // switch
@@ -20,17 +20,17 @@ SwitchModulePattern には、以下の使いどころがあります。
 
 1. 後からロードしたモジュールが、既に動作しているモジュールを上書きせずにすみます
     - `[A]` 先に読み込んだモジュールは GLOBAL["MyExample"] = MyExample; としてロードします
-    - `[B]` 後から同じモジュールは、GLOBAL["MyWebModule_"] = MyExample; としてロードします。先にロードしたモジュールの動作を阻害しません
+    - `[B]` 後から同じモジュールは、GLOBAL["MyExample_"] = MyExample; としてロードします。先にロードしたモジュールの動作を阻害しません
     ```html
-    <script src="lib/MyExample.js">  <!-- [A] -->
-    <script src="lib/MyExample.js">  <!-- [B] -->
+    <script src="lib/MyExample.js"></script>  <!-- [A] -->
+    <script src="lib/MyExample.js"></script>  <!-- [B] -->
     ```
 
 2. Minifyしていないコードと、Minify後のコードをGLOBAL以下に共存させ同時にテストできます
     - `[C]` GLOBAL["MyExample"]  に Minify前のモジュールをロードしテストします
     - `[D]` GLOBAL["MyExample_"] に Minify後のモジュールをロードしテストします
     ```html
-    <script src="lib/MyExample.js">          <!-- [C] -->
-    <script src="release/MyExample.min.js">  <!-- [D] -->
+    <script src="lib/MyExample.js"></script>          <!-- [C] -->
+    <script src="release/MyExample.min.js"></script>  <!-- [D] -->
     ```
 
