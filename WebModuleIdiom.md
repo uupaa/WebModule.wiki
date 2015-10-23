@@ -12,8 +12,8 @@ WebModule はどこでも動きます。
 var GLOBAL = GLOBAL || (this || 0).self || global;
 ```
 
-最初に、`var GLOBAL = GLOBAL || ... ` で、`GLOBAL` が既に宣言されている場合は、GLOBAL 値を採用します。  
-次に、`GLOBAL` が undefined の場合に `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
+`var GLOBAL = GLOBAL || ... ` で、`GLOBAL` が既に宣言されている場合は、GLOBAL 値を採用します。Electron や Node.js がこのケースです。  
+`GLOBAL` が undefined の場合は `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
 
 | platform                              | expression and result |
 |---------------------------------------|-----------------------|
