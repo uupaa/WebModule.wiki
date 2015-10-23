@@ -1,11 +1,13 @@
-| object                | Browser   | Worker    | Node.js   | Electron WebPage | ElectronMain |
-|-----------------------|-----------|-----------|-----------| -----------------|--------------|
-| typeof window         | object    | undefined | undefined | object           | undefined    |
-| typeof self           | object    | object    | undefined | object           | undefined    |
-| typeof global         | undefined | undefined | object    | object           | object       |
-| typeof GLOBAL         | undefined | undefined | object    | object           | object       |
-| typeof document       | object    | undefined | undefined | object           | undefined    |
-| typeof WorkerLocation | undefined | object    | undefined | undefined        | undefined    |
-| typeof WebView        | undefined | undefined | undefined | function (native)| undefined    |
-| typeof __dirname      | undefined | undefined | undefined | string           | string       |
-| typeof __filename     | undefined | undefined | undefined | string           | string       |
+| typeof *       | Browser   | Worker    | Node.js   | Electron<br>WebPage | Electron<br>Main |
+|----------------|-----------|-----------|-----------| ----------|-----------|
+| window         | object    | undefined | undefined | object    | undefined |
+| self           | object    | object    | undefined | object    | undefined |
+| global         | undefined | undefined | object    | object    | object    |
+| GLOBAL         | undefined | undefined | object    | object    | object    |
+| document       | object    | undefined | undefined | object    | undefined |
+| WorkerLocation | undefined | object    | undefined | undefined | undefined |
+| WebView        | undefined | undefined | undefined | function  | undefined |
+| __dirname      | undefined | undefined | undefined | string    | string    |
+| __filename     | undefined | undefined | undefined | string    | string    |
+
+
