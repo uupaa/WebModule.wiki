@@ -12,12 +12,12 @@ WebModule はどこでも動きます。
 var GLOBAL = GLOBAL || (this || 0).self || global;
 ```
 
-`var GLOBAL = GLOBAL || ... ` より前に `GLOBAL` が宣言されている場合はその値を使用します。
-`GLOBAL` が宣言されていない場合は `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
+最初に、`var GLOBAL = GLOBAL || ... ` で、`GLOBAL` が既に宣言されている場合は、GLOBAL 値を採用します。
+次に、`GLOBAL` が undefined の場合に `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
 
 | platform                              | expression and result |
 |---------------------------------------|-----------------------|
-| Node.js and<br />NW.js (Node context)     | `((global ││ 0).self ││ global)`<br />→ `((GLOBAL).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
+| Node.js and<br />NW.js (Node context) | `((global ││ 0).self ││ global)`<br />→ `((GLOBAL).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
 | WebWorkers                            | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ Global Object |
 | Browser and<br />NW.js (Browser context)  | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
 
