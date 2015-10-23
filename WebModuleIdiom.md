@@ -9,10 +9,10 @@ WebModule はどこでも動きます。
 
 ```
 // WebModuleIdiom
-var GLOBAL = GLOBAL || (this || 0).self || global;
+var GLOBAL = (this || 0).self || global;
 ```
 
-`var GLOBAL = GLOBAL || ... ` で、`GLOBAL` が既に宣言されている場合は、GLOBAL 値を採用します。Electron や Node.js がこのケースです。  
+`GLOBAL` が既に宣言されている環境では global の値で GLOBAL を上書きします、electron や Node.js がこのケースです。  
 `GLOBAL` が undefined の場合は `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
 
 | platform                              | expression and result |
