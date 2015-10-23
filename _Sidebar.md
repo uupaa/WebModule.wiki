@@ -13,6 +13,7 @@
         - [node-inspector](./ChromeDevToolsDebuggingWithNodeInspector)
     - Idiom and Pattern
         - [Idiom](./WebModuleIdiom)
+          - [Environment Detection](./EnvironmentDetection)
         - [Pattern](./WebModulePattern)
           - [Validate](./Validate)
           - [SwitchModule](./SwitchModulePattern)
