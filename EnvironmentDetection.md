@@ -21,17 +21,16 @@ var GLOBAL = GLOBAL || (this || 0).self || global;
 
 var inElectron         = "__dirname" in global && "__filename" in global;
 var inWorker           = "WorkerLocation" in global;
-var hasGlobal          = !!global.global;
 var hasDocument        = "document" in global;
 var hasCustomTimer     = !/native/.test(setTimeout);
 
 global["IN_EL"]        =  inElectron;                 // electron
 global["IN_EL_RENDER"] =  inElectron &&  hasDocument; // electron render process. (frontend)
 global["IN_EL_MAIN"]   =  inElectron && !hasDocument; // electron main process. (backend)
-global["IN_BROWSER"]   = !inElectron &&  hasDocument    && !hasGlobal;
-global["IN_WORKER"]    = !inElectron && !hasDocument    && !hasGlobal && inWorker;
-global["IN_NODE"]      = !inElectron &&  hasCustomTimer &&  hasGlobal;
-global["IN_NW"]        = !inElectron && !hasCustomTimer &&  hasGlobal;
+global["IN_BROWSER"]   = !inElectron &&  hasDocument;
+global["IN_WORKER"]    = !inElectron && !hasDocument && inWorker;
+global["IN_NODE"]      = !inElectron &&  hasCustomTimer;
+global["IN_NW"]        = !inElectron && !hasCustomTimer;
 
 })(GLOBAL);
 ```
