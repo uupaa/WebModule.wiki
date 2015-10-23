@@ -7,7 +7,7 @@ WebModule はどこでも動きます。
 この「どこでも動く」JavaScriptを実現するためのイディオムが WebModuleIdiom です。
 この idiom を使うと、各プラットフォームにおけるルートオブジェクト(GLOBAL object)を獲得する事ができます。
 
-```
+```js
 // WebModuleIdiom
 var GLOBAL = (this || 0).self || global;
 ```
