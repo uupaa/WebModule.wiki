@@ -4,7 +4,7 @@
 |----------------|-----------|-----------|-----------|-----------| ----------|-----------|
 | window         | object    | -         | -         | object    | object    | -         |
 | self           | object    | object    | -         | object    | object    | -         |
-| global         | -         | -         | object    | -         | object    | object    |
+| global         | -         | -         | object    | object    | object    | object    |
 | GLOBAL         | -         | -         | object    | -         | object    | object    |
 | document       | object    | -         | -         | object    | object    | -         |
 | WorkerLocation | -         | object    | -         | -         | -         | -         |
