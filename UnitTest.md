@@ -107,8 +107,8 @@ function testMyExample_async(test, pass, miss) {
 
 ## テストが行われる順番について
 
-最初に `test/node.js` による Node.js のテストが走り、  
-次に `test/index.html` と `test/worker.js` を使ったブラウザのテストが始まります。
+最初に `test/node/index.js` による Node.js のテストが走り、  
+次に `test/browser/index.html` と `test/browser/worker.js` を使ったブラウザのテストが始まります。
 
 テストは最初 `lib/MyExample.js` に対して node → browser → worker の順番で行い、次に `release/MyExample.*.min.js` に対して行います。  
 テスト成功でブラウザの画面が緑に、失敗で赤くなります。  
@@ -128,6 +128,7 @@ Closure Compiler の ADVANCED_OPTIMIZATIONS MODE に対応できていないコ�
 `MyExample.*.min.js` を DevTools で開き、Minify されているコードを展開(`{ }`をクリック)し、リネーム状況を確認することができます。
 
 ![](http://gyazo.com/c089eb02d3fad1bae83d28fe69b69a63.png)
+
 
 
 
