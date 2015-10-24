@@ -1,8 +1,8 @@
 [package.json](./package.json) の `webmodule` プロパティ以下を修正することで、ビルドするソースコードの追加や、設定の変更が可能です。
 
-`webmodule` 以下に `browser`, `worker`, `node`, `nw` を記述すると、その環境に最適化されたビルドが可能になります。
+`webmodule` 以下に `browser`, `worker`, `node`, `nw`, `el` を記述すると、その環境に最適化されたビルドが可能になります。
 
-追加するソースコードがある場合は `webmodule.{{environment}}.source:[ ... ]` に追加します。environment には環境名(browser, worker, node, nw)が入ります。配列の順番はそのままソースコードの読み込み順位(優先順位)になります。
+追加するソースコードがある場合は `webmodule.{{environment}}.source:[ ... ]` に追加します。environment には環境名(browser, worker, node, nw, el)が入ります。配列の順番はそのままソースコードの読み込み順位(優先順位)になります。
 
 
 ```js
@@ -26,13 +26,17 @@
     "nw": {                                     // NW.js向けの最適化設定
       "source": ["lib/MyExample.js"],           // ビルド対象のソースコードを指定します
       "output": "release/MyExample.nw.min.js",  // ビルド結果の出力先を指定します
+    },
+    "el": {                                     // Electron向けの最適化設定
+      "source": ["lib/MyExample.js"],           // ビルド対象のソースコードを指定します
+      "output": "release/MyExample.el.min.js",  // ビルド結果の出力先を指定します
     }
   },
   "dependencies": {                             // MyExample.js から利用するモジュールを指定します
                                                 // ここで指定したモジュールは、`npm run sync` コマンドで
                                                 // node_modules 以下にインストールされ、
                                                 // `npm run build` のビルド対象となります
-    "uupaa.thread.js": ""
+    "uupaa.useragent.js": ""
   },
   "devDependencies": {                          // MyExample.js がユニットテストで必要とするモジュールを指定します
                                                 // ここで指定したモジュールは、`npm run sync` コマンドで
@@ -46,9 +50,9 @@
 
 
 
-worker, node, nw 向けに最適化する必要がないモジュールは、`worker: { ... }`, `node: { ... }`, `nw: { ... }` を削ってください。
+worker, node, nw, el 向けに最適化する必要がないモジュールは、`worker: { ... }`, `node: { ... }`, `nw: { ... }`, `el: { ... }` を削ってください。
 
-以下のようにすると、Browser と nw.js 用に最適化ビルドを行い、Worker と Node.js 用のビルドを行わないモジュールになります。
+以下のようにすると、Browser と nw.js 用に最適化ビルドを行い、Worker, Node.js, Electron 用のビルドを行わないモジュールになります。
 
 ```json
   "webmodule": {
@@ -107,17 +111,3 @@ for (...) {
 //}@mix
 ```
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
