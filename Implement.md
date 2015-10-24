@@ -12,17 +12,16 @@ lib/MyExample.js は、
 lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを global 空間に export し、node で require("MyExample") を出来るようにするための定形的なコードです。
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-   "use strict";
+(function moduleExporter(name, closure) {
+"use strict";
 
-    var moduleEntity = moduleClosure(GLOBAL);
+var entity = GLOBAL["WebModule"]["exports"](name, closure);
 
-    if (typeof webModule !== "undefined") {
-        GLOBAL["webModule"]["exports"](moduleEntity, moduleName, moduleClosure);
-    }
-    if (typeof exports !== "undefined") {
-        module["exports"] = moduleEntity;
-    }
+if (typeof module !== "undefined") {
+    module["exports"] = entity;
+}
+return entity;
+
 })("MyExample", function moduleClosure(global) {
 
     :
@@ -33,7 +32,7 @@ lib/MyExample.js の`function moduleExporter() { ... }`は、モジュールを 
 ```
 
 - モジュールを global 空間に export する処理は、webModule.exports 側で行われます
-- 通常 moduleExporter の内側に手をいれる必要はありません
+- 通常は moduleExporter の内部に手をいれる必要はありません
 - `function moduleClosure() { ... }` がモジュールのクロージャに相当します。
 - `function MyExample() { ... }` は `class MyExamle` に相当します。
 
@@ -43,8 +42,7 @@ MyExample は MyExample.prototype.concat メソッドを持つシンプルなモ
 
 
 ```js
-(function moduleExporter(moduleName, moduleClosure) { // http://git.io/WebModule
-
+(function moduleExporter(name, closure) {
 
     :
     :
