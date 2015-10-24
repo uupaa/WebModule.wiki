@@ -5,13 +5,13 @@
 最初に WebModule.js を読み込み、その後に WebModule製のモジュール(例: MyExample.js)を読み込みます。
 
 ```html
-<script src="../lib/WebModule.js"></script>
+<script src="../../lib/WebModule.js"></script>
 <script>
 //publish to global. eg: window.WebModule.Class -> window.Class
 //WebModule.publish = true;
 </script>
 
-<script src="../lib/MyExample.js"></script>
+<script src="../../lib/MyExample.js"></script>
 <script>
 var myExample = new WebModule.MyExample();
 </script>
@@ -26,11 +26,11 @@ var myExample = new WebModule.MyExample();
 `new MyExample()` と、より短く記述できるようになります。  
 
 ```html
-<script src="../lib/WebModule.js"></script>
+<script src="../../lib/WebModule.js"></script>
 <script>
 WebModule.publish = true;
 </script>
-<script src="../lib/MyExample.js"></script>
+<script src="../../lib/MyExample.js"></script>
 <script>
 var myExample = new WebModule.MyExample();
 
@@ -56,7 +56,7 @@ var GLOBAL = (this || 0).self || global;
 
 // --- environment detection -------------------------------
 // https://github.com/uupaa/WebModule/wiki/EnvironmentDetection
-GLOBAL.IN_EL      = !/undefined/.test(typeof __dirname + typeof __filename);
+GLOBAL.IN_EL      = !/undefined/.test(typeof __dirname + typeof __filename); // Electron
 GLOBAL.IN_BROWSER = !GLOBAL.IN_EL &&  !GLOBAL.global && "document" in GLOBAL;
 GLOBAL.IN_WORKER  = !GLOBAL.IN_EL &&  !GLOBAL.global && "WorkerLocation" in GLOBAL;
 GLOBAL.IN_NODE    = !GLOBAL.IN_EL && !!GLOBAL.global && !/native/.test(setTimeout);
