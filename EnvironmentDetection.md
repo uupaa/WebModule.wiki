@@ -8,8 +8,8 @@
 | GLOBAL         | -         | -         | object    | -         | object    | object    |
 | document       | object    | -         | -         | object    | object    | -         |
 | WorkerLocation | -         | object    | -         | -         | -         | -         |
-| __dirname      | -         | -         | -         | -         | string    | string    |
-| __filename     | -         | -         | -         | -         | string    | string    |
+| __dirname      | -         | -         | string    | -         | string    | string    |
+| __filename     | -         | -         | string    | -         | string    | string    |
 | setTimeout + "" | native   | native    | custom    | native    | native    | custom    |
 
 
@@ -24,5 +24,4 @@ GLOBAL.IN_WORKER  = !GLOBAL.IN_EL &&  !GLOBAL.global && "WorkerLocation" in GLOB
 GLOBAL.IN_NODE    = !GLOBAL.IN_EL && !!GLOBAL.global && !/native/.test(setTimeout);
 GLOBAL.IN_NW      = !GLOBAL.IN_EL && !!GLOBAL.global &&  /native/.test(setTimeout);
 ```
-
 
