@@ -102,6 +102,8 @@ window.MyExample = MyExample;
 こちらは、コードの先頭部分(ファーストビュー)に API の一覧を集約したコードです。  
 殆どスクロールせずに、どんな機能が有るかを素早く把握できます。
 
+関数の本体はヘッダの下に書きます。
+
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
 "use strict";
