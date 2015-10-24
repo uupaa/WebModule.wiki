@@ -21,20 +21,20 @@ $ tree ~/workspace -d
 ├── MyExample.js
 │   ├── lib
 │   ├── lint
-    │   └── plato
+│   │   └── plato
 │   ├── node_modules
 │   │   └── ...
 │   ├── release
 │   └── test
-│       └── template
+│       ├── browser
+│       ├── node
+│       ├── nw
+│       └── el
 └── WebModule
-    ├── alt
-    ├── bin
+    ├── BASE_MODEL
     ├── lib
-    ├── lint
-    │   └── plato
-    ├── release
     ├── run
-    └── test
-        └── template
+    ├── LICENSE
+    ├── package.json
+    └── README.md
 ```
