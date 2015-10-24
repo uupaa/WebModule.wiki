@@ -23,6 +23,7 @@ var test = new Test("MyExample", {
         worker:     true,   // WebWorkers のテストを有効にします
         node:       true,   // Node.js  のテストを有効にします
         nw:         true,   // nw.js  のテストを有効にします
+        el:         true,   // electron (render process) のテストを有効にします
         button:     true,   // 個別テスト用のボタンを HTML に追加します
         both:       true,   // minify 前のコードと minify 後のコードの両方をテストします
         ignoreError:false,  // true を指定するとエラーが発生してもテストを止めません(エラーを無視します)
@@ -34,7 +35,7 @@ var test = new Test("MyExample", {
         testMyExample_concat,
     ]);
 
-if (IN_BROWSER || IN_NW) {
+if (IN_BROWSER || IN_NW || IN_EL) {
     test.add([
         // browser and node-webkit test
     ]);
