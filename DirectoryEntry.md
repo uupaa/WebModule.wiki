@@ -17,19 +17,30 @@ $ tree
     │  ├── MyExample.b.min.js    <- browser用にMinify したコードです
     │  ├── MyExample.w.min.js    <- worker用にMinify したコードです
     │  ├── MyExample.n.min.js    <- node用にMinify したコードです
-    │  └── MyExample.nw.min.js   <- node-webkit用にMinify したコードです
-    ├── test/                    <- npm test で実行するファイルを格納するディレクトリです
-    │  ├── template/            <- test/*.js や test/*.html を生成する元となるテンプレートを格納するディレクトリです
-    │  │   ├── browser.html     <- test/index.html の元となるテンプレートファイルです
-    │  │   ├── node.js          <- test/node.js の元となるテンプレートファイルです
-    │  │   ├── nw.html          <- test/nw.html の元となるテンプレートファイルです
-    │  │   ├── nw.package.json  <- test/package.json の元となるテンプレートファイルです
-    │  │   └── worker.js        <- test/worker.js を生成する元となるテンプレートを格納するディレクトリです
-    │  ├── index.html            <- npm run page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
-    │  ├── node.js               <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
-    │  ├── worker.js             <- npm run page コマンドが生成するテスト用のJavaScriptです。WebWorkers のテストで使用します
-    │  ├── nw.html               <- npm run page コマンドが生成するテストページです。nw test による node-webkit のテストで使用します
-    │  ├── package.json          <- npm run page コマンドが生成するテストページです。node-webkit がこのファイルを参照します
+    │  ├── MyExample.nw.min.js   <- NW.js用にMinify したコードです
+    │  └── MyExample.el.min.js   <- Electron用にMinify したコードです
+    ├── test/                     <- npm test で実行するファイルを格納するディレクトリです
+    │  ├── browser/              <- BrowserとWebWorkersテスト用ディレクトリです
+    │  │   ├── template/
+    │  │   │    ├─ index.html   <- test/browser/index.html の元となるテンプレートファイルです
+    │  │   │    └─ worker.js    <- test/browser/worker.js の元となるテンプレートファイルです
+    │  │   ├── index.html       <- npm run page コマンドが生成するテストページです。Browser と WebWorkers のテストで使用します
+    │  │   └── worker.js        <- npm run page コマンドが生成するテスト用のJavaScriptです。WebWorkers のテストで使用します
+    │  ├── node/                 <- Node.jsテスト用ディレクトリです
+    │  │   ├── template/
+    │  │   │    └─ index.js     <- test/node/index.js の元となるテンプレートファイルです
+    │  │   └── index.js         <- npm run page コマンドが生成するテスト用のJavaScriptです。Node.js のテストで使用します
+    │  ├── nw/                   <- NW.jsテスト用ディレクトリです
+    │  │   ├── template/
+    │  │   │    └─ index.html   <- test/nw/index.html の元となるテンプレートファイルです
+    │  │   ├── index.html       <- npm run page コマンドが生成するテスト用のJavaScriptです。NW.js のテストで使用します
+    │  │   └── package.json     <- NW.js 用の package.json です
+    │  ├── el/                   <- Electron テスト用ディレクトリです
+    │  │   ├── template/
+    │  │   │    └─ index.html   <- test/el/index.html の元となるテンプレートファイルです
+    │  │   ├── index.html       <- npm run page コマンドが生成するテスト用のJavaScriptです。Electron のテストで使用します
+    │  │   ├── main.js          <- Electron (Main Process) 用のエントリポイントです
+    │  │   └── package.json     <- Electron 用の package.json です
     │  ├── wmtools.js            <- テストで必要となる機能を集約したファイルです。
     │  │                              WebModuleの lib/Reflection.js, Console.js, Valid.js, Help.js, Task.js, Test.js が concat されたものです
     │  └── testcase.js           <- テストケースを記述するファイルです
@@ -43,4 +54,3 @@ $ tree
     ├── LICENSE
     └── README.md
 ```
-
