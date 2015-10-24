@@ -99,8 +99,8 @@ window.MyExample = MyExample;
 
 ### 良い例
 
-こちらは、コードの先頭部分に API の一覧を集約したコードです。  
-殆どスクロールせずに、どんな機能が有るかを一目で把握できます。
+こちらは、コードの先頭部分(ファーストビュー)に API の一覧を集約したコードです。  
+殆どスクロールせずに、どんな機能が有るかを素早く把握できます。
 
 ```js
 GLOBAL["WebModule"]["exports"]("MyExample", function(global) {
