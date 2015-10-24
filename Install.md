@@ -15,12 +15,18 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 - [JDK](http://www.oracle.com/technetwork/jp/java/javase/downloads/index.html) ver 1.7 以上(または Closure compiler が要求するバージョン) を [インストール](https://gist.github.com/uupaa/3ed43446272fa524fb0b)
     - Closure compiler が JDK に依存しています
 
-- [Homebrew](http://brew.sh/) を [インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab)
+- [Homebrew](http://brew.sh/) を [インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab) し、以下のコマンドを実行してください
     - `$ brew node-inspector` ([`$ npm run noded`](./npm-run-scripts#npm-run-noded) コマンドが利用可能になります) [省略可能]
 
-- [Node.js](http://nodejs.org/) の最新版を [インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac)
+- [Node.js](http://nodejs.org/) の最新版を [インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac) し、以下のコマンドを実行してください
     - `$ npm install -g plato` ([`$ npm run score`](./npm-run-scripts#npm-run-score) コマンドが利用可能になります) [省略可能]
     - `$ npm install -g eslint` ([`$ npm run lint`](./npm-run-scripts#npm-run-lint) コマンドが利用可能になります) 
     - `$ npm install -g uupaa.compile.js` ([`$ npm run min`](./npm-run-scripts#npm-run-min) と [`$ npm run build`](./npm-run-scripts#npm-run-build) コマンドが利用可能になります)
 
-- [nw.js](http://nwjs.io/) (node-webkit) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) (`$ nw test` コマンドが利用可能になります) [省略可能]
+### Optional Software
+
+WebModule では、以下のソフトウェアもサポートしています。これらは必要に応じてインストールを行ってください。
+
+- [NW.js](http://nwjs.io/) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) すると `$ npm run nw` コマンドが利用可能になります
+- [Electron](https://github.com/atom/electron) をインストールすると `$ npm run el` コマンドが利用可能になります
+
