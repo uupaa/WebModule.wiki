@@ -50,6 +50,10 @@ $ node ../WebModule/run/setup
     "nw": {
       "source":     ["lib/<<REPOSITORY_NAME>>.js"],
       "output":     "release/<<REPOSITORY_NAME>>.nw.min.js"
+    },
+    "el": {
+      "source":     ["lib/<<REPOSITORY_NAME>>.js"],
+      "output":     "release/<<REPOSITORY_NAME>>.el.min.js"
     }
   },
   "dependencies": {
