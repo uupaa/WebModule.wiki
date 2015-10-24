@@ -6,7 +6,7 @@
     - モジュールの書き方で試行錯誤したり、どうしようかと迷う時間をカットできます
     - WebModule のフォーマットに沿ったコードは単体のライブラリとしても利用できます。WebModule が時代遅れになる日が来ても、コードの大部分はそのまま利用できるでしょう
     - node.js用のコードをChromeでビジュアルにステップ実行する仕組みなども提供します
-    - Node.js, Browser, WebWorker, iOS Simulator, NW.js(node-webkit) でテストを行い、どこでも動作するコードであることを保証できます
+    - Node.js, Browser, WebWorker, iOS Simulator, NW.js, Electron でテストを行い、どこでも動作するコードであることを保証できます
     - git push を行うと、Travis-CI による自動テストが行われ、結果が通知されます
         - 手動 + 自動テストの仕組みを備える事で、安心して開発を進めることができます
     - Minify 前のソースコードと、Minify 後のソースコードを一度にテストすることで、Closure Compiler の ADVANCED_OPTIMIZATIONS によるリネーム事故とは無縁になります。
@@ -43,7 +43,7 @@
 [WebModulePattern][] は新しいモジュールの設計パターンです。
 
 WebModulePatternに沿ってコードを生成することで、  
-Node.js, Browser, WebWorkers, NW.js(node-webkit) などのあらゆる環境で動作する部品を記述できます。
+Node.js, Browser, WebWorkers, NW.js, Electron などのあらゆる環境で動作する部品を記述できます。
 
 
 
