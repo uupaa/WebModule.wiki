@@ -18,9 +18,9 @@
 - ES.next (ES6) が使われ始めている
     - 2011年は ES.next や ハーモニーという名称で策定が進んでいたが、終わりは見えていない
 
-- 2K, 4K Display の登場により 2D Canvas の限界が見え始めている
+- 2K, 4K Display の登場により 2D Canvas が限界に
     - 2011年は WebGL がまだ実用段階になく、480 x 800 の端末が発売される状態
-
+    - 主流は WebGame から App へ
 
 2011年当時は、[WebModulePattern](./WebModulePattern) を「コードをシンプルに維持しつつ、次世代の ES6::Modules がブラウザに実装されるまでの繋ぎ」と考えていました。
 そして、CommonJS や AMD などは、ES6::Modules の登場により、3〜5年後には全て不要となっている状況が望ましいと考えていました。
