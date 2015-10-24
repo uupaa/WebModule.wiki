@@ -1,4 +1,4 @@
-WebModule にはテストランナーが付属しており、Browser, WebWorkers, Node.js, nw.js, iPhone Simurator, Travic CI といった様々な環境で動作します。  
+WebModule にはテストランナーが付属しており、Browser, WebWorkers, Node.js, NW.js, Electron, iPhone Simurator, Travic CI といった様々な環境で動作します。  
 ユニットテスト用のコードは test/testcase.js に記述します。
 
 コード( lib/MyExample.js )を修正したら、品質の確認とテストを行います。
@@ -6,7 +6,7 @@ WebModule にはテストランナーが付属しており、Browser, WebWorkers
 [`npm start`](./npm-run-scripts#npm-start) で簡易httpサーバを起動し、その後に [`npm t`](./npm-run-scripts#npm-t) とタイプすることでビルドとテストが行われます。
 テスト対象は `lib/MyExample.js` と `release/MyExample.*.min.js` です。
 
-テスト用のページには http://localhost:8000/MyExample.js/test/index.html からアクセスできます。
+ブラウザ用のテストページは http://localhost:8000/MyExample.js/test/browser/index.html にあります。
 
 
 ## testcase.js
