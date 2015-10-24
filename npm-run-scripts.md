@@ -22,15 +22,19 @@ $ tree -d
 ```json
   "scripts": {
     "sync":     "node ../WebModule/run/sync.js; npm update; node ../WebModule/run/page.js",
+    "wiki":     "node ../WebModule/run/wiki.js",
     "min":      "node ../WebModule/run/minify.js --verbose --strict --keep --pretty",
     "build":    "node ../WebModule/run/minify.js --verbose --strict --keep --release",
     "watch":    "node ../WebModule/run/watch.js --verbose --run lint",
     "page":     "node ../WebModule/run/page.js --verbose",
     "test":     "npm run min; npm run node; npm run browser",
-    "node":     "NODE_ENV=production NODE_PATH=lib node --harmony test/node.js",
-    "noded":    "NODE_ENV=production NODE_PATH=lib node --debug-brk --harmony test/node.js",
-    "browser":  "open http://localhost:8000/MyExample.js/test/index.html",
-    "sim":      "node ../WebModule/run/sim.js http://localhost:8000/MyExample.js/test/index.html",
+    "node":     "NODE_ENV=production NODE_PATH=lib node test/node/index.js",
+    "noded":    "NODE_ENV=production NODE_PATH=lib node --debug-brk test/node/index.js",
+    "browser":  "open http://localhost:8000/AppAppApp/test/browser/index.html",
+    "el":       "electron test/el",
+    "nw":       "nw test/nw",
+    "add-src":  "node ../WebModule/run/add-src.js",
+    "sim":      "node ../WebModule/run/sim.js http://localhost:8000/AppAppApp/test/browser/index.html",
     "simx":     "node ../WebModule/run/sim.js stop",
     "lint":     "eslint lib/*.js",
     "score":    "node ../WebModule/run/score.js; open lint/plato/index.html",
@@ -45,7 +49,7 @@ $ tree -d
 
 - `npm run start` は `npm start` と同じです
 - `npm run stop` は `npm stop` と同じです
-- `npm run test` は `npm test` と同じです。さらに省略し `npm t` でも同じです。
+- `npm run test` は `npm test` と同じです。さらに省略し `npm t` でも起動できます。
 
 [最新の run script 一覧](https://github.com/uupaa/WebModule/blob/master/MODULE_package.json) も参照してください。  
 最新の run script を現在のモジュール開発環境に取り込むには以下のコマンドを実行してください。
@@ -91,11 +95,11 @@ $ node ../WebModule/run/setup
 >
 >   done.
 >
->   Available next actions,
->   `$ npm run`        # dump WebModule commands
->   `$ npm start`      # start local httpd server
->   `$ npm run sync`   # sync scripts, install/update node modules, create test pages and minify
->   `$ npm t`          # do test
+>   You can be next actions.
+>   `$ npm run`        # Dump all WebModule commands
+>   `$ npm start`      # Start local http server
+>   `$ npm run sync`   # Update npm modules
+>   `$ npm t`          # Minify and Test
 ```
 
 `node ../WebModule/run/setup` コマンドは…
@@ -178,9 +182,11 @@ package.json の dependencies や devDependencies に様々な変更を加える
 ## npm start
 
 `npm start` コマンドは簡易httpサーバを起動します。ポートは 8000 です。  
-`http://localhost:8000/{モジュール名}.js/test/index.html` でモジュールのテストページにアクセスできます。
+`http://localhost:8000/{モジュール名}.js/test/browser/index.html` でモジュールのテストページにアクセスできます。
 
 サーバを起動した状態で `npm t` コマンドを実行すると、node.js やブラウザ上でテストが走ります。
+
+Video や Audio の再生テストは、SimpleHTTPServer では上手く行きません。 nginx を使用してください。
 
 ```sh
 $ npm start
@@ -242,9 +248,9 @@ watch で他のコマンドを実行するには、以下のように変更し�
 
 ## npm run page
 
-`npm run page` コマンドは `test/template/*` ファイルを元に `test/*.html` や `test/*.js` ファイルを生成します。
+`npm run page` コマンドは `test/*/template/*` ファイルを元に `test/*/index.html` や `test/*/index.js` ファイルを生成します。
 
-`test/*.html` や `test/*.js` ファイルは `test/template` ファイルを元に上書きします。消してほしくない情報があれば template 側に記述してください。
+`index.html` や `index.js` ファイルは `test/*/template` ファイルを元に上書きします。消してほしくない情報があれば template 側に記述してください。
 
 
 template ファイルに記述した以下のキーワードは、 `npm run page` コマンド実行時に展開します。
@@ -252,21 +258,21 @@ template ファイルに記述した以下のキーワードは、 `npm run page
 ```html
 __MODULES__     <-- 依存する外部モジュールの一覧 (package.json の dependencies に記述されたモジュールのソースコード一覧)
 __WMTOOLS__     <-- wmtools.js
-__SOURCES__     <-- モジュールのソースコード一覧 (package.json の webmodule/{browser|worker|node|nw}/source)
-__OUTPUT__      <-- 出力先                       (package.json の webmodule/{browser|worker|node|nw}/output)
+__SOURCES__     <-- モジュールのソースコード一覧 (package.json の webmodule/{browser|worker|node|nw|el}/source)
+__OUTPUT__      <-- 出力先                       (package.json の webmodule/{browser|worker|node|nw|el}/output)
 __TEST_CASE__   <-- test/testcase.js
 ```
 
 展開後はこのようになります。
 
 ```html
-<script src="../node_modules/uupaa.typedarray.js/lib/TypedArray.js"></script>
-<script src="../node_modules/uupaa.random.js/lib/Random.js"></script>
-<script src="../node_modules/uupaa.hash.js/lib/Hash.js"></script>
-<script src="wmtools.js"></script>
-<script src="../lib/MyExample.js"></script>
-<script src="../release/MyExample.b.min.js"></script>
-<script src="testcase.js"></script>
+<script src="../../node_modules/uupaa.typedarray.js/lib/TypedArray.js"></script>
+<script src="../../node_modules/uupaa.random.js/lib/Random.js"></script>
+<script src="../../node_modules/uupaa.hash.js/lib/Hash.js"></script>
+<script src="../wmtools.js"></script>
+<script src="../../lib/MyExample.js"></script>
+<script src="../../release/MyExample.b.min.js"></script>
+<script src="../testcase.js"></script>
 ```
 
 
@@ -296,12 +302,15 @@ __TEST_CASE__   <-- test/testcase.js
 
 ## npm run browser
 
-`npm run browser` コマンドは ブラウザを起動し `test/index.html` と `test/worker.js` のテストを実行します。
+`npm run browser` コマンドは ブラウザを起動し `test/browser/index.html` と `test/browser/worker.js` のテストを実行します。
 
+## npm run el
+
+`npm run el` コマンドは Electron を起動し `test/el/index.html` のテストを実行します。
 
 ## npm run sim
 
-`npm run sim` コマンドは iOS Simulator を起動し `test/index.html` と `test/worker.js` のテストを実行します。
+`npm run sim` コマンドは iOS Simulator を起動し `test/browser/index.html` と `test/browser/worker.js` のテストを実行します。
 
 
 ## npm run simx
