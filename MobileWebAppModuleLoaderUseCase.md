@@ -33,7 +33,7 @@
 | Module pattern              |                              |
 |-----------------------------|------------------------------|
 | [ES6::modules][]            | `export ...`<br />`import ...` |
-| [WebModuleIdiom][]          | `var GLOBAL = GLOBAL || (this || 0).self || global;` <br /> `(function(global) {` <br /> `　　...` <br /> `})(GLOBAL)` |
+| [WebModuleIdiom][]          | `var GLOBAL = (this || 0).self || global;`<br><br>`(function(global) {` <br /> `　　...` <br /> `})(GLOBAL)` |
 | Browser Module pattern      | `<script src=...>`           |
 | [CommonJS][] Module pattern | `require(...)`               |
 | [AMD][]                     | `define(...)`                |
