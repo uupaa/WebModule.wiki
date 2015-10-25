@@ -32,7 +32,6 @@ $ tree -d
     "noded":    "NODE_ENV=production NODE_PATH=lib node --debug-brk test/node/index.js",
     "browser":  "open http://localhost:8000/AppAppApp/test/browser/index.html",
     "el":       "electron test/el",
-    "nw":       "nw test/nw",
     "add-src":  "node ../WebModule/run/add-src.js",
     "sim":      "node ../WebModule/run/sim.js http://localhost:8000/AppAppApp/test/browser/index.html",
     "simx":     "node ../WebModule/run/sim.js stop",
