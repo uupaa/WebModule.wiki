@@ -7,6 +7,7 @@
 | global         | -         | -         | object    | object    | object    | object    |
 | GLOBAL         | -         | -         | object    | -         | object    | object    |
 | document       | object    | -         | -         | object    | object    | -         |
+| process        | -         | -         | object    | -         | -         | -         |
 | WorkerLocation | -         | object    | -         | -         | -         | -         |
 | __dirname      | -         | -         | string    | -         | string    | string    |
 | __filename     | -         | -         | string    | -         | string    | string    |
