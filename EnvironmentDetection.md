@@ -7,12 +7,12 @@
 | global         | -         | -         | object    | object    | object    | object    |
 | GLOBAL         | -         | -         | object    | -         | object    | object    |
 | document       | object    | -         | -         | object    | object    | -         |
-| process        | -         | -         | object    | -         | -         | -         |
 | WorkerLocation | -         | object    | -         | -         | -         | -         |
 | __dirname      | -         | -         | string    | -         | string    | string    |
 | __filename     | -         | -         | string    | -         | string    | string    |
+|                 |          |           |           |           |           |           |
 | setTimeout + "" | native   | native    | custom    | native    | native    | custom    |
-
+| process.type    | -         | -         | -        | -         | renderer  | browser   |
 
 ```js
 var GLOBAL = (this || 0).self || global;
