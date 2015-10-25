@@ -26,7 +26,7 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 
 WebModule では、以下のソフトウェアもサポートしています。これらは必要に応じてインストールを行ってください。
 
-- [NW.js](http://nwjs.io/) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) すると `$ npm run nw` コマンドが利用可能になります
+- [NW.js](http://nwjs.io/) を [インストール](https://gist.github.com/uupaa/5bf7b9886ab5437b8a71) すると `$ nw test/ nw` コマンドが利用可能になります
 - [Electron](https://github.com/atom/electron) をインストールすると `$ npm run el` コマンドが利用可能になります
 - `$ brew node-inspector` で node-inspector をインストールすると [`$ npm run noded`](./npm-run-scripts#npm-run-noded) コマンドが利用可能になります
 
