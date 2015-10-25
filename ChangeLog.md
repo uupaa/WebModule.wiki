@@ -1,4 +1,4 @@
-- [v0.5.32 - v0.5.33](https://github.com/uupaa/WebModule/compare/master%40%7B1day%7D...master)
+- [v0.5.33](https://github.com/uupaa/WebModule/commit/e2986532799a719a8deebca3c2214137957b8bba)
   - Electron のサポートを開始しました。Electron で true になるグローバル変数 GLOBAL.IN_EL を追加しました
   - GLOBAL.IN_xxx 系のコードを[読み解くためのページ](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) を追加しました
 
