@@ -6,40 +6,40 @@
     ```
     ## before (version 0.5.30)
       ▾ test/
-        ▾ template/
-            browser.html
-            node.js
-            nw.html
-            nw.package.json
-            worker.js
-          index.html
-          node.js
-          nw.html
-          package.json
-          testcase.js
-          wmtools.js
-          worker.js
+        ▾ template/             -> remove
+            browser.html        -> rename to test/browser/template/index.html
+            node.js             -> rename to test/node/template/index.js
+            nw.html             -> rename to test/nw/template/index.html
+            nw.package.json     -> rename to test/nw/template/package.json
+            worker.js           -> rename to test/browser/template/worker.js
+          index.html            -> rename to test/browser/index.html
+          node.js               -> rename to test/node/index.js
+          nw.html               -> rename to test/nw/index.html
+          package.json          -> rename to test/nw/package.json
+          testcase.js           -> stay
+          wmtools.js            -> stay
+          worker.js             -> rename to test/browser/worker.js
     ```
 
     ```
     ## after (version 0.6.0)
       ▾ test/
         ▾ browser/
-          ▸ template/
+          ▸ template/           -> add
             index.html
             worker.js
         ▾ el/
-          ▾ template/
-              index.html
-            index.html
-            main.js
-            package.json
+          ▾ template/           -> add
+              index.html        -> add
+            index.html          -> add
+            main.js             -> add
+            package.json        -> add
         ▾ node/
-          ▾ template/
+          ▾ template/           -> add
               index.js
             index.js
         ▾ nw/
-          ▾ template/
+          ▾ template/           -> add
               index.html
             index.html
             package.json
