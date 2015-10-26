@@ -1,6 +1,51 @@
-- [v0.5.33](https://github.com/uupaa/WebModule/commit/e2986532799a719a8deebca3c2214137957b8bba)
+- [v0.6.0](https://github.com/uupaa/WebModule/compare/d578d13270b5bfc607cca7a6ed21eb5daa547316...98dfe841e6dcdcc96e6f9ce95ac88166e5322b2a)
   - Electron のサポートを開始しました。Electron で true になるグローバル変数 GLOBAL.IN_EL を追加しました
   - GLOBAL.IN_xxx 系のコードを読み解くための[ヒント](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) を追加しました
+  - Electron サポートに伴い、test/ ディレクトリ以下の構成を変更しました
+
+    ```
+    ## before (version 0.5.30)
+      ▾ test/
+        ▾ template/
+            browser.html
+            node.js
+            nw.html
+            nw.package.json
+            worker.js
+          index.html
+          node.js
+          nw.html
+          package.json
+          testcase.js
+          wmtools.js
+          worker.js
+    ```
+
+    ```
+    ## after (version 0.6.0)
+      ▾ test/
+        ▾ browser/
+          ▸ template/
+            index.html
+            worker.js
+        ▾ el/
+          ▾ template/
+              index.html
+            index.html
+            main.js
+            package.json
+        ▾ node/
+          ▾ template/
+              index.js
+            index.js
+        ▾ nw/
+          ▾ template/
+              index.html
+            index.html
+            package.json
+          testcase.js
+          wmtools.js
+    ```
 
 - [v0.5.25](https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8)
   - 名前空間のサポート、グローバル空間へのエクスポート機能を追加しました
