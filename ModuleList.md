@@ -43,7 +43,7 @@ There is also a Browser and io.js dedicated module.
 | [WebIntent.js][]          <br>uupaa.webintent.js       | B____ | WebIntent, Redirect to Chrome or Android App |
 | [WebGLDetector.js][]      <br>uupaa.webgldetector.js   | BWSNE | WebGL detection                             |
 | [WebPDetector.js][]       <br>uupaa.webpdetector.js    | BWSNE | WebP detection                              |
-| [ZLib.js][]               <br>uupaa.zlib.js            | BWSNE | ZLib                                        |
+| [ZLib.js][]               <br>uupaa.zlib.js            | BWSNE | ZLib, inflate(unzip)                        |
 
 ## find other WebModules
 
