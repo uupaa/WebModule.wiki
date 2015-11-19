@@ -15,6 +15,7 @@ There is also a Browser and io.js dedicated module.
 | [Base64.js][]             <br>uupaa.base64.js          | BWSNE | Base64                                      |
 | [Bit.js][]                <br>uupaa.bit.js             | BWSNE | Bit split, BitView, popcnt, nlz, ntz, IEEE754 |
 | [ChromeTrigger.js][]      <br>uupaa.chrometrigger.js   | B____ | WebIntent. URL reopen in Chrome for Android |
+| [Cookie.js][]             <br>uupaa.cookie.js          | B__NE | Cookie parse and build                      |
 | [Clock.js][]              <br>uupaa.clock.js           | BWSNE | Master/Base Clock, Virtual timer            |
 | [Color.js][]              <br>uupaa.color.js           | BWSNE | Color functions. RGBA, HSLA, HSVA           |
 | [Doubler.js][]            <br>uupaa.doubler.js         | BWSNE | UTF16 and SQLite Safe packer                |
@@ -69,6 +70,7 @@ There is also a Browser and io.js dedicated module.
 
 [Base64.js]: https://github.com/uupaa/Base64.js/
 [Bit.js]: https://github.com/uupaa/Bit.js/
+[Cookie.js]: https://github.com/uupaa/Cookie.js/
 [Clock.js]: https://github.com/uupaa/Clock.js/
 [Color.js]: https://github.com/uupaa/Color.js/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
@@ -100,6 +102,7 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
+
 
 
 
