@@ -22,6 +22,7 @@ There is also a Browser and io.js dedicated module.
 | [Easing.js][]             <br>uupaa.easing.js          | BWSNE | Easing functions                            |
 | [ES.js][]                 <br>uupaa.es.js              | BWSNE | ES5, ES6, ES7 polyfill, fallback and shims  |
 | [EventHandler.js][]       <br>uupaa.eventhandler.js    | BWSNE | Geniric Event Handler                       |
+| [ExpGolomb.js][]          <br>uupaa.expgolomb.js       | BWSNE | Exponential-Golomb coding                   |
 | [ForceClick.js][]         <br>uupaa.forceclick.js      | B____ | Disable force click on link navigation      |
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__?? | Gamepad API wrapper                         |
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
@@ -78,6 +79,7 @@ There is also a Browser and io.js dedicated module.
 [Easing.js]: https://github.com/uupaa/Easing.js/
 [ES.js]: https://github.com/uupaa/ES.js/
 [EventHandler.js]: https://github.com/uupaa/EventHandler.js/
+[ExpGolomb.js]: https://github.com/uupaa/ExpGolomb.js/
 [GamePad.js]: https://github.com/uupaa/GamePad.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
