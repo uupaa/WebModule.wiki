@@ -26,6 +26,7 @@ There is also a Browser and io.js dedicated module.
 | [ForceClick.js][]         <br>uupaa.forceclick.js      | B____ | Disable force click on link navigation      |
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__?? | Gamepad API wrapper                         |
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
+| [HexDump.js][]            <br>uupaa.hexdump.js         | BWSNE | Hex Dump                                    |
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWSNE | MessagePack                                 |
 | [MP4.js][]                <br>uupaa.mp4.js             | BWSNE | MP4 file parse and build                    |
 | [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__NE | Page Visibility Event                   |
@@ -82,6 +83,7 @@ There is also a Browser and io.js dedicated module.
 [ExpGolomb.js]: https://github.com/uupaa/ExpGolomb.js/
 [GamePad.js]: https://github.com/uupaa/GamePad.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
+[HexDump.js]: https://github.com/uupaa/HexDump.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
 [MP4.js]: https://github.com/uupaa/MP4.js/
 [Perf.js]: https://github.com/uupaa/Perf.js/
