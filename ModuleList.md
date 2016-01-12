@@ -28,6 +28,7 @@ There is also a Browser and io.js dedicated module.
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [HexDump.js][]            <br>uupaa.hexdump.js         | BWSNE | Hex Dump                                    |
 | [M3U.js][]                <br>uupaa.m3u.js             | BWSNE | M3U/M3U8 parser and builder                 |
+| [MPEG2TS.js][]            <br>uupaa.mpeg2ts.js         | BWSNE | MPEG-2 TS demuxer                           |
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWSNE | MessagePack                                 |
 | [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__NE | Page Visibility Event                   |
 | [Perf.js][]               <br>uupaa.perf.js            | B__NE | Performance monitor                         |
@@ -86,6 +87,7 @@ There is also a Browser and io.js dedicated module.
 [HexDump.js]: https://github.com/uupaa/HexDump.js/
 [M3U.js]: https://github.com/uupaa/M3U.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
+[MPEG2TS.js]: https://github.com/uupaa/MPEG2TS.js/
 [MP4.js]: https://github.com/uupaa/MP4.js/
 [Perf.js]: https://github.com/uupaa/Perf.js/
 [PNG.js]: https://github.com/uupaa/PNG.js/
@@ -107,5 +109,4 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
-
 
