@@ -31,7 +31,7 @@ There is also a Browser and io.js dedicated module.
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWSNE | MessagePack                                 |
 | [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__NE | Page Visibility Event                   |
 | [Perf.js][]               <br>uupaa.perf.js            | B__NE | Performance monitor                         |
-| [PNG.js][]                <br>uupaa.png.js             | BWSNE | PNG/APNG decode                             |
+| [PNG.js][]                <br>uupaa.png.js             | BWSNE | PNG/APNG decoder and renderer               |
 | [Random.js][]             <br>uupaa.random.js          | BWSNE | Random with seed. possible to reproduce     |
 | [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js | BW_NE | Parallel Resource downloader             |
 | [Spec.js][]               <br>uupaa.spec.js            | BWSNE | Browser Detection, Mobile Device Spec       |
@@ -107,8 +107,5 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
-
-
-
 
 
