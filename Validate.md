@@ -1,144 +1,24 @@
-WebModule には、バリデート関数 `$valid`, `$type`, `$keys`, `$some`, `$args` があります。  
+WebModule には、[Valid.js](https://github.com/uupaa/Valid.js/wiki) 由来のバリデート関数
+[`$valid`](https://github.com/uupaa/Valid.js/wiki/Valid#valid),
+[`$type`](https://github.com/uupaa/Valid.js/wiki/Valid#validtype),
+[`$keys`](https://github.com/uupaa/Valid.js/wiki/Valid#validkeys),
+[`$values`](https://github.com/uupaa/Valid.js/wiki/Valid#validvalues),
+[`$some`](https://github.com/uupaa/Valid.js/wiki/Valid#validsome),
+[`$args`](https://github.com/uupaa/Valid.js/wiki/Valid#validargs) があります。
+
 これらは lib/WebModule.js で定義されており、関数の実体は test/wmtools.js に定義されています。
 
 ```js
 // --- validate and assert functions -----------------------
 //{@dev https://github.com/uupaa/WebModule/wiki/Validate
 GLOBAL.$type  = function(v, types)   { return GLOBAL.Valid ? GLOBAL.Valid.type(v, types)  : true; };
-GLOBAL.$keys  = function(v, keys)    { return GLOBAL.Valid ? GLOBAL.Valid.keys(v, keys)   : true; };
+GLOBAL.$keys  = function(o, keys)    { return GLOBAL.Valid ? GLOBAL.Valid.keys(o, keys)   : true; };
 GLOBAL.$some  = function(v, cd, ig)  { return GLOBAL.Valid ? GLOBAL.Valid.some(v, cd, ig) : true; };
 GLOBAL.$args  = function(api, args)  { return GLOBAL.Valid ? GLOBAL.Valid.args(api, args) : true; };
 GLOBAL.$valid = function(v, api, hl) { return GLOBAL.Valid ? GLOBAL.Valid(v, api, hl)     : true; };
+GLOBAL.$values = function(o, vals)   { return GLOBAL.Valid ? GLOBAL.Valid.values(o, vals) : true; };
 //}@dev
 ```
-
-
-## $valid
-
-$valid(value:Boolean, api:Function, highlihgt:String = ""):void は、value が falsy なら例外を発生し、DevTools のコンソールに関数のダンプと Help(api) コマンドの内容を出力します。
-
-```js
-function foo(id) { // @arg Number|String = ""
-
-//{@dev
-    $valid(id, foo, "id"); // -> id = 0 は falsy なので例外が発生します
-//}@dev
-
-}
-
-foo(0);
-```
-
-
-## $type
-
-$type(value:Any, types:TypeNameString):Boolean は、value の型が types のいずれかの型名と一致する場合に true を返します。  
-型名は大文字小文字を区別します。
-
-```js
-function foo(id) { // @arg Number|String = ""
-
-//{@dev
-    $valid($type(arg, "Number|String|omit"), foo, "id");
-//}@dev
-
-}
-
-foo([1,2]); // -> Arrayは許可されていないため例外が発生します
-```
-
-以下の型名は大文字小文字を区別せず比較します。
-
-```
-        "omit",
-        "null",
-        "void",
-        "undefined",
-        "INTEGER",
-        "INT32",
-        "INT16",
-        "INT8",
-        "UINT32",
-        "UINT16",
-        "UINT8",
-        "percent",
-```
-
-以下の型名も利用可能です。
-
-```js
-
-        "Any":
-        "this":
-        "TypedArray":
-        "FunctionArray":
-        "AARRGGBB":
-        "RRGGBBAA":
-        "RRGGBB":
-        "TransferableObject":
-        "TransferableObjects":
-        "TransferableObjectArray":
-```
-
-## $keys
-
-$keys(value:Object, keys:String):Boolean は、`keys = Object.keys(value)` を行い、keys に想定外のキーが含まれている場合に false を返します。  
-keys には `|` で連結したキーワードを文字列で指定します。
-
-$keys を使うと、オプショナルな引数の typo チェックを手軽に行えます。
-
-```js
-function bar(options) { // @arg Object = null - { help, verbose, dir }
-
-//{@dev
-    $valid($type(options, "Object|null"), bar, "options");
-    $valid($keys(options, "help|verbose|dir"), bar, "options");
-//}@dev
-
-}
-
-bar({ dirs: "./" }); // -> プロパティ名に "dirs" は許可されていないため例外が発生します
-```
-
-
-
-## $some
-
-$some(value:String, candidate:Object|String, ignoreCase:Boolean = false):Boolean は、value が candidate の何れと一致する場合に true を返します。  
-candidate には `|` で連結したキーワードを文字列で指定します。  
-ignoreCase が true なら大文字小文字を無視して比較します。
-
-
-```js
-function piyo(colorName) { // @arg CSSColorNameString - "red", "green", "blue", "yellow", "black"
-
-//{@dev
-    $valid($some(colorName, "red|green|blue|yellow|black", true), piyo, "colorName");
-//}@dev
-
-}
-
-piyo("mega-yellow"); // -> "mega-yellow" は colorName に含まれないため例外が発生します
-```
-
-
-## $args
-
-$args(api:Function, args:Array|ArrayLike):void は、api で指定された関数の内側に書かれた `@arg ...`, `@var_args ...`, `@ret ...` を認識し、全ての引数と戻り値に対してバリデーション( `$valid($type(...))` 相当のコード) を実行します。
-
-```js
-function multiple(a,   // @arg UINT32 = 0
-                  b) { // @arg UINT32 = 0
-                       // @ret UINT32
-//{@dev
-    $args(multiple, arguments);
-//}@dev
-
-}
-
-multiple(123, 45.6); // -> 第二引数が UINT32 ではないため例外が発生します
-```
-
 
 
 ## UnionType
@@ -232,6 +112,5 @@ DecoratedType は、String などの基本型よりも、詳細度が高くな�
 | 絶対URLの文字列<br />の配列 | String        | `@arg AbsoluteURLStringArray - ["http://...", ...]` |
 | 数値の配列            | Array         | `@arg NumberArray - [number, ...]` |
 | StringのKeyと<br />NumberのValueを<br />ペアにした配列 | Array | `@arg StringKeyAndNumberValuePairArray -` `[` <br /> `<key:String, value:Number>` `, ...` <br /> `]` |
-
 
 
