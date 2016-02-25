@@ -4,9 +4,11 @@ WebModule には、[Valid.js](https://github.com/uupaa/Valid.js/wiki) 由来の�
 [`$keys`](https://github.com/uupaa/Valid.js/wiki/Valid#validkeys),
 [`$values`](https://github.com/uupaa/Valid.js/wiki/Valid#validvalues),
 [`$some`](https://github.com/uupaa/Valid.js/wiki/Valid#validsome),
-[`$args`](https://github.com/uupaa/Valid.js/wiki/Valid#validargs) があります。
+[`$args`](https://github.com/uupaa/Valid.js/wiki/Valid#validargs) が組み込まれています。
 
 これらは lib/WebModule.js で定義されており、関数の実体は test/wmtools.js に定義されています。
+
+[`$type` で使用可能な型](https://github.com/uupaa/Valid.js/wiki/SupportedTypes) も参照してください。
 
 ```js
 // --- validate and assert functions -----------------------
