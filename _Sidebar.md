@@ -16,6 +16,7 @@
           - [Environment Detection](./EnvironmentDetection)
         - [Pattern](./WebModulePattern)
           - [Validate](./Validate)
+              - [SupportedType](https://github.com/uupaa/Valid.js/wiki/SupportedTypes)
           - [SwitchModule](./SwitchModulePattern)
     - [import(module)](./UsingWebModule)
     - [WebModule.js](./WebModule.js)
