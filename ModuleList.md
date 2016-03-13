@@ -35,6 +35,7 @@ There is also a Browser and io.js dedicated module.
 | [PNG.js][]                <br>uupaa.png.js             | BWSNE | PNG/APNG decoder and renderer               |
 | [Random.js][]             <br>uupaa.random.js          | BWSNE | Random with seed. possible to reproduce     |
 | [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js | BW_NE | Parallel Resource downloader             |
+| [ScreenOrientation.js][]  <br>uupaa.screenorientation.js  | B__NE | Screen orientation handler.              |
 | [Spec.js][]               <br>uupaa.spec.js            | BWSNE | Browser Detection, Mobile Device Spec       |
 | [Sort.js][]               <br>uupaa.sort.js            | BWSNE | Sort functions                              |
 | [Task.js][]               <br>uupaa.task.js            | BWSNE | Sync/Async/Sirial/Pallalel task, Junction   |
@@ -94,6 +95,7 @@ There is also a Browser and io.js dedicated module.
 [Random.js]: https://github.com/uupaa/Random.js/
 [ResourceDownloader.js]: https://github.com/uupaa/ResourceDownloader.js/
 [Spec.js]: https://github.com/uupaa/Spec.js/
+[ScreenOrientation.js]: https://github.com/uupaa/ScreenOrientation.js/
 [Sort.js]: https://github.com/uupaa/Sort.js/
 [Task.js]: https://github.com/uupaa/Task.js/
 [TextureAtlas.js]: https://github.com/uupaa/TextureAtlas.js/
