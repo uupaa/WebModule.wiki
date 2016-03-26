@@ -26,11 +26,11 @@ var hasGlobal     = !!GLOBAL.global;              // Node.js, NW.js, Electron
 var processType   = !!(GLOBAL.process || 0).type; // Electron(render and main)
 var nativeTimer   = !!/native/.test(setTimeout);  // Node.js, Electron(main)
 
-GLOBAL.IN_BROWSER = !hasGlobal && "document"       in GLOBAL;
-GLOBAL.IN_WORKER  = !hasGlobal && "WorkerLocation" in GLOBAL;
-GLOBAL.IN_NODE    =  hasGlobal && !processType && !nativeTimer;
-GLOBAL.IN_NW      =  hasGlobal && !processType &&  nativeTimer;
-GLOBAL.IN_EL      =  hasGlobal &&  processType;
+GLOBAL.IN_BROWSER = !hasGlobal && "document"       in GLOBAL;   // Browser and Worker
+GLOBAL.IN_WORKER  = !hasGlobal && "WorkerLocation" in GLOBAL;   // Worker
+GLOBAL.IN_NODE    =  hasGlobal && !processType && !nativeTimer; // Node.js
+GLOBAL.IN_NW      =  hasGlobal && !processType &&  nativeTimer; // NW.js
+GLOBAL.IN_EL      =  hasGlobal &&  processType;                 // Electron(render and main)
 
 })();
 ```
