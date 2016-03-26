@@ -14,7 +14,7 @@
 | setTimeout + "" | native     | native     | **custom** | **native**  | native             | custom           |
 | process.type    | -          | -          | **-**      | **-**       | **renderer**       | **browser**      |
 
-これらのパズルを解きコンパクトにまとめたものが、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭のコードになります。
+このパズルを解き、コンパクトにまとめたものが、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭のコードになります。
 
 ```js
 var GLOBAL = (this || 0).self || global;
