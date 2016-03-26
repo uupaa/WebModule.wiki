@@ -13,7 +13,7 @@ WebModule が直接的にサポートしている環境における特徴点を�
 | setTimeout + ""        | native     | native     | !native    | **native**  | native             | !native          |
 | process.type           | -          | -          | **-**      | **-**       | **"renderer"**     | **"browser"**    |
 
-このパズルを解き、コンパクトにまとめたものが、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭にある、動作環境判別コードになります。
+このパズルを解き、コンパクトにまとめたものが [WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭にある動作環境判別コードになります。
 
 ```js
 var GLOBAL = (this || 0).self || global;
