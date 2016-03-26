@@ -36,8 +36,8 @@ GLOBAL.IN_EL      =  hasGlobal &&  processType;
 })();
 ```
 
-- ブラウザ環境(Browser, Worker) で IN_BROWSER が true になります
-- Worker で IN_WORKER が true になります
-- Node.js で IN_NODE が true になります
-- NW.js で IN_NW が true になります
-- Electron で IN_EL が true になります 
+- ブラウザ環境(Browser, Worker) で **IN_BROWSER** が true になります
+- Worker で **IN_WORKER** が true になります
+- Node.js で **IN_NODE** が true になります
+- NW.js で **IN_NW** が true になります
+- Electron で **IN_EL** が true になります 
