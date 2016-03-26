@@ -10,7 +10,7 @@ WebModule が直接的にサポートしている環境における特徴点を�
 | typeof WorkerLocation  | -          | **object** | -          | -           | -                  | -                |
 | typeof __dirname       | -          | -          | string     | -           | string             | string           |
 | typeof __filename      | -          | -          | string     | -           | string             | string           |
-| setTimeout + ""        | native     | native     | **custom** | **native**  | native             | custom           |
+| setTimeout + ""        | native     | native     | !native    | **native**  | native             | !native          |
 | process.type           | -          | -          | **-**      | **-**       | **"renderer"**     | **"browser"**    |
 
 このパズルを解き、コンパクトにまとめたものが、[WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭にある、動作環境判別コードになります。
@@ -35,8 +35,21 @@ GLOBAL.IN_EL      =  hasGlobal &&  processType;
 })();
 ```
 
-- ブラウザ環境(Browser, Worker) で **IN_BROWSER** が true になります
+- ブラウザ(Browser, Worker) で **IN_BROWSER** が true になります
 - Worker で **IN_WORKER** が true になります
 - Node.js で **IN_NODE** が true になります
 - NW.js で **IN_NW** が true になります
 - Electron で **IN_EL** が true になります 
+
+IN_xxx はグローバル変数として export します。  
+これらを参照することで、環境に最適化したコードを簡単に記述できます。
+
+```js
+if (IN_EL || IN_NW) {
+    ...
+} else if (IN_BROWSER) {
+    ...
+} 
+
+
+```
