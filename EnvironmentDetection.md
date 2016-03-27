@@ -41,8 +41,8 @@ GLOBAL.IN_EL      =  hasGlobal &&  processType;                 // Electron(rend
 - NW.js で **IN_NW** が true になります
 - Electron で **IN_EL** が true になります 
 
-**IN_xxx** はグローバル変数として export します。  
-これらを参照することで、環境に最適化したコードを簡単に記述できます。
+**IN_xxx** はグローバル変数として export されます。 
+これらを参照することで、それぞれの環境に適したコードを簡単に記述できます。
 
 ```js
 if (IN_EL || IN_NW) {
