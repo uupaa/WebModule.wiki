@@ -23,7 +23,7 @@ There is also a Browser and io.js dedicated module.
 | [ES.js][]                 <br>uupaa.es.js              | BWSNE | ES5, ES6, ES7 polyfill, fallback and shims  |
 | [EventHandler.js][]       <br>uupaa.eventhandler.js    | BWSNE | Geniric Event Handler                       |
 | [ExpGolomb.js][]          <br>uupaa.expgolomb.js       | BWSNE | Exponential-Golomb coding                   |
-| [FileLoader.js][]         <br>uupaa.fileloader.js      | BWSNE | URL loader and type converter. String/JSON/Blob/ArrayBuffer |
+| [FileLoader.js][]         <br>uupaa.fileloader.js      | BWSNE | URL loader and type converter. <br>URL -> String/JSON/Blob/ArrayBuffer <br> Blob/TypedArray/ArrayBuffer -> ArrayBuffer |
 | [ForceClick.js][]         <br>uupaa.forceclick.js      | B____ | Disable force click on link navigation      |
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__?? | Gamepad API wrapper                         |
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
@@ -113,4 +113,3 @@ There is also a Browser and io.js dedicated module.
 
 [ChromeTrigger.js]: https://github.com/uupaa/ChromeTrigger.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
-
