@@ -1,6 +1,4 @@
-## v0.7.3
-
-https://github.com/uupaa/WebModule/compare/fe6a83f5a5eba1bfb3c44e1ba9b64e0373169c7d...e30045356a2c3d0dbded54ff269c68d8afb35360
+# [v0.7.3](https://github.com/uupaa/WebModule/compare/fe6a83f5a5eba1bfb3c44e1ba9b64e0373169c7d...e30045356a2c3d0dbded54ff269c68d8afb35360)
 
 - `.github` ディレクトリを追加し GitHub template files をサポートしました。
     - `.github/CONTRIBUTING.md`, `.github/CONTRIBUTORS.md`, `.github/ISSUE_TEMPLATE.md`, `.github/PULL_REQUEST_TEMPLATE.md` を追加しています
@@ -26,10 +24,8 @@ moduleClosure の引数追加により、 `ver VERIFY ...` と `ver VERBOSE ...`
 ```
 
 
+# [v0.6.0](https://github.com/uupaa/WebModule/compare/d578d13270b5bfc607cca7a6ed21eb5daa547316...98dfe841e6dcdcc96e6f9ce95ac88166e5322b2a)
 
-# v0.6.0
-
-https://github.com/uupaa/WebModule/compare/d578d13270b5bfc607cca7a6ed21eb5daa547316...98dfe841e6dcdcc96e6f9ce95ac88166e5322b2a
 - Electron のサポートを開始しました。Electron で true になるグローバル変数 GLOBAL.IN_EL を追加しました
 - GLOBAL.IN_xxx 系のコードを読み解くための[ヒント](https://github.com/uupaa/WebModule/wiki/EnvironmentDetection) を追加しました
 - Electron サポートに伴い、test/ ディレクトリ以下の構成を変更しました
@@ -78,20 +74,18 @@ https://github.com/uupaa/WebModule/compare/d578d13270b5bfc607cca7a6ed21eb5daa547
           wmtools.js
 ```
 
-## v0.5.25
-https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8
+# [v0.5.25](https://github.com/uupaa/WebModule/tree/5f234b7f6ec5282a5c15462ba3e79f920119ebf8)
 
 - 名前空間のサポート、グローバル空間へのエクスポート機能を追加しました
     - GLOBAL.WebModule.publish = true; を実行してからモジュール Foo を読み込むと、GLOBAL.WebModule.Foo の他に GLOBAL.Foo が生成されます
     - GLOBAL.WebModule.publish の初期値は false です。
     - v0.7.0 以降では GLOBAL.WebModule.publish は GLOBAL.WebModule.PUBLISH に変更されました
 
-## v0.5.24
-https://github.com/uupaa/WebModule/tree/ef18318fdc376bc73456dc7d644c3bfcdce6e06c
+# [v0.5.24](https://github.com/uupaa/WebModule/tree/ef18318fdc376bc73456dc7d644c3bfcdce6e06c)
 
 - `npm run sim` で iOS シミュレータが起動しない事がある不具合を修正しました
 
-## v0.5.23
-https://github.com/uupaa/WebModule/tree/8673851d093f56a58692277f1c20c6cf73479040
+# [v0.5.23](https://github.com/uupaa/WebModule/tree/8673851d093f56a58692277f1c20c6cf73479040)
 
 - `npm t` で起動するテストの成功で 🍺 を、失敗で 👻 を表示するようにしました
+
