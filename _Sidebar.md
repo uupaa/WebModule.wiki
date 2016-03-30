@@ -1,4 +1,5 @@
 - [Home](./Home)
+    - [ChangeLog](./ChangeLog)
     - [ModuleList](./ModuleList)
     - [Overview](./Overview)
         - [Zen](./Zen)
@@ -19,4 +20,3 @@
           - [SwitchModule](./SwitchModulePattern)
     - [import(module)](./UsingWebModule)
     - [WebModule.js](./WebModule.js)
-- [ChangeLog](./ChangeLog)
