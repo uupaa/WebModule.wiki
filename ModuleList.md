@@ -28,6 +28,7 @@ There is also a Browser and io.js dedicated module.
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__?? | Gamepad API wrapper                         |
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [HexDump.js][]            <br>uupaa.hexdump.js         | BWSNE | Hex Dump                                    |
+| [MimeType.js][]           <br>uupaa.mimetype.js        | BWSNE | MimeType detection                          |
 | [M3U.js][]                <br>uupaa.m3u.js             | BWSNE | M3U/M3U8 parser and builder                 |
 | [MPEG2TS.js][]            <br>uupaa.mpeg2ts.js         | BWSNE | MPEG-2 TS demuxer                           |
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWSNE | MessagePack                                 |
@@ -70,7 +71,7 @@ There is also a Browser and io.js dedicated module.
 | [Salvage.js]                  | ---CT         | Salvage the resources from binary.              |
 | [WMAudioUtil.js][]            | B----         | iOS の WebAudio の制限を突破します              |
 | [WMCache.js][]                | B----         | Client side temporary storage                   |
-| [WMMimeType.js][]             | BWN--         | MimeType                                        |
+
  -->
 
 [Base64.js]: https://github.com/uupaa/Base64.js/
@@ -88,6 +89,7 @@ There is also a Browser and io.js dedicated module.
 [GamePad.js]: https://github.com/uupaa/GamePad.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
 [HexDump.js]: https://github.com/uupaa/HexDump.js/
+[MimeType.js]: https://github.com/uupaa/MimeType.js/
 [M3U.js]: https://github.com/uupaa/M3U.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
 [MPEG2TS.js]: https://github.com/uupaa/MPEG2TS.js/
