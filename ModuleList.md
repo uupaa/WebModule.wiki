@@ -26,6 +26,7 @@ There is also a Browser and io.js dedicated module.
 | [FileLoader.js][]         <br>uupaa.fileloader.js      | BWSNE | URL loader and type converter. <br>URL -> String/JSON/Blob/ArrayBuffer <br> Blob/TypedArray/ArrayBuffer -> ArrayBuffer |
 | [ForceClick.js][]         <br>uupaa.forceclick.js      | B____ | Disable force click on link navigation      |
 | [GamePad.js][]            <br>uupaa.gamepad.js         | B__?? | Gamepad API wrapper                         |
+| [H264Profile.js][]        <br>uupaa.h264profile.js     | BWSNE | H264(AVC) Profile and Level detection       |
 | [Hash.js][]               <br>uupaa.hash.js            | BWSNE | MD5, SHA1, HMAC, Adler32, xxHash, Murmur, CRC32 |
 | [HexDump.js][]            <br>uupaa.hexdump.js         | BWSNE | Hex Dump                                    |
 | [MimeType.js][]           <br>uupaa.mimetype.js        | BWSNE | MimeType detection                          |
@@ -87,6 +88,7 @@ There is also a Browser and io.js dedicated module.
 [ExpGolomb.js]: https://github.com/uupaa/ExpGolomb.js/
 [FileLoader.js]: https://github.com/uupaa/FileLoader.js/
 [GamePad.js]: https://github.com/uupaa/GamePad.js/
+[H264Profile.js]: https://github.com/uupaa/H264Profile.js/
 [Hash.js]: https://github.com/uupaa/Hash.js/
 [HexDump.js]: https://github.com/uupaa/HexDump.js/
 [MimeType.js]: https://github.com/uupaa/MimeType.js/
