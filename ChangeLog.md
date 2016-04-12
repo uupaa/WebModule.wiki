@@ -1,3 +1,6 @@
+# [v0.7.5](https://github.com/uupaa/WebModule/compare/5edc05c...1e8821c)
+- add: `$type(node, "Node")` をサポートしました。 `node` が HTMLElement の場合に true を返します
+
 # [v0.7.3](https://github.com/uupaa/WebModule/compare/fe6a83f5a5eba1bfb3c44e1ba9b64e0373169c7d...e30045356a2c3d0dbded54ff269c68d8afb35360)
 
 - add: `.github` ディレクトリを追加し GitHub template files をサポートしました。
