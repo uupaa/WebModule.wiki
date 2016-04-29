@@ -16,6 +16,7 @@ There is also a Browser and io.js dedicated module.
 | [Bit.js][]                <br>uupaa.bit.js             | BWSNE | Bit split, BitView, popcnt, nlz, ntz, IEEE754 |
 | [ChromeTrigger.js][]      <br>uupaa.chrometrigger.js   | B____ | WebIntent. URL reopen in Chrome for Android |
 | [Cookie.js][]             <br>uupaa.cookie.js          | B__NE | Cookie parse and build                      |
+| [ClickToPlay.js][]        <br>uupaa.clicktoplay.js     | B__NE | ClickToPlay: `<video>`, `<audio>`, WebAudio autoplay restricted |
 | [Clock.js][]              <br>uupaa.clock.js           | BWSNE | Master/Base Clock, Virtual timer            |
 | [Color.js][]              <br>uupaa.color.js           | BWSNE | Color functions. RGBA, HSLA, HSVA           |
 | [Doubler.js][]            <br>uupaa.doubler.js         | BWSNE | UTF16 and SQLite Safe packer                |
