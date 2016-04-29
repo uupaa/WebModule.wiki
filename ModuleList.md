@@ -80,6 +80,7 @@ There is also a Browser and io.js dedicated module.
 [Bit.js]: https://github.com/uupaa/Bit.js/
 [Cookie.js]: https://github.com/uupaa/Cookie.js/
 [Clock.js]: https://github.com/uupaa/Clock.js/
+[ClickToPlay.js]: https://github.com/uupaa/ClickToPlay.js/
 [Color.js]: https://github.com/uupaa/Color.js/
 [Doubler.js]: https://github.com/uupaa/Doubler.js/
 [ForceClick.js]: https://github.com/uupaa/ForceClick.js/
