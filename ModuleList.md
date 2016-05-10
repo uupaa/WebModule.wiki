@@ -45,6 +45,7 @@ There is also a Browser and io.js dedicated module.
 | [NALUnit.js][]            <br>uupaa.nalunit.js         | BWSNE | MPEG4-15 AVC - NAL file format              |
 | [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__NE | Page Visibility Event                   |
 | [Perf.js][]               <br>uupaa.perf.js            | B__NE | Performance monitor                         |
+| [Postal.js][]             <br>uupaa.postal.js          | BWSNE | Message delivery (Observer pattern)         |
 | [PNG.js][]                <br>uupaa.png.js             | BWSNE | PNG/APNG decoder and renderer               |
 | [Random.js][]             <br>uupaa.random.js          | BWSNE | Random with seed. possible to reproduce     |
 | [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js | BW_NE | Parallel Resource downloader             |
@@ -119,6 +120,7 @@ There is also a Browser and io.js dedicated module.
 [NALUnit.js]: https://github.com/uupaa/NALUnit.js/
 [PageVisibilityEvent.js]: https://github.com/uupaa/PageVisibilityEvent.js/
 [Perf.js]: https://github.com/uupaa/Perf.js/
+[Postal.js]: https://github.com/uupaa/Postal.js/
 [PNG.js]: https://github.com/uupaa/PNG.js/
 [Random.js]: https://github.com/uupaa/Random.js/
 [ResourceDownloader.js]: https://github.com/uupaa/ResourceDownloader.js/
