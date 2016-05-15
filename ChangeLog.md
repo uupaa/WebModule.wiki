@@ -1,5 +1,5 @@
 # [v0.7.7](https://github.com/uupaa/WebModule/compare/75a6b94...cbcffd6)
-- fix #17
+- fix [#17](https://github.com/uupaa/WebModule/issues/17)
 
 # [v0.7.5](https://github.com/uupaa/WebModule/compare/5edc05c...1e8821c)
 - add: `$type(node, "Node")` をサポートしました。 `node` が HTMLElement の場合に true を返します
@@ -94,4 +94,3 @@ moduleClosure の引数追加により、 `ver VERIFY ...` と `ver VERBOSE ...`
 # [v0.5.23](https://github.com/uupaa/WebModule/tree/8673851d093f56a58692277f1c20c6cf73479040)
 
 - joy: `npm t` で起動するテストの成功で 🍺 を、失敗で 👻 を表示するようにしました
-
