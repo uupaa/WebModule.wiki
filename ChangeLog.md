@@ -1,3 +1,6 @@
+# [v0.7.7](https://github.com/uupaa/WebModule/compare/75a6b94...cbcffd6)
+- fix #17
+
 # [v0.7.5](https://github.com/uupaa/WebModule/compare/5edc05c...1e8821c)
 - add: `$type(node, "Node")` をサポートしました。 `node` が HTMLElement の場合に true を返します
 
