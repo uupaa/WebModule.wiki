@@ -11,7 +11,7 @@ var USAGE = _multiline(function() {/*
                         input-file [input-file ...]
 
     See:
-        https://github.com/<<GITHUB_USER_NAME>>/<<REPOSITORY_FULLNAME>>/wiki/<<REPOSITORY_NAME>>
+        https://github.com/${GITHUB_USER_NAME}/${REPOSITORY_FULLNAME}/wiki/${REPOSITORY_NAME}
 */});
 
 
