@@ -27,14 +27,11 @@ var myExample = new WebModule.MyExample();
 
 ```html
 <script src="../../lib/WebModule.js"></script>
-<script>
-WebModule.PUBLISH = true;
-</script>
+<script> WebModule.PUBLISH = true; </script>
 <script src="../../lib/MyExample.js"></script>
 <script>
 var myExample = new WebModule.MyExample();
-
-var myExample = new MyExample(); // published 
+var myExample = new MyExample(); // same 
 </script>
 ```
 
