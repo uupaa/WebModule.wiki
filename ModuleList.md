@@ -35,6 +35,7 @@ There is also a Browser and io.js dedicated module.
 | [HexDump.js][]            <br>uupaa.hexdump.js         | BWSNE | Hex Dump                                    |
 | [M3U8.js][]               <br>uupaa.m3u8.js            | BWSNE | M3U8 parser and builder                     |
 | [MessagePack.js][]        <br>uupaa.messagepack.js     | BWSNE | MessagePack                                 |
+| [MessagePassing.js][]     <br>uupaa.messagepassing.js  | BWSNE | Lightweight MessagePassing model            |
 | [MimeType.js][]           <br>uupaa.mimetype.js        | BWSNE | MimeType detection                          |
 | [MP4Builder.js][]         <br>uupaa.mp4builder.js      | BWSNE | MP4 file builder                            |
 | [MP4Muxer.js][]           <br>uupaa.mp4muxer.js        | BWSNE | MP4 muxer                                   |
@@ -45,7 +46,7 @@ There is also a Browser and io.js dedicated module.
 | [NALUnit.js][]            <br>uupaa.nalunit.js         | BWSNE | MPEG4-15 AVC - NAL file format              |
 | [PageVisibilityEvent.js][]<br>uupaa.pagevisibilityevent.js | B__NE | Page Visibility Event                   |
 | [Perf.js][]               <br>uupaa.perf.js            | B__NE | Performance monitor                         |
-| [Postal.js][]             <br>uupaa.postal.js          | BWSNE | Message delivery (Observer pattern)         |
+| ~~[Postal.js][]~~         <br>uupaa.postal.js          | BWSNE | ~~Message delivery (Observer pattern)~~<br>DEPRECATED<br>see [MessagePassing.js][] |
 | [PNG.js][]                <br>uupaa.png.js             | BWSNE | PNG/APNG decoder and renderer               |
 | [Random.js][]             <br>uupaa.random.js          | BWSNE | Random with seed. possible to reproduce     |
 | [ResourceDownloader.js][] <br>uupaa.resourcedownloader.js | BW_NE | Parallel Resource downloader             |
@@ -110,6 +111,7 @@ There is also a Browser and io.js dedicated module.
 [HexDump.js]: https://github.com/uupaa/HexDump.js/
 [M3U8.js]: https://github.com/uupaa/M3U8.js/
 [MessagePack.js]: https://github.com/uupaa/MessagePack.js/
+[MessagePassing.js]: https://github.com/uupaa/MessagePassing.js/
 [MimeType.js]: https://github.com/uupaa/MimeType.js/
 [MP4Builder.js]: https://github.com/uupaa/MP4Builder.js/
 [MP4Muxer.js]: https://github.com/uupaa/MP4Muxer.js/
@@ -139,3 +141,4 @@ There is also a Browser and io.js dedicated module.
 [WebGLDetector.js]: https://github.com/uupaa/WebGLDetector.js/
 [WebPDetector.js]: https://github.com/uupaa/WebPDetector.js/
 [ZLib.js]: https://github.com/uupaa/ZLib.js/
+
