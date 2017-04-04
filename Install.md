@@ -18,9 +18,12 @@ WebModule や WebModule で書かれたモジュールを利用するには、�
 - [Homebrew](http://brew.sh/) を [インストール](https://gist.github.com/uupaa/7c28d47e1d948352beab) してください。
 
 - [Node.js](http://nodejs.org/) の v0.12 を [インストール](https://gist.github.com/uupaa/2ccdfa0097ad265f93ac) し、以下のコマンドを実行してください
-    - `npm install -g plato` - [`$ npm run score`](./npm-run-scripts#npm-run-score) コマンドで必要です
-    - `npm install -g eslint` - [`$ npm run lint`](./npm-run-scripts#npm-run-lint) コマンドで必要です
-    - `npm install -g uupaa.compile.js` - [`$ npm run min`](./npm-run-scripts#npm-run-min) と [`$ npm run build`](./npm-run-scripts#npm-run-build) コマンドで必要です
+    - `npm install -g plato`
+        - plato は [`npm run score`](./npm-run-scripts#npm-run-score) コマンドで必要です
+    - `npm install -g eslint`
+        - eslint は [`npm run lint`](./npm-run-scripts#npm-run-lint) コマンドで必要です
+    - `npm install -g uupaa.compile.js`
+        - [`npm run min`](./npm-run-scripts#npm-run-min) と [`npm run build`](./npm-run-scripts#npm-run-build) コマンドで必要です
 
 ### Optional Software
 
