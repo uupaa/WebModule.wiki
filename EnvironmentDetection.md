@@ -1,6 +1,6 @@
 WebModule が直接的にサポートしている環境における特徴点を洗い出したものが以下の表になります。
 
-|                        | Browser,<br>ESModules | Worker     | Node       | NW.js       | Electron<br>render | Electron<br>main |
+|                        | Browser,<br>ESModules | Worker    | Node.js   | NW.js       | Electron<br>render | Electron<br>main |
 |------------------------|----------------------|------------|------------|-------------|--------------------|------------------|
 | typeof window          | **object**           | -          | -          | object      | object             | -                |
 | typeof self            | **object**           | object     | -          | object      | object             | -                |
