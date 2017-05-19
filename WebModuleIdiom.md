@@ -9,7 +9,7 @@ WebModule はどこでも動きます。
 
 ```js
 // WebModuleIdiom
-// var GLOBAL = (this || 0).self || global;
+// var GLOBAL = (this || 0).self || global; // version 0.7.3
 
 var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 ```
