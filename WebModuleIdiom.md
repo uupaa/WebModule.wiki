@@ -9,6 +9,8 @@ WebModule はどこでも動きます。
 
 ```js
 // WebModuleIdiom
+// var GLOBAL = (this || 0).self || global;
+
 var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 ```
 
