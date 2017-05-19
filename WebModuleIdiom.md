@@ -21,7 +21,9 @@ var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 | ESModules         |      | :o:  |        | `(undefined ││ 0).self ││ (true) ? self : undefined`<br />→ `(0).self ││ self`<br />→ `undefined ││ self`<br />→ Window Object |
 | Worker            | :o:  | :o:  |        | `(WorkerGlobalScope ││ 0).self ││ (true) ? self : undefined`<br />→ `(WorkerGlobalScope).self`<br />→ `WorkerGlobalScope.self`<br />→ WorkerGlobalScope Object |
 | Node.js           | :o:  |      | :o:    | `(global ││ 0).self ││ (false) ? undefined : global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object |
-| Electron (main)   | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
-| Electron (render) | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
-| NW.js (node)      | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
-| NW.js (browser)   | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| Electron<br>main<br>context   | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
+| Electron<br>render<br>context | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| NW.js<br>node<br>context      | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
+| NW.js<br>browser<br>context   | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+
+
