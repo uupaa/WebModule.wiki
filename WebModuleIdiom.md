@@ -9,36 +9,19 @@ WebModule はどこでも動きます。
 
 ```js
 // WebModuleIdiom
-var GLOBAL = (this || 0).self || global;
+var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 ```
 
 `GLOBAL` が既に宣言されている環境では global の値で GLOBAL を上書きします、electron や Node.js がこのケースです。  
-`GLOBAL` が undefined の場合は `(this || 0).self || global` を各プラットフォームの都合に合わせて評価します。
+`GLOBAL` が undefined の場合は WebModuleIdiom を各プラットフォームの都合に合わせて評価し、Global Object を獲得します。
 
-| platform                              | expression and result |
-|---------------------------------------|-----------------------|
-| Node.js and<br />NW.js (Node context) | this = global, global = global<br>`(global ││ 0).self ││ global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object  |
-| WebWorkers                            | this = WorkerGlobalScope, global = undefined<br>`(WorkerGlobalScope ││ 0).self ││ undefined`<br />→ `(WorkerGlobalScope).self ││ undefined`<br />→ `WorkerGlobalScope.self  ││ undefined`<br />→ Global Object |
-| Browser and<br />NW.js (Browser context)  | this = window, global = undefined<br>`(window ││ 0).self ││ undefined`<br />→ `(window).self ││ undefined`<br />→ `window.self ││ undefined`<br />→ Global Object |
-
-
-### WebModuleIdiom with ESModules
-ESModules スコープ内はデフォルトで strict モードになります。  
-また strict モードにおいて this は undefined になるため、WebModule idiom の `((this ││ 0).self ││ global)` が[エラーになる環境](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B)も存在します。
-
-```js
-var MY_GLOBAL = (this || 0).self || global; // -> Error "global" is not defined.
-```
-
-そのような場合は `var GLOBAL = GLOBAL || self;` を使い[問題を解決](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=var%20GLOBAL%20%3D%20GLOBAL%20%7C%7C%20self%3B%0A%0A(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)(GLOBAL)%3B%0A)します。
-
-```js
-var GLOBAL = GLOBAL || self;
-
-(function(global) {
-
-
-})(GLOBAL);
-```
-
-
+| platform          | this | self | global | expression and result |
+|-------------------|------|------|--------|-----------------------|
+| Browser           | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| ESModules         |      | :o:  |        | `(undefined ││ 0).self ││ (true) ? self : undefined`<br />→ `(0).self ││ self`<br />→ `undefined ││ self`<br />→ Window Object |
+| Worker            | :o:  | :o:  |        | `(WorkerGlobalScope ││ 0).self ││ (true) ? self : undefined`<br />→ `(WorkerGlobalScope).self`<br />→ `WorkerGlobalScope.self`<br />→ WorkerGlobalScope Object |
+| Node.js           | :o:  |      | :o:    | `(global ││ 0).self ││ (false) ? undefined : global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object |
+| Electron (main)   | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
+| Electron (render) | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
+| NW.js (node)      | :o:  | :o:  | :o:    | `(global ││ 0).self ││ (true) ? self : global`<br />→ `(GLOBAL).self ││ self`<br />→ `undefined ││ self`<br />→ `global`<br />→ Global Object |
+| NW.js (browser)   | :o:  | :o:  |        | `(window ││ 0).self ││ (true) ? self : undefined`<br />→ `(window).self`<br />→ `window.self`<br />→ Window Object |
