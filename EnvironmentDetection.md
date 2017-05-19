@@ -17,7 +17,7 @@ WebModule が直接的にサポートしている環境における特徴点を�
 このパズルを解き、コンパクトにまとめたものが [WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭にある動作環境判別コードになります。
 
 ```js
-var GLOBAL = (this || 0).self || global;
+var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
 
 // --- environment detection -------------------------------
 // https://github.com/uupaa/WebModule/wiki/EnvironmentDetection
