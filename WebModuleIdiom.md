@@ -11,7 +11,7 @@ WebModule はどこでも動きます。
 // WebModuleIdiom
 // var GLOBAL = (this || 0).self || global; // version 0.7.3
 
-var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global;
+var GLOBAL = (this || 0).self || (typeof self !== "undefined") ? self : global; // support ESModules
 ```
 
 `GLOBAL` が既に宣言されている環境では global の値で GLOBAL を上書きします、electron や Node.js がこのケースです。  
