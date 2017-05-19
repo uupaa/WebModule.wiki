@@ -17,13 +17,13 @@ var GLOBAL = (this || 0).self || global;
 
 | platform                              | expression and result |
 |---------------------------------------|-----------------------|
-| Node.js and<br />NW.js (Node context) | `((global ││ 0).self ││ global)`<br />→ `((GLOBAL).self ││ global)`<br />→ `((undefined ││ global)`<br />→ `(global)`<br />→ Global Object  |
-| WebWorkers                            | `((WorkerGlobalScope ││ 0).self ││ undefined)`<br />→ `((WorkerGlobalScope).self)`<br />→ `(WorkerGlobalScope.self)`<br />→ Global Object |
-| Browser and<br />NW.js (Browser context)  | `((window ││ 0).self ││ undefined)`<br />→ `((window).self)`<br />→ `(window.self)`<br />→ Global Object |
+| Node.js and<br />NW.js (Node context) | this = global, global = global<br>`(global ││ 0).self ││ global`<br />→ `(GLOBAL).self ││ global`<br />→ `undefined ││ global`<br />→ `global`<br />→ Global Object  |
+| WebWorkers                            | this = WorkerGlobalScope, global = undefined<br>`(WorkerGlobalScope ││ 0).self ││ undefined`<br />→ `(WorkerGlobalScope).self ││ undefined`<br />→ `WorkerGlobalScope.self  ││ undefined`<br />→ Global Object |
+| Browser and<br />NW.js (Browser context)  | this = window, global = undefined<br>`(window ││ 0).self ││ undefined`<br />→ `(window).self ││ undefined`<br />→ `window.self ││ undefined`<br />→ Global Object |
 
 
-### WebModuleIdiom with ES6 Modules
-ES6 Module スコープ内はデフォルトで strict モードになります。  
+### WebModuleIdiom with ESModules
+ESModules スコープ内はデフォルトで strict モードになります。  
 また strict モードにおいて this は undefined になるため、WebModule idiom の `((this ││ 0).self ││ global)` が[エラーになる環境](https://babeljs.io/repl/#?experimental=true&evaluate=true&loose=false&spec=false&code=(function(global)%20%7B%0A%22use%20strict%22%3B%0A%0A%0A%7D)((this%20%7C%7C%200).self%20%7C%7C%20global)%3B)も存在します。
 
 ```js
