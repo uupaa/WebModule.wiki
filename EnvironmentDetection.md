@@ -1,17 +1,17 @@
 WebModule が直接的にサポートしている環境における特徴点を洗い出したものが以下の表になります。
 
-|                        | Browser    | Worker     | Node       | NW.js       | Electron<br>render | Electron<br>main |
-|------------------------|------------|------------|------------|-------------|--------------------|------------------|
-| typeof window          | **object** | -          | -          | object      | object             | -                |
-| typeof self            | **object** | object     | -          | object      | object             | -                |
-| typeof global          | **-**      | -          | **object** | **object**  | **object**         | **object**       |
-| typeof GLOBAL          | -          | -          | object     | -           | object             | object           |
-| typeof document        | **object** | -          | -          | object      | object             | -                |
-| typeof WorkerLocation  | -          | **object** | -          | -           | -                  | -                |
-| typeof __dirname       | -          | -          | string     | -           | string             | string           |
-| typeof __filename      | -          | -          | string     | -           | string             | string           |
-| setTimeout + ""        | native     | native     | !native    | **native**  | native             | !native          |
-| process.type           | -          | -          | **-**      | **-**       | **"renderer"**     | **"browser"**    |
+|                        | Browser,<br>ESModules | Worker     | Node       | NW.js       | Electron<br>render | Electron<br>main |
+|------------------------|----------------------|------------|------------|-------------|--------------------|------------------|
+| typeof window          | **object**           | -          | -          | object      | object             | -                |
+| typeof self            | **object**           | object     | -          | object      | object             | -                |
+| typeof global          | **-**                | -          | **object** | **object**  | **object**         | **object**       |
+| typeof GLOBAL          | -                    | -          | object     | -           | object             | object           |
+| typeof document        | **object**           | -          | -          | object      | object             | -                |
+| typeof WorkerLocation  | -                    | **object** | -          | -           | -                  | -                |
+| typeof __dirname       | -                    | -          | string     | -           | string             | string           |
+| typeof __filename      | -                    | -          | string     | -           | string             | string           |
+| setTimeout + ""        | native               | native     | !native    | **native**  | native             | !native          |
+| process.type           | -                    | -          | **-**      | **-**       | **"renderer"**     | **"browser"**    |
 
 このパズルを解き、コンパクトにまとめたものが [WebModule.js](https://github.com/uupaa/WebModule/blob/master/BASE_MODEL/lib/WebModule.js) の冒頭にある動作環境判別コードになります。
 
